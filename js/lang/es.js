@@ -971,7 +971,6 @@ Imminent.add({
 'Something that shows your child’s age: a birth certificate': '',
 'Vaccination records, if you have them': '',
 'Don’t have one of these? Don’t wait. Ask the school office what else they accept.': '',
-'**Find** your school district. Search your city name and “school district enrollment”. The district site lists the office phone and address.': '',
 '**Call or visit** the enrollment office. Use the words below.': '',
 '**Fill in** the forms. Ask for the form in your language, or an interpreter.': '',
 '**Ask** what comes next: first day, school address, bus, meals.': '',
@@ -1400,4 +1399,9 @@ Imminent.add({
 'PG&E, Edison or another company': '',
 'I’m not sure': '',
 'Look at the top of your bill. The name there is your company. Then come back.': '',
+'Children from 6 to 18 years old must go to school, unless the law exempts them.': '',
+'California Department of Education, Education Code 48200': '',
+'California Department of Education, “Find your local school”': '',
+'**Find** your school and your school district in the California School Directory: [sd.cde.ca.gov/schooldirectory](https://sd.cde.ca.gov/schooldirectory). Type your city or ZIP code.': '',
+'**Open** your district’s website. Look for “enrollment”. Write down the office phone number and address.': '',
 });

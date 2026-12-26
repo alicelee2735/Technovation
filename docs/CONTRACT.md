@@ -125,8 +125,9 @@ PNG, transparent, drawn at 1x (16 px tiles) and shown at 3x with `image-renderin
 | --- | --- | --- |
 | `building-<id>.png` | 112 × 80 | the nine buildings, door at the bottom middle |
 | `room-<id>.png` | 160 × 112 | the nine rooms, 10 by 7 tiles, with a desk |
-| `imi.png` | 64 × 24 | Imi: 4 frames of 16 × 24, standing and waving |
-| `helper-<id>.png` | 16 × 24 | the other eight helpers |
+| `imi.png` | 64 × 24 | Imi, a small round blue bird: 4 frames of 16 × 24, standing and waving |
+| `helper-welcome.png` | 16 × 24 | Imi, the same as frame 1 |
+| `helper-<id>.png` | 16 × 24 | the other eight helpers, who are people |
 | `portrait-<id>.png` | 24 × 24 | faces for the dialogue; Imi is `portrait-welcome.png` |
 | `avatar.png` | 64 × 64 | 16 × 16 frames; rows down, left, right, up; 4 walking frames |
 | `ground.png`, `grass.png` | see the README there | the whole ground in one picture, and grass that repeats |
@@ -198,4 +199,6 @@ Already done by the orchestrator: `journey.html` shows one task only (its old fi
 - **“Quest 2 of 8 in your plan”** counts the numbered steps: today, this week and this month. Without a plan, or for a later step, only the name of the building is there.
 - **School** has the same page as the Home quests since December 26, 2026. `wrong.before`, `wrong.say` (with its own Listen button) and `wrong.after211` are shown, and `cost` stands after the time. `___` is a pause for Listen.
 - **“Who sends you your electric bill?”** is `page.company` in the utilities quest. `instead` has the parts that SMUD replaces: `today`, `know`, `steps`, `say`, `sources`. Without an answer, and after “I’m not sure”, the usual text stays. The answer is in `S.steps['company-<id>']`, a list of yes and no like the ticks.
+- **School** has four sources, because Alessandra asked for them. With the School Directory that makes 5 outside links, the most a page may have.
 - In `js/tasks.js` these four have only a title, a time and related tasks.
+- **The buttons of the town** are in a white bar over the town from 761 px, so they never cover a building or a name. With empty grass beside the town, the hint stands at the bottom left and the small map at the bottom right (`beside` in `js/town.js`). On phones nothing moved.

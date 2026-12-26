@@ -40,8 +40,8 @@ test('the question before the steps: SMUD has its own text, the other answers ke
 test('3 to 6 steps, with one bold action verb at most', () => each((p, id) => { assert.ok(p.steps.length >= 3 && p.steps.length <= 6, id); [p, ...insteads(p)].flatMap(x => x.steps).flatMap(both).forEach(s => assert.match(s, /^[^*]*(\*\*[A-Za-z ]+\*\*[ .][^*]+)?$/)); }));
 test('3 to 6 lines to say', () => each((p, id) => [p, ...insteads(p)].forEach(x => assert.ok(x.say.length >= 3 && x.say.length <= 6, id))));
 test('every sentence has fewer than 20 words', () => pages.forEach(q => assert.deepEqual(words(q).flatMap(sentences).filter(s => length(s) >= 20 && !LONG_ON_PURPOSE.includes(s)), [], q.id)));
-test('one or two official sources, over https, with a date that is not in the future', () => each((p, id, q) => {
-  [p, ...insteads(p)].forEach(x => assert.ok(x.sources.length >= 1 && x.sources.length <= 2, id)); [p, ...insteads(p)].flatMap(x => x.sources).forEach(s => { assert.deepEqual(Object.keys(s).sort(), ['name', 'url']); assert.equal(new URL(s.url).protocol, 'https:', id); assert.match(new URL(s.url).hostname, /\.gov$|^www\.smud\.org$/, id); });
+test('one or two official sources (School has four), over https, with a date that is not in the future', () => each((p, id, q) => {
+  [p, ...insteads(p)].forEach(x => assert.ok(x.sources.length >= 1 && x.sources.length <= (id === 'school-enrollment' ? 4 : 2), id)); [p, ...insteads(p)].flatMap(x => x.sources).forEach(s => { assert.deepEqual(Object.keys(s).sort(), ['name', 'url']); assert.equal(new URL(s.url).protocol, 'https:', id); assert.match(new URL(s.url).hostname, /\.gov$|^www\.smud\.org$/, id); });
   assert.match(q.checked || '', /^\d{4}-\d{2}-\d{2}$/, id); assert.ok(new Date(q.checked) <= new Date(), id);
   words(q).flatMap(s => [...s.matchAll(/\]\((https?:[^)]+)\)/g)]).forEach(m => assert.ok(['211.org', 'www.findhelp.org', 'www.smud.org', 'www.communityresourceproject.org'].includes(new URL(m[1]).hostname) || /\.gov$/.test(new URL(m[1]).hostname), `${id}: only a place the text names: ${m[1]}`));
 }));

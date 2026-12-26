@@ -23,6 +23,7 @@ No game kit, icon set, photo or picture from a website was used. Kenney's Tiny T
 | `helper-market.png` | original, drawn in code by `draw.js` |
 | `helper-rights.png` | original, drawn in code by `draw.js` |
 | `helper-school.png` | original, drawn in code by `draw.js` |
+| `helper-welcome.png` | original, drawn in code by `draw.js` |
 | `helper-workshop.png` | original, drawn in code by `draw.js` |
 | `home-scene.png` | original, drawn in code by `draw.js` |
 | `imi.png` | original, drawn in code by `draw.js` |

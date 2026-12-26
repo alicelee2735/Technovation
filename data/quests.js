@@ -20,7 +20,7 @@
      company      T   optional. One question before the steps: { question, answers: [{ id, name, note, instead }] }. note is shown under the buttons.
                   instead has parts of page (today, know, steps, say, sources) that replace the usual ones after this answer.
      today, stuck and each step can also be { text, no211 }: no211 is used where 2-1-1 works only during disasters. '' leaves the line out.
-     sources      1 or 2 official pages, one for each group of claims: [{ name T, url }].
+     sources      1 or 2 official pages, one for each group of claims: [{ name T, url }]. School has 4, as Alessandra asked.
    The reason line ("Because: ...") comes from PLANNER.reason, never from here. */
 (root => {
 const has = (a, k) => (a.household || []).includes(k);
@@ -31,13 +31,17 @@ const SCHOOL = {
     named: '{name}, every child in California can go to public school. You don’t have to explain your family’s story to enroll. Let’s get ready.',
     plain: 'Every child in California can go to public school. You don’t have to explain your family’s story to enroll. Let’s get ready.'
   },
-  know: ['A school cannot require you to share your child’s immigration or citizenship status to enroll them. You also do not need a Social Security number.'],
+  know: [
+    'A school cannot require you to share your child’s immigration or citizenship status to enroll them. You also do not need a Social Security number.',
+    'Children from 6 to 18 years old must go to school, unless the law exempts them.'
+  ],
   bring: {
     items: ['Something that shows your address: a lease, an energy bill, or a pay stub', 'Something that shows your child’s age: a birth certificate', 'Vaccination records, if you have them'],
     note: 'Don’t have one of these? Don’t wait. Ask the school office what else they accept.'
   },
   steps: [
-    '**Find** your school district. Search your city name and “school district enrollment”. The district site lists the office phone and address.',
+    '**Find** your school and your school district in the California School Directory: [sd.cde.ca.gov/schooldirectory](https://sd.cde.ca.gov/schooldirectory). Type your city or ZIP code.',
+    '**Open** your district’s website. Look for “enrollment”. Write down the office phone number and address.',
     '**Call or visit** the enrollment office. Use the words below.',
     '**Fill in** the forms. Ask for the form in your language, or an interpreter.',
     '**Ask** what comes next: first day, school address, bus, meals.',
@@ -57,10 +61,12 @@ const SCHOOL = {
     after: 'If you’re stuck, call [211](tel:211) or ask for the district office.',
     after211: 'If you’re stuck, ask for the district office.'
   },
-  /* The toolkit: immigration status and papers for the address. The guide: no Social Security number, and school is free. */
+  /* The toolkit: immigration status and papers for the address. The guide: no Social Security number, and school is free. Code 48200: ages 6 to 18. The last one: the School Directory. */
   sources: [
     { name: 'California Department of Education, enrollment toolkit', url: 'https://www.cde.ca.gov/ls/pf/if/documents/immtoolkitsafelyenroll.pdf' },
-    { name: 'California Attorney General, “Know Your Educational Rights”', url: 'https://oag.ca.gov/system/files/media/appendix-g-know-your-educational-rights-english.pdf' }
+    { name: 'California Attorney General, “Know Your Educational Rights”', url: 'https://oag.ca.gov/system/files/media/appendix-g-know-your-educational-rights-english.pdf' },
+    { name: 'California Department of Education, Education Code 48200', url: 'https://www.cde.ca.gov/sp/eo/ce/cetransfers.asp' },
+    { name: 'California Department of Education, “Find your local school”', url: 'https://ca.gov/departments/172/services/17/' }
   ]
 };
 const HOUSING = {
@@ -182,7 +188,7 @@ const list = [
   Q('utilities-services', 'home', [15, 15], ['home'], { page: UTILITIES, checked: '2026-12-26', needs: a => !['shelter', 'none'].includes(a.sleeping) && !(a.homeFirst && !a.sleeping) }),
   Q('transportation', 'market', [15, 30], []),
   Q('banking', 'market', [30, 60], ['money'], { needs: a => a.bank !== 'yes' || (a.priorities || []).includes('money') }),
-  Q('school-enrollment', 'school', [20, 20], ['school'], { cost: 'Free.', page: SCHOOL, checked: '2026-12-25', needs: a => !a.household || has(a, 'child') || (a.priorities || []).includes('school') }),
+  Q('school-enrollment', 'school', [20, 20], ['school'], { cost: 'Free.', page: SCHOOL, checked: '2026-12-26', needs: a => !a.household || has(a, 'child') || (a.priorities || []).includes('school') }),
   Q('education-options', 'school', [30, 60], []),
   Q('english-learning', 'cafe', [10, 30], ['english'], { needs: a => a.english !== 'strong' || (a.priorities || []).includes('english') }),
   Q('community-education', 'cafe', [20, 45], ['english']),
