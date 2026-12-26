@@ -36,7 +36,7 @@ DATA.groups = [
   { id: 'buddhist-church', name: 'Buddhist Church of Sacramento', city: 'Sacramento', address: '2401 Riverside Boulevard, Sacramento, CA 95818', at: [38.56427, -121.49797], phone: '(916) 446-0121', kinds: ['faith', 'culture'], about: 'Sunday services, weekday classes and summer festivals.', site: 'https://www.buddhistchurch.org/', source: 'https://www.buddhistchurch.org/' }
 ].map(g => ({ checked: '2026-12-24', ...g }));
 
-/* National resources on Immigration Support and ICE information. Ids are saved in profiles, so do not change them. */
+/* National resources. Search finds them, and Profile shows the ones a person saved on the two old immigration pages. Ids are saved in profiles, so do not change them. */
 DATA.help = [
   { id: 'dir', group: 'legal', name: 'Immigration legal services directory', kind: 'Nonprofit', url: 'https://www.immigrationadvocates.org/legaldirectory/', detail: 'Find nonprofit legal help by state and county.' },
   { id: 'doj', group: 'legal', name: 'Department of Justice: accredited representatives', kind: 'Government', url: 'https://www.justice.gov/eoir/recognition-accreditation-roster-reports', detail: 'The official list. Look up a name before you pay.' },

@@ -34,19 +34,17 @@ A quest page has one or two official sources, one for each group of claims. The 
 | Any number about how many people come back, or what streaks and games do | Nowhere until there is a real study | A study, not a blog post | Alessandra |
 | The license of the Tiny Town drawings (the brief says CC0) | Credits, only if we use them | The license file in the download | Whoever makes the art |
 | Every “Official source” link opens and still says the same | The source line of each quest page | Open each link once before launch, then every month | Alessandra |
-| The present task pages, lessons, and the Immigration, ICE, Help and Profile pages: wrong or old facts | Where they are now | A person reads each page next to its source | Alessandra and QA |
-| The text for renting leaves out an exception for some federally funded housing | “Understand renting a home in California” | The Attorney General's page on renting | Alessandra, then an attorney |
+| The present task pages, lessons, and the Help and Profile pages: wrong or old facts | Where they are now | A person reads each page next to its source | Alessandra and QA |
 
 ## 5. Words still missing
 
 We don't write these. Alessandra has to deliver them.
 
-**25 quest pages.** The brief says “the other 19”, but 26 tasks minus the School page is 25. Nineteen is the number of tasks that did not get new text on December 25. The other seven did get new text that day (marked * here), but not in the form of the new template. Please say if those seven need new words too, or if their present words may be put into the template. Until then these 25 open the present task page.
+**22 quest pages.** (25 before the three Home quests of December 26, 2026.) The brief says “the other 19”, but 26 tasks minus the School page was 25. Nineteen is the number of tasks that did not get new text on December 25. The other seven did get new text that day (marked * here), but not in the form of the new template. Please say if those seven need new words too, or if their present words may be put into the template. Until then these 22 open the present task page.
 
 - Welcome Hall: `understand-area`, `find-services` *
 - Clinic: `discover-support` *
 - Rights Hall: `understand-documents`, `find-reliable-legal` *, `find-legal-help`, `avoid-scams` *
-- Home: `understand-renting` *, `find-housing-help`, `utilities-services`
 - Market Square: `transportation` *, `banking`
 - School: `education-options`
 - Language Café: `english-learning`, `community-education`
@@ -59,7 +57,6 @@ Each page needs: minutes, cost (only if a source says it), one sentence from Imi
 
 | Missing | Needed for |
 | --- | --- |
-| The text of Know your rights: the legal helper list, scam warnings, what to do if ICE comes, with lines to say. At most 3 outside sources | `rights.html` |
 | “If something goes wrong”: the title and the words for each quest | Quest pages |
 | The handout for partners and the 10-minute classroom activity | Teachers and libraries, not the site |
 | Spanish, Korean and Chinese for every new sentence, by a person. `translations/*.csv` lists them as NEEDS TRANSLATION | Every page |
@@ -71,3 +68,21 @@ The room dialogue and Imi's line for a finished plan are in, as delivered. The c
 **Short sentences Claude wrote, to be checked by Alessandra:** “Add Imminent to your home screen”, the message when a browser blocks saving, the new lines in Privacy, and the six task sentences for El Dorado and Sutter.
 
 **Added after the Wave 2 review, to be checked too:** the Findhelp sentence that Home shows in El Dorado and Sutter instead of “call 211”, “Here are groups.” and “This is where to find people.” (the Community Center lines without a place), “1 stamp” for the first stamp, and two Privacy lines: about the rooms opened today, and about the voice of the helpers.
+
+## 7. Wave 3, batch 1: left out of the live pages
+
+From the Check list of Alessandra's document of December 26, 2026. None of this is on the site.
+
+| Page | Left out |
+| --- | --- |
+| Know your rights | Rules at work. Hotline numbers. “What to carry” and a family emergency plan. The Governor's page and the ACLU pages |
+| Find housing help | Local Public Housing Authorities and rental help programs in the six counties. Whether 2-1-1 and “press 6” work in El Dorado and Sutter |
+| Understand renting | Rent increases, entry notices, repairs, eviction. Local deposit rules, such as interest on deposits |
+| Electric and gas bills | CARE and FERA income limits. Phone numbers of the utilities. That some public programs can qualify a household for CARE. New accounts, deposits, moving a service. Whether CARE or LIHEAP asks for a Social Security number or immigration status |
+
+**Found while building, for Alessandra to decide:**
+
+- **CARE is not for everyone here.** The utilities commission page says smaller electric companies under it give 20 percent, not 30 to 35. Sacramento's own utility is not on that page. So “How do I apply for CARE?” and the percentages may not fit every reader in the six counties. The text is as delivered.
+- The document's introduction says the Department of Justice (EOIR) page was opened, and its source list says it was not. It was read on December 26, 2026, with a tool: it supports what the page says about accredited representatives, and it has the list of free legal helpers that the page links to.
+- The document says the utilities quest is not “quiet” in the calendar. Alessandra asked the same day for every Home quest to be quiet, and Privacy says so. It stays quiet.
+- In El Dorado and Sutter, step 2 of Find housing help had no text of its own. It uses the document's words: “A bed tonight: search Findhelp for food and shelter near you.”

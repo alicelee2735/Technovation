@@ -57,7 +57,7 @@ Task progress, notes, lessons and own tasks stay in the old store (`U.S`, `U.sta
 - `needs`: function of the answers, returns `false` only when an answer makes the quest irrelevant. **A skipped answer never hides a quest.**
 - `tags`: which q11 priorities it belongs to.
 - `page`: the text of the new quest page, or `null` while the words are not delivered.
-- `QUESTS.url(id)`: where a quest opens. In Wave 1 that is the present task page. Always use this function.
+- `QUESTS.url(id)`: where a quest opens. `quest.html?id=` when its words are in, otherwise the old task page. `QUESTS.fromTown(id)` is the same address for someone who came from a room, and `QUESTS.isOpen(id)` says if there is a new page. Always use these functions.
 
 ## 5. Buildings (`data/town.js`)
 
@@ -94,7 +94,7 @@ Order: 1 urgent; 2 the priorities from q11, taking the first quest of each in th
 | `book`, `mission` | `book.html`, `mission.html` | Wave 2 builds them |
 | `learn` | `english.html` | `language.html` |
 | `find` | `find-help.html` (`#lines` is help lines; `#legal`, `#jobs` and so on are filters) | Navigation builds it |
-| `rights` | `rights.html` | `town.html#rights`, the Rights Hall. `immigration.html` and `ice.html` stay in the repository, but only the Rights Hall links to `ice.html`, as “What to do if ICE comes”. When `rights.html` exists they redirect to it |
+| `rights` | `rights.html` | `town.html#rights`. Since Wave 3, `rights.html`; `immigration.html` and `ice.html` only redirect to it, and nothing links to them |
 | `settings` | `settings.html` | Navigation builds it |
 | quests | `quest.html?id=` | `QUESTS.url(id)` |
 
@@ -188,3 +188,13 @@ Already done by the orchestrator: `journey.html` shows one task only (its old fi
 - **2x.** From 1200 px the town is drawn at 2 times the pictures instead of 3 (`zoom` in `js/town.js`). All numbers in `TOWN` and `WALK` stay the same.
 - **The small map** is 160 px wide. It repeats the buildings and “Go to”, so the keyboard and screen readers skip it.
 - **Small phones with large letters.** When the buttons at the top take more than a quarter of the town, only Today stays there (`is-tight`). List view, My Plan and Go to move to the bottom, in the place of the small map (Go to does the same). A name that would still be under a button, because its building is almost out of view, is hidden.
+
+## 13. Wave 3, batch 1: Know your rights and the Home quests
+
+- **`rights.html`** (`js/pages/rights.js`, `css/quest.css`) has five parts: `#door`, `#letter`, `#helper`, `#scams`, `#daily`. One is open at a time, `#door` first, so each screen keeps the limit of 5 outside links and every address in the text can be a link.
+- **`quest.html?id=`** (`js/pages/quest.js`) shows the words of `page` in `data/quests.js`. `&from=town` goes back to the room after the stamp. An old `journey.html#task-...` link to one of these quests opens the new page.
+- **Different words in El Dorado and Sutter:** `today`, `stuck` and each step can be `{ text, no211 }`. An empty `no211` leaves the line out.
+- **“Not now”** opens My Plan and changes nothing. **“Back to Home”** opens the Home building. The first tick under Bring makes the quest Started. Ticks are in `S.steps['bring-<id>']`.
+- **“Quest 2 of 8 in your plan”** counts the numbered steps: today, this week and this month. Without a plan, or for a later step, only the name of the building is there.
+- **School** has its words but still opens the old task page: `WAITS` in `data/quests.js`.
+- In `js/tasks.js` these three have only a title, a time and related tasks.

@@ -16,7 +16,7 @@ const PAGES = [
   [A.pron, t('Pronunciation Studio'), t('Listen, speak and record yourself'), 'Pronunciation Studio Listen, speak and record yourself'],
   [A.find, t('Find help near me'), t('Real groups around Sacramento, event calendars and a map'), 'Find help near me Communities Community Circle Real groups around Sacramento, event calendars and a map Meet people, conversation groups'],
   [A.lines, t('Help lines by county'), t('Phone numbers for urgent and local help'), 'Help lines by county Phone numbers for urgent and local help emergency crisis 911 211 988 food shelter'],
-  [A.rights, t('Know your rights'), t('Legal help and scam warnings'), 'Know your rights Legal help and scam warnings attorney lawyer immigration ICE'],
+  [A.rights, t('Know your rights'), t('Legal help and scam warnings'), 'Know your rights Legal help and scam warnings attorney lawyer immigration ICE agents at my door warrant letter notario school hospital landlord'],
   [A.settings, t('Settings'), t('Language, text size, your data, and Profile'), 'Settings language text size large letters delete data Spanish Korean Chinese'],
   [A.acc, t('Profile'), t('Your saved progress and how to delete it'), 'Profile Your saved progress and how to delete it'],
   [A.about, t('About and contact'), t('Who makes Imminent, how we check groups, report an error'), 'About and contact Who makes Imminent, how we check groups, report an error'],
@@ -33,8 +33,10 @@ const MOST = 4;
 const all = o => o ? Object.values(o).filter(v => typeof v === 'string').join(' ') : '';
 /* The words of a text, without its web addresses. */
 const plain = x => x.replace(/\]\([^)]*\)/g, ']');
+/* A quest with its own page: its words are in data/quests.js. In English too, for people who type English. */
+const quest = x => { const p = QUESTS.get(x.id).page, line = s => s.text || s, words = [...p.know, ...p.bring.items, ...p.steps.map(line), p.wrong.after]; return { type: 'task', url: U.taskUrl(x), name: x.title, note: t(p.imi.plain), more: [x.stage.title, ...words, ...words.map(y => t(y))].map(plain).concat(all(x.en)).join(' ') }; };
 const items = [
-  ...U.TASKS.map(x => ({ type: 'task', url: U.taskUrl(x), name: x.title, note: x.what, more: [x.stage.title, ...x.how.map(plain), ...(x.know || []).flat().map(plain), ...(x.hard?.words.flat() || []), all(x.en), x.en?.how.join(' ')].join(' ') })),
+  ...U.TASKS.map(x => QUESTS.isOpen(x.id) ? quest(x) : ({ type: 'task', url: U.taskUrl(x), name: x.title, note: x.what, more: [x.stage.title, ...x.how.map(plain), ...(x.know || []).flat().map(plain), ...(x.hard?.words.flat() || []), all(x.en), x.en?.how.join(' ')].join(' ') })),
   ...U.TOPICS.flatMap(c => DATA.lessons[c].map((l, i) => ({ type: 'lesson', lesson: [c, U.LEVELS[DATA.lessons[c].length === 6 ? i : i * 2]], url: A.learn + '#lesson', name: l.title, note: `“${l.phrase}”`, more: [c, t(c), l.words, all(l.en)].join(' ') }))),
   ...DATA.groups.map(g => ({ type: 'group', url: `${A.find}#group-${g.id}`, name: g.name, note: g.about, more: [g.city, ...(g.languages || []).flatMap(x => [x, t(x)]), ...g.kinds.map(k => DATA.kinds[k]), g.en?.about].join(' ') })),
   ...[...new Map([...DATA.help, ...Object.values(DATA.links).filter(l => l.url && !l.where)].map(l => [l.url, l])).values()].map(l => ({ type: 'link', url: l.url, out: true, name: l.name, note: l.detail || l.kind, more: [l.kind, all(l.en)].join(' ') })),

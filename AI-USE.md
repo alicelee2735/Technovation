@@ -102,3 +102,15 @@ AI also helped with earlier versions of the site. The git history shows some of 
 
 **AI chose, and Alessandra can change**
 - The order on Home (street before "How Imminent works") and the menu link to "Help lines by county".
+
+## Know your rights and the Home quests (December 26, 2026)
+
+**Alessandra decided**
+- The words of `rights.html` and of the three Home quests, in her own document, and what stays off the site.
+
+**AI built**
+- The two pages, the redirects, the styles and the tests. It read six of the official pages again with a tool.
+
+**AI chose, and Alessandra can change**
+- One part of Know your rights is open at a time, starting with "Someone is at my door".
+- What "Not now" does: it opens My Plan and changes nothing.

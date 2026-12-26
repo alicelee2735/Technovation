@@ -5,7 +5,7 @@ const vm = require('node:vm'); global.window = global; ['js/tasks.js', 'data/que
 const ROOT = path.resolve(__dirname, '..'), MOST = 5, TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 /* Links that are not counted, and why. They must still say that they open another website. */
 const NOT_COUNTED = { 'find-help.html': ['.group a, .group-pop a', 'each group is its own record, with its own Directions, Website and Calendar'] };
-/* find-help.html is the only exception to the rule. The two old pages are not checked, because rights.html will replace them. Only the Rights Hall links to ice.html, and nothing links to immigration.html: the last test makes sure of it. */
+/* find-help.html is the only exception to the rule. The two old immigration pages only send people to rights.html, and nothing links to them: the last test makes sure of it. */
 const OLD = ['immigration.html', 'ice.html'];
 let playwright; try { playwright = require('playwright'); } catch { /* the first test says so */ }
 
@@ -21,14 +21,15 @@ test('no page has too many links to other websites', { timeout: 170000 }, async 
   const base = `http://localhost:${server.address().port}/`, browser = await playwright.chromium.launch({ executablePath: process.env.CHROME || undefined }), bad = [];
   const check = (name, file, r) => {
     if (!r.title) bad.push(`${name}: the page did not open`);
-    if (r.count > MOST && !OLD.includes(file)) bad.push(`${name}: ${r.count} links to other websites, at most ${MOST}`);
+    if (r.count > MOST) bad.push(`${name}: ${r.count} links to other websites, at most ${MOST}`);
     if (r.silent.length) bad.push(`${name}: does not say that it opens another website: ${r.silent.join(', ')}`);
   };
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     /* A file that only sends people to a new place is not a page. */
     const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !/location\.replace\(/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
-    for (const f of files) { await page.goto(base + f); await page.waitForSelector('h1'); check(f, f, await page.evaluate(read, NOT_COUNTED[f]?.[0])); }
+    for (const f of files) { await page.goto(base + f + (f === 'quest.html' ? '?id=find-housing-help' : '')); await page.waitForSelector('h1'); check(f, f, await page.evaluate(read, NOT_COUNTED[f]?.[0])); }
+    for (const part of ['door', 'letter', 'helper', 'scams', 'daily']) { await page.goto('about:blank'); await page.goto(`${base}rights.html#${part}`); await page.waitForSelector('#' + part); check(`rights.html#${part}`, 'rights.html', await page.evaluate(read, '')); }
     for (const q of ['legal', 'english', 'job']) { await page.goto(`${base}search.html?${q}#${q}`); await page.waitForSelector('h1'); check(`search for “${q}”`, 'search.html', await page.evaluate(read, '')); }
     /* The place with the most help lines, and the map with an open window. */
     await page.goto(base + 'find-help.html?county=South Lake Tahoe'); await page.click('#map-open'); await page.waitForSelector('.pin'); await page.locator('.pin').last().focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.group-pop');
@@ -39,9 +40,10 @@ test('no page has too many links to other websites', { timeout: 170000 }, async 
   } finally { await browser.close(); server.close(); }
   assert.deepEqual(bad, []);
 });
-test('find-help.html is the only exception, and only the Rights Hall links to an old immigration page', () => {
+test('find-help.html is the only exception, and nothing links to an old immigration page', () => {
   assert.deepEqual(Object.keys(NOT_COUNTED), ['find-help.html']);
-  const all = dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => /\.(html|js|xml)$/.test(f)).map(f => path.join(dir, f)), files = [...all('.'), ...all('js'), ...all('js/pages'), ...all('data')].filter(f => ![...OLD, 'sw.js'].includes(f));
-  const linking = name => files.filter(f => new RegExp(`["'\`(/]${name}\.html`).test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')));
-  assert.deepEqual(linking('immigration'), []); assert.deepEqual(linking('ice'), ['js/core.js']); assert.deepEqual(TOWN.buildings.filter(b => b.links.includes('ice')).map(b => b.id), ['rights']); OLD.forEach(f => assert.ok(fs.existsSync(path.join(ROOT, f)), 'not deleted: ' + f));
+  const all = dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => /\.(html|js|xml)$/.test(f)).map(f => path.join(dir, f)), files = [...all('.'), ...all('js'), ...all('js/pages'), ...all('data')].filter(f => !OLD.includes(f));
+  const linking = name => files.filter(f => new RegExp(`["'\`(/]${name}\\.html`).test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')));
+  OLD.forEach(f => { assert.deepEqual(linking(f.replace('.html', '')), []); assert.match(fs.readFileSync(path.join(ROOT, f), 'utf8'), /location\.replace\('rights\.html'/, f); });
+  assert.deepEqual(TOWN.buildings.filter(b => b.links.includes('rights')).map(b => b.id), ['rights']);
 });

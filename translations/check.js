@@ -8,8 +8,8 @@ const exists = f => fs.existsSync(path.join(root, f)), read = f => fs.readFileSy
 global.window = global;
 ['js/tasks.js', 'js/lessons.js', 'js/places.js', 'data/quests.js', 'data/town.js'].filter(exists).forEach(f => new Function(read(f))());
 const all = new Map(), notLiteral = [], add = (where, text) => { if (text && !all.has(text)) all.set(text, where); };
-DATA.stages.forEach(s => { add('My Journey', s.title); add('My Journey: words under the street', s.short); s.tasks.forEach(t => { const w = `Task: ${t.title}`; [t.title, t.time, t.what, t.why, ...t.how, t.needs, ...(t.know || []).flat()].forEach(x => add(w, x)); if (t.hard) [t.hard.title, t.hard.text, ...t.hard.words.map(x => x[1])].forEach(x => add(w, x)); }); });
-Object.values(DATA.links).forEach(l => [l.name, l.kind, l.detail, l.text].forEach(x => add('Links', x)));
+DATA.stages.forEach(s => { add('My Journey', s.title); add('My Journey: words under the street', s.short); s.tasks.forEach(t => { const w = `Task: ${t.title}`; [t.title, t.time, t.what, t.why, ...(t.how || []), t.needs, ...(t.know || []).flat()].forEach(x => add(w, x)); if (t.hard) [t.hard.title, t.hard.text, ...t.hard.words.map(x => x[1])].forEach(x => add(w, x)); }); });
+[...Object.values(DATA.links), ...DATA.help].forEach(l => [l.name, l.kind, l.detail, l.text].forEach(x => add('Links', x)));
 
 /* Sentences written in page code: t('...'), tr('...') and rich('...'). \' inside a sentence is an apostrophe. */
 const page = (f, where) => {
@@ -18,7 +18,7 @@ const page = (f, where) => {
   for (const m of code.matchAll(/\b(?:t|tr|rich)\(\s*(["`].{0,50})/g)) notLiteral.push(`${f}: ${m[1]}`);
 };
 /* The screen a file belongs to. A file that is not here gets the title of the page that loads it. */
-const WHERE = { 'js/core.js': 'Every page', 'js/placebox.js': 'Place box', 'js/pages/journey.js': 'My Journey', 'js/pages/home.js': 'Home', 'js/pages/help.js': 'Immigration Support and ICE', 'js/pages/info.js': 'Privacy, terms and similar', 'js/pages/timeline.js': 'Build your journey', 'js/pages/communities.js': 'Communities', 'js/pages/profile.js': 'Profile', 'js/pages/search.js': 'Search', 'js/pages/language.js': 'Lessons', 'js/pages/missing.js': 'Page not found',
+const WHERE = { 'js/core.js': 'Every page', 'js/placebox.js': 'Place box', 'js/pages/journey.js': 'My Journey', 'js/pages/home.js': 'Home', 'js/pages/info.js': 'Privacy, terms and similar', 'js/pages/timeline.js': 'Build your journey', 'js/pages/communities.js': 'Communities', 'js/pages/profile.js': 'Profile', 'js/pages/search.js': 'Search', 'js/pages/language.js': 'Lessons', 'js/pages/missing.js': 'Page not found',
   'data/help-lines.js': 'Help lines', 'js/planner.js': 'My Plan: reasons', 'js/answers.js': 'Imi’s questions', 'js/pages/ask.js': 'Imi’s questions', 'js/pages/plan.js': 'My Plan', 'js/pages/find-help.js': 'Find help near me', 'js/pages/settings.js': 'Settings', 'js/town.js': 'The town', 'js/rooms.js': 'The town: rooms', 'js/pages/quest.js': 'Quest page', 'js/pages/rights.js': 'Know your rights', 'js/stamps.js': 'Journey Book', 'js/mission.js': 'Daily mission', 'js/reminders.js': 'Reminders' };
 const html = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort(), titleOf = f => (read(f).match(/<title>(.*?)<\/title>/s)?.[1] || '').replace(' | Imminent', '');
 const whereOf = f => { if (WHERE[f]) return WHERE[f]; const users = html.filter(h => read(h).includes(`"${f}"`)); return users.length === 1 && titleOf(users[0]) || path.basename(f, '.js').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()); };
@@ -26,13 +26,13 @@ const whereOf = f => { if (WHERE[f]) return WHERE[f]; const users = html.filter(
 const DATA_FILES = ['js/tasks.js', 'js/lessons.js', 'js/places.js', 'js/areas.js', 'js/languages.js', 'data/quests.js', 'data/town.js', 'data/zip-places.js', 'data/region-outline.js'];
 const found = [...files('js'), ...files('js/pages'), ...files('data')].filter(f => !DATA_FILES.includes(f)), first = Object.keys(WHERE).filter(f => found.includes(f));
 [...first, ...found.filter(f => !first.includes(f))].forEach(f => {
-  if (f === 'js/pages/help.js') (DATA.help || []).forEach(l => [l.name, l.kind, l.detail].forEach(x => add(WHERE[f], x)));
   if (f === 'js/pages/info.js') { const info = read(f), a = info.indexOf('const PAGES'), b = info.indexOf('const [title'); if (a >= 0 && b > a) for (const m of info.slice(a, b).matchAll(/'((?:[^'\\]|\\.)*)'/g)) add(WHERE[f], m[1]); }
   page(f, whereOf(f));
 });
 
 /* The new quest pages. What is said aloud in English (say) stays in English, so it is not in the list. */
-const questText = q => { const p = q.page; return [q.cost, ...(p ? [p.time, p.imi.named, p.imi.plain, ...p.know, ...p.bring.items, p.bring.note, ...p.steps, p.wrong?.title, p.wrong?.before, p.wrong?.after, p.wrong?.after211, ...p.sources.map(s => s.name)] : [])].filter(Boolean); };
+const both = x => x?.text ? [x.text, x.no211] : [x];
+const questText = q => { const p = q.page; return [q.cost, ...(p ? [p.time, p.imi.named, p.imi.plain, ...p.know, ...p.bring.items, p.bring.note, ...both(p.today), ...p.steps.flatMap(both), ...both(p.stuck), p.wrong?.title, p.wrong?.before, p.wrong?.after, p.wrong?.after211, ...p.sources.map(s => s.name)] : [])].filter(Boolean); };
 const quests = global.QUESTS?.list || [], titles = Object.fromEntries(DATA.stages.flatMap(s => s.tasks).map(t => [t.id, t.title]));
 quests.forEach(q => questText(q).forEach(x => add(`Quest: ${titles[q.id]}`, x)));
 (global.TOWN?.buildings || []).forEach(b => [b.name, b.helper?.role, b.about, ...(b.voices || []).map(v => v.role), ...Object.values(b.talk).flat().filter(Boolean)].forEach(x => add('The town', x)));

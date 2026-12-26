@@ -50,10 +50,8 @@ DATA.pageNames = {
   home:{en:'Home',es:'Inicio',ko:'홈',zh:'首页'},
   timeline:{en:'Build your journey',es:'Arme su recorrido',ko:'내 여정 만들기',zh:'规划你的旅程'},
   journey:{en:'My Journey',es:'Mi recorrido',ko:'내 여정',zh:'我的旅程'},
-  imm:{en:'Immigration Support',es:'Apoyo migratorio',ko:'이민 지원',zh:'移民支持'},
   lang:{en:'Language Learning',es:'Aprendizaje de idiomas',ko:'언어 학습',zh:'语言学习'},
   com:{en:'Communities',es:'Comunidades',ko:'커뮤니티',zh:'社区'},
-  ice:{en:'ICE information',es:'Información sobre ICE',ko:'ICE 정보',zh:'ICE 信息'},
   circle:{en:'Community Circle',es:'Círculo comunitario',ko:'커뮤니티 모임',zh:'社区交流'},
   acc:{en:'Profile',es:'Perfil',ko:'프로필',zh:'个人资料'},
   more:{en:'More',es:'Más',ko:'더 보기',zh:'更多'}};
