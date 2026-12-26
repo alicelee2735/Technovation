@@ -1,8 +1,8 @@
-/* The 27 quests: where each one lives in the town, how long it takes, and when a plan needs it. See docs/CONTRACT.md, part 4.
+/* The 26 quests: where each one lives in the town, how long it takes, and when a plan needs it. See docs/CONTRACT.md, part 4.
    Titles are in js/tasks.js. Do not change an id: saved progress uses it.
    needs: false only when an answer makes the quest useless for this person. A skipped answer never hides a quest.
    page: the words of the new quest page. null = not written yet: the page must then show the old task, never made-up words.
-   checked: the day someone last read the official page in page.source.
+   checked: the day someone last read the official pages in page.sources.
 
    The shape of page. Words marked T are translated: show them with U.rich(). A new English sentence needs a new line in js/lang/.
    Words marked EN are said aloud in English: show them as they are, with lang="en" and a Listen button. Never translate them.
@@ -15,7 +15,7 @@
      say      EN  "What you can say": 3 to 6 lines. ___ is a gap the person fills in. Listen must pause there, not read it.
      wrong        "If something goes wrong": { title, before, say, after, after211 }, or null. title, before and after are T (after can have a link), say is EN.
                   after211 is used in place of after in counties where 2-1-1 works only during disasters: HELPLINES.has211(county) is false.
-     source       one official page: { name T, url }.
+     sources      1 or 2 official pages, one for each group of claims: [{ name T, url }].
    The reason line ("Because: ...") comes from PLANNER.reason, never from here. */
 (root => {
 const has = (a, k) => (a.household || []).includes(k);
@@ -52,13 +52,16 @@ const SCHOOL = {
     after: 'If you’re stuck, call [211](tel:211) or ask for the district office.',
     after211: 'If you’re stuck, ask for the district office.'
   },
-  source: { name: 'California Department of Education, enrollment toolkit', url: 'https://www.cde.ca.gov/ls/pf/if/documents/immtoolkitsafelyenroll.pdf' }
+  /* The toolkit: immigration status and papers for the address. The guide: no Social Security number, and school is free. */
+  sources: [
+    { name: 'California Department of Education, enrollment toolkit', url: 'https://www.cde.ca.gov/ls/pf/if/documents/immtoolkitsafelyenroll.pdf' },
+    { name: 'California Attorney General, “Know Your Educational Rights”', url: 'https://oag.ca.gov/system/files/media/appendix-g-know-your-educational-rights-english.pdf' }
+  ]
 };
 const list = [
   Q('understand-area', 'welcome', [20, 45], [], { needs: a => a.arrived !== 'more' }),
   Q('find-services', 'welcome', [20, 60], []),
   Q('discover-support', 'clinic', [30, 60], ['health'], { needs: a => a.doctor !== 'yes' || (a.priorities || []).includes('health') }),
-  Q('first-steps', 'welcome', [10, 15], [], { needs: () => false }),
   Q('understand-documents', 'rights', [20, 45], ['rights']),
   Q('find-reliable-legal', 'rights', [20, 60], ['rights']),
   Q('find-legal-help', 'rights', [30, 90], ['rights']),

@@ -10,6 +10,8 @@ const toQuestions = () => { if (place === 'plan') location.replace(U.URLS.ask + 
 if (toQuestions()) return;
 /* This page now shows one task. Its old first screen moved: all steps and the person's own tasks are in My Plan, the street is the town. */
 const isOwn = h => ['personal', 'personal-tasks', 'own-new'].includes(h) || h.startsWith('task-personal-');
+/* Imi's questions replaced this task. */
+if (place === 'task-first-steps') { location.replace(U.URLS.ask + location.search); return; }
 const toPlan = () => { if (place && !isOwn(place)) return false; location.replace(`${U.URLS.plan}${location.search}#${place || 'all'}`); return true; };
 if (new URLSearchParams(location.search).has('look') && !place) { location.replace(U.URLS.town + location.search); return; }
 if (toPlan()) return;
@@ -56,12 +58,12 @@ const without211 = x => {
   return { ...x, what: say(x.what), how: x.how.map(say), know: x.know?.map(k => k.map(say)), hard: x.hard && { ...x.hard, text: say(x.hard.text) }, links: links.length < x.links.length && !links.includes('findhelp') ? [...links, 'findhelp'] : links };
 };
 const taskPage = () => {
-  const county = PLACE.county(S.place || PLACE.find(S.county)) || ANSWERS.get().place?.county || '', open = openTask(), t = HELPLINES.has211(county) ? open : without211(open), l = U.stageTasks(t.s), here = inside[t.id], next = U.after(open), near = t.related.map(U.taskById).filter(x => x.s !== t.s);
+  const county = PLACE.county(S.place || PLACE.find(S.county)) || ANSWERS.get().place?.county || '', open = openTask(), t = HELPLINES.has211(county) ? open : without211(open), sources = QUESTS.get(open.id).page?.sources || [], l = U.stageTasks(t.s), here = inside[t.id], next = U.after(open), near = t.related.map(U.taskById).filter(x => x.s !== t.s);
   return `<section class="scene slim" id="task-${t.id}"><div class="in"><div class="slim-text"><p class="stage">${fromTown ? `<a id="to-town" href="${townDoor(t.id)}">${tr('Back to town')}</a>` : `<a id="to-plan" href="${U.URLS.plan}${ANSWERS.done() ? '' : '#all'}">${ANSWERS.done() ? tr('My Plan') : tr('All steps')}</a>`} / <span id="stage-name">${esc(t.stage.title)}</span></p><h1 id="task-title" tabindex="-1">${esc(t.title)}</h1></div><div class="slim-art">${ART.small(t.s)}${ART.person}</div></div></section>` + U.reader(`
 <section class="do" aria-label="${tr('Steps')}"><p class="what">${esc(t.what)}</p><div aria-live="polite">${stepper(t)}</div>
 <p class="facts"><b>${tr('Time: {time}', { time: esc(t.time) })}</b>${t.needs ? ` · <b>${t.checked ? tr('What to bring:') : tr('What you need:')}</b> ${esc(t.needs)}` : ''}</p><p class="why"><b>${tr('Why it matters:')}</b> ${esc(t.why)}</p>${U.keepBar()}</section>
 ${(t.know || []).map(([title, text]) => `<section class="know"><h2>${esc(title)}</h2><p>${U.mark(esc(text))}</p></section>`).join('')}${t.hard ? `<section class="card say-card" id="say-${t.id}"><h2>${tr('What you can say')}</h2>${U.bubble(t.hard.say[0])}<div class="say-row"><span class="speaker">${ART.person}</span><div class="actions">${U.listen(t.hard.say.join(' '))}</div></div></section>` : ''}
-<section id="resource-finder"><h2>${tr('Get real help')}</h2>${t.s === 1 ? U.LIMIT : ''}${here ? `<p class="inside"><a href="${here[0]}">${here[1]} →</a></p>` : ''}${U.linkList(t.links.map(id => DATA.links[id]).filter(l => !l.where || l.where.includes(county)))}${t.checked ? `<p class="help" id="checked">${tr('Last checked {date}', { date: new Date(t.checked + 'T12:00').toLocaleDateString(Imminent.locale, { month: 'long', day: 'numeric', year: 'numeric' }) })}</p>` : ''}</section>
+<section id="resource-finder"><h2>${tr('Get real help')}</h2>${t.s === 1 ? U.LIMIT : ''}${here ? `<p class="inside"><a href="${here[0]}">${here[1]} →</a></p>` : ''}${U.linkList(t.links.filter(id => !sources.length || !['cde', 'eduRights'].includes(id)).map(id => DATA.links[id]).filter(l => !l.where || l.where.includes(county)))}${sources.length ? `<p class="help" id="sources">${tr('Official sources:')} ${sources.map(x => U.out(x.url, tr(x.name))).join(' · ')}</p>` : ''}${t.checked ? `<p class="help" id="checked">${tr('Last checked {date}', { date: new Date(t.checked + 'T12:00').toLocaleDateString(Imminent.locale, { month: 'long', day: 'numeric', year: 'numeric' }) })}</p>` : ''}</section>
 <section>${t.hard ? U.more('hard', esc(t.hard.title), `<p>${esc(t.hard.text)}</p>${t.hard.say[1] ? `<p>${tr('You can also say:')} <b lang="en">“${esc(t.hard.say[1])}”</b></p>` : ''}${U.words(t.hard.words)}`) : ''}${U.more('mine', tr('Your notes'), notes(t))}</section>`,
 `<section><h2>${tr('More in {stage name}', { 'stage name': esc(t.stage.title) })}</h2><ul class="floors">${l.map(x => row(x, open, next)).join('')}</ul>${next && next.s !== t.s ? `<p class="near"><b>${tr('Next')}</b> <a href="${taskUrl(next)}">${esc(next.title)}</a></p>` : ''}${near.length ? `<p class="near">${tr('Close to this task:')} ${near.map(x => `<a href="${taskUrl(x)}">${esc(x.title)}</a>`).join(', ')}</p>` : ''}</section>`);
 };
@@ -73,7 +75,7 @@ window.addEventListener('imminent:stamp', ev => {
   queueMicrotask(async () => {
     if (!here()) return; if (going) document.getElementById('to-town').focus({ preventScroll: true });
     await STAMPS.play(id);
-    if (going === id) setTimeout(() => { going = ''; if (here()) location.replace(townDoor(id)); }, 700);
+    if (going === id) setTimeout(() => { going = ''; if (here()) location.replace(townDoor(id).replace('#', `?done=${id}#`)); }, 700);
   });
 });
 addEventListener('pageshow', ev => { if (ev.persisted) { going = ''; U.draw(); } });

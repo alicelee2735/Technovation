@@ -7,7 +7,7 @@ const A = U.URLS;
 /* The address, the name, one line about it, and English words that also find it. */
 const PAGES = [
   [A.home, t('Home'), t('Your next step'), 'Home Your next step'],
-  [A.plan, t('My Plan'), t('Today, this week, and all steps'), 'My Plan My Journey 27 tasks steps today this week this month'],
+  [A.plan, t('My Plan'), t('Today, this week, and all steps'), 'My Plan My Journey 26 tasks steps today this week this month'],
   [A.ask, t('Build your journey'), t('Questions that put the tasks in your order'), 'Build your journey questions Imi plan order'],
   [A.town, t('The Town'), t('Walk the town and visit its buildings'), 'The Town walk street buildings map'],
   [A.book, t('Journey Book'), t('You get a stamp for each task you finish.'), 'Journey Book stamp stamps finished tasks done'],
@@ -16,8 +16,7 @@ const PAGES = [
   [A.pron, t('Pronunciation Studio'), t('Listen, speak and record yourself'), 'Pronunciation Studio Listen, speak and record yourself'],
   [A.find, t('Find help near me'), t('Real groups around Sacramento, event calendars and a map'), 'Find help near me Communities Community Circle Real groups around Sacramento, event calendars and a map Meet people, conversation groups'],
   [A.lines, t('Help lines by county'), t('Phone numbers for urgent and local help'), 'Help lines by county Phone numbers for urgent and local help emergency crisis 911 211 988 food shelter'],
-  [A.rights, t('Know your rights'), t('Legal help, attorney, rights and scams'), 'Know your rights Immigration Support Legal help, attorney, rights and scams'],
-  [A.ice, t('ICE information'), t('Official pages, detainee locator and guides to your rights'), 'ICE information Official pages, detainee locator and guides to your rights'],
+  [A.rights, t('Know your rights'), t('Legal help and scam warnings'), 'Know your rights Legal help and scam warnings attorney lawyer immigration'],
   [A.settings, t('Settings'), t('Language, text size, your data, and Profile'), 'Settings language text size large letters delete data Spanish Korean Chinese'],
   [A.acc, t('Profile'), t('Your saved progress and how to delete it'), 'Profile Your saved progress and how to delete it'],
   [A.about, t('About and contact'), t('Who makes Imminent, how we check groups, report an error'), 'About and contact Who makes Imminent, how we check groups, report an error'],

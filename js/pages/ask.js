@@ -60,6 +60,9 @@ const goodbye = () => `<section class="ask is-last" id="ask-last">${scene(`<span
 const noSaving = () => `<section class="ask">${scene(t('Hi, I’m Imi. I help people settle in.'))}<div class="ask-side"><div class="ask-card"><h1 id="ask-title" tabindex="-1">${t('This browser does not let us save your plan.')}</h1><p class="ask-why">${t('Allow this site to save data in your browser settings, then open this page again. You can also read all steps without a plan.')}</p><div class="actions"><a class="btn" id="ask-all-steps" href="${URLS.plan}#all">${t('All steps')}</a></div></div></div></section>`;
 const view = () => !U.canSave() ? noSaving() : leaving ? goodbye() : !at ? opening() : stopped ? stop() : question();
 /* A new screen starts at the top, with the keyboard on its title. */
+/* The height of what is above this page: the white card and the room fill the rest of the window. */
+const fit = () => document.documentElement.style.setProperty('--bar-top', Math.round(document.getElementById('main').getBoundingClientRect().top + scrollY) + 'px');
+addEventListener('resize', fit); document.fonts?.ready.then(fit); document.addEventListener('drawn', fit);
 const show = () => {
   document.getElementById('main').innerHTML = ''; U.draw(); scrollTo(0, 0); document.getElementById('ask-title').focus({ preventScroll: true });
   if (!U.calm()) {

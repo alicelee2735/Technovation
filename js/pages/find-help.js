@@ -28,9 +28,9 @@ const day = d => new Date(d + 'T12:00').toLocaleDateString(Imminent.locale, { mo
 const kinds = g => `<p class="group-kinds">${g.kinds.map(k => KINDS[k]).join(' · ')}</p>`;
 /* Directions opens a map website with the group's public address. The person's own place is not sent. */
 const buttons = g => `<div class="group-buttons">${[
-  g.phone && `<a class="btn quiet" href="tel:+1${g.phone.replace(/\D/g, '')}">${t('Call')}<span class="vh"> ${esc(g.name)}, ${g.phone}</span></a>`,
-  g.address && `<a class="btn quiet" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(g.address)}" target="_blank" rel="noopener noreferrer">${t('Directions')}<span class="vh"> ${esc(g.name)} ${t('(opens another website)')}</span></a>`,
-  `<a class="btn quiet" href="${esc(g.site)}" target="_blank" rel="noopener noreferrer">${t('Website')}<span class="vh"> ${esc(g.name)} ${t('(opens another website)')}</span></a>`
+  g.phone && `<a class="btn" href="tel:+1${g.phone.replace(/\D/g, '')}">${t('Call')}<span class="vh"> ${esc(g.name)}, ${g.phone}</span></a>`,
+  g.address && `<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(g.address)}" target="_blank" rel="noopener noreferrer">${t('Directions')}<span class="vh"> ${esc(g.name)} ${t('(opens another website)')}</span></a>`,
+  `<a class="group-site" href="${esc(g.site)}" target="_blank" rel="noopener noreferrer">${t('Website')}<span class="vh"> ${esc(g.name)} ${t('(opens another website)')}</span></a>`
 ].filter(Boolean).join('')}</div>`;
 const card = ({ g, far }, i) => `<li id="group-${g.id}" class="group" data-group="${g.id}" tabindex="-1" ${i >= FIRST && !all ? 'hidden' : ''} ${g.id === chosen ? 'aria-current="true"' : ''}>
 <div class="group-top"><h3>${esc(g.name)}</h3>${far !== null ? `<p class="group-far">${t('{x} mi', { x: far < 10 ? far.toFixed(1) : Math.round(far) })}</p>` : ''}</div>${kinds(g)}<p>${esc(g.about)}</p>

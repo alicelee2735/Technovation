@@ -69,37 +69,46 @@ const house = (b, p, inside) => {
 };
 const G = TOWN.ground;
 const world = (p, inside = '') => `<div class="world" id="world"><img class="ground" src="assets/town/ground.png" alt="" width="${G.width}" height="${G.height}" style="left:${G.x}px;top:${G.y}px"><ul class="places">${TOWN.buildings.map(b => house(b, p, inside)).join('')}</ul>${inside || `<i class="goal" id="goal" hidden></i><i class="you" id="you"></i><a class="enter" id="enter" hidden>${t('Enter')}</a>`}</div>`;
+/* The small map: the roads, the nine buildings and the person as a dot. A tap walks to the nearest building.
+   It repeats what the buildings and “Go to” already offer, so the keyboard and screen readers skip it. */
+const EDGE = { x: -40, y: -60, w: 1664, h: 1100 };
+const map = p => `<div class="town-map" id="town-map" aria-hidden="true"><svg viewBox="${EDGE.x} ${EDGE.y} ${EDGE.w} ${EDGE.h}">${[...TOWN.roads, TOWN.square].map(([x, y, w, h]) => `<rect class="map-road" x="${x * TOWN.TILE}" y="${y * TOWN.TILE}" width="${w * TOWN.TILE}" height="${h * TOWN.TILE}"/>`).join('')}${TOWN.buildings.map(b => `<image class="${p?.next === b ? 'is-today' : ''}" href="assets/town/building-${b.id}.png" x="${b.tile.x * TOWN.TILE}" y="${b.tile.y * TOWN.TILE}" width="336" height="240"/>`).join('')}${p?.next ? `<rect class="map-today" x="${p.next.tile.x * TOWN.TILE - 8}" y="${p.next.tile.y * TOWN.TILE - 8}" width="352" height="256" rx="20"/>` : ''}<circle class="map-you" id="map-you" r="54"/></svg></div>`;
 const stage = () => {
   const p = ROOMS.plan();
   return `<section class="town" id="town" tabindex="-1" aria-labelledby="page-title"><h1 class="vh" id="page-title">${t('The Town')}</h1><div class="hud" id="hud">${ROOMS.top(p)}<div class="hud-side"><button type="button" class="town-button" id="go-to" data-do="town-list" aria-haspopup="dialog">${t('Go to')}</button>${ROOMS.toggle()}</div></div>
-${world(p)}<p class="hint" id="hint">${matchMedia('(pointer:coarse)').matches ? t('Tap a building') : t('Arrow keys, or tap a building')}</p><p class="vh" id="town-says" role="status"></p>
+${world(p)}${map(p)}<p class="hint" id="hint">${matchMedia('(pointer:coarse)').matches ? t('Tap a building') : t('Arrow keys, or tap a building')}</p><p class="vh" id="town-says" role="status"></p>
 <dialog class="goto" id="goto" aria-labelledby="goto-title"><div class="goto-head"><h2 id="goto-title">${t('Go to')}</h2><button type="button" class="goto-close" data-do="town-list-close" aria-label="${t('Close')}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><ul>${TOWN.buildings.map(b => `<li><button type="button" data-do="town-walk" data-value="${b.id}"><img src="assets/town/building-${b.id}.png" alt="" width="112" height="80"><span>${ROOMS.name(b)}</span>${p?.at(b) ? `<b class="number">${p.at(b)}</b>` : ''}</button></li>`).join('')}</ul></dialog></section>`;
 };
 
 /* ---------- Walking ---------- */
-let you = { x: 0, y: 0 }, face = 0, way = [], pace = 0, goal = null, arrived = null, door = null, told = null, frame = 0, last = 0, cam = null, look = null, size = { w: 0, h: 0, top: 0, bottom: 0 }, hint = 0, names = [];
+let you = { x: 0, y: 0 }, face = 0, way = [], pace = 0, goal = null, arrived = null, door = null, told = null, frame = 0, last = 0, cam = null, look = null, size = { w: 0, h: 0, top: 0, bottom: 0 }, hint = 0, names = [], zoom = 1;
 const keys = new Map(), ROW = { down: 0, left: 1, right: 2, up: 3 };
 const measure = () => {
   const el = $('town'); if (!el) return;
   el.style.setProperty('--town-top', Math.round(el.getBoundingClientRect().top + scrollY) + 'px');
-  const hud = $('hud'), box = el.getBoundingClientRect(), side = hud?.lastElementChild.getBoundingClientRect(), low = side && side.top > box.top + box.height / 2;
-  size = { w: el.clientWidth, h: el.clientHeight, top: hud ? hud.firstElementChild.getBoundingClientRect().bottom - box.top + 36 : 40, bottom: low ? box.bottom - side.top + 12 : 48 };
-  names = TOWN.buildings.map(b => { const name = document.querySelector(`.spot[data-id=${b.id}] .place-name`); return { el: name, b, wide: name.offsetWidth }; });
+  const hud = $('hud'), box = el.getBoundingClientRect(), side = hud?.lastElementChild.getBoundingClientRect(), low = side && side.top > box.top + box.height / 2, small = $('town-map')?.getBoundingClientRect() || { top: Infinity, width: 0 };
+  /* On a wide screen the pictures are drawn at 2 times their size, not 3, so more of the town fits. The numbers of the town stay the same. */
+  zoom = matchMedia('(min-width:1200px)').matches ? 2 / 3 : 1; const beside = (size.w = el.clientWidth) / 2 - TOWN.width * zoom / 2 > small.width + 24;
+  size = { w: size.w, h: el.clientHeight, top: hud ? hud.firstElementChild.getBoundingClientRect().bottom - box.top + 36 : 40, bottom: beside ? 64 : box.bottom - Math.min(small.top, low ? side.top : Infinity) + 12 };
+  names = TOWN.buildings.map(b => { const name = document.querySelector(`.spot[data-id=${b.id}] .place-name`); return { el: name, b, wide: name.offsetWidth, high: name.offsetHeight }; });
 };
-/* The camera keeps the person in the middle and stops at the edges of the town. Above and below there is room for the buttons. */
+/* The camera is in the numbers of the town. It keeps the person in the middle and stops at the edges of the town. Above and below there is room for the buttons. */
 const eye = () => {
   const at = look || you, one = (v, from, to, of) => to - from <= of ? (from + to - of) / 2 : Math.min(to - of, Math.max(from, v - of / 2));
-  return { x: one(at.x, -40, 1624, size.w), y: one(at.y, -size.top, TOWN.height + 8 + size.bottom, size.h) };
+  return { x: one(at.x, -40, 1624, size.w / zoom), y: one(at.y, -size.top / zoom, TOWN.height + 8 + size.bottom / zoom, size.h / zoom) };
 };
 const paint = now => {
   const moving = way.length || keys.size && !calm(), el = $('you'); if (!el) return;
-  el.style.transform = `translate(${Math.round(you.x - 24)}px,${Math.round(you.y - 24)}px)`; el.style.zIndex = Math.round(you.y + 24);
+  /* Whole pixels of the screen, so the pictures stay sharp. */
+  const px = v => Math.round(v * zoom) / zoom;
+  el.style.transform = `translate(${px(you.x - 24)}px,${px(you.y - 24)}px)`; el.style.zIndex = Math.round(you.y + 24);
   el.style.backgroundPosition = `${-48 * (moving ? Math.floor(now / 125) % 4 : 0)}px ${-48 * face}px`;
-  $('world').style.transform = `translate3d(${-Math.round(cam.x)}px,${-Math.round(cam.y)}px,0)`;
+  $('world').style.transform = `translate(${-Math.round(cam.x * zoom)}px,${-Math.round(cam.y * zoom)}px) scale(${zoom})`; $('world').style.setProperty('--back', 1 / zoom);
+  $('map-you').setAttribute('cx', you.x); $('map-you').setAttribute('cy', you.y);
   /* A name stays in view while a part of its building is in view: under the buttons, and inside the left and right edge. */
-  names.forEach(({ el, b, wide }) => {
-    const left = b.tile.x * TOWN.TILE - cam.x, up = b.tile.y * TOWN.TILE - cam.y, slack = Math.max(0, 168 - wide / 2), middle = left + 168;
-    const x = Math.min(slack, Math.max(-slack, middle < size.w / 2 ? Math.max(0, wide / 2 + 10 - middle) : Math.min(0, size.w - 10 - wide / 2 - middle))), y = Math.min(170, Math.max(0, size.top - 28 - (up - 22)));
+  names.forEach(({ el, b, wide, high }) => {
+    const half = 168 * zoom, middle = (b.tile.x * TOWN.TILE - cam.x) * zoom + half, slack = Math.max(0, half - wide / 2), up = (b.tile.y * TOWN.TILE - cam.y + 22) * zoom - high;
+    const x = Math.min(slack, Math.max(-slack, middle < size.w / 2 ? Math.max(0, wide / 2 + 10 - middle) : Math.min(0, size.w - 10 - wide / 2 - middle))), y = Math.min(170 * zoom, Math.max(0, size.top - 28 - up));
     el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
   });
 };
@@ -160,6 +169,11 @@ U.act['town-view'] = () => { U.listView(!U.listView()); show(); $('view').focus(
 /* ---------- Mouse, touch and keys ---------- */
 main.addEventListener('click', ev => {
   if (mode !== 'town' || ev.target.closest('.hud,.goto')) return;
+  const small = ev.target.closest('.town-map');
+  if (small) {
+    const box = small.firstElementChild.getBoundingClientRect(), x = EDGE.x + (ev.clientX - box.left) / box.width * EDGE.w, y = EDGE.y + (ev.clientY - box.top) / box.height * EDGE.h, far = b => Math.hypot(b.tile.x * TOWN.TILE + 168 - x, b.tile.y * TOWN.TILE + 120 - y);
+    $('town').focus({ preventScroll: true }); return visit([...TOWN.buildings].sort((a, b) => far(a) - far(b))[0]);
+  }
   const a = ev.target.closest('.place-link'), plain = !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey);
   if (a) {
     /* Enter on a building goes in. So does a tap when the person already stands there, or a second tap on the way. Any other tap starts the walk. */
@@ -167,7 +181,7 @@ main.addEventListener('click', ev => {
     ev.preventDefault(); $('town').focus({ preventScroll: true }); return visit(b);
   }
   if (ev.target.closest('.enter')) return;
-  const box = $('world').getBoundingClientRect(); $('town').focus({ preventScroll: true }); walk({ x: ev.clientX - box.left, y: ev.clientY - box.top });
+  const box = $('world').getBoundingClientRect(); $('town').focus({ preventScroll: true }); walk({ x: (ev.clientX - box.left) / zoom, y: (ev.clientY - box.top) / zoom });
 });
 /* Tab to a building: the camera shows it. The person stays. */
 main.addEventListener('focusin', ev => { if (mode !== 'town') return; const a = ev.target.closest('.place-link'), b = a?.matches(':focus-visible') && TOWN.get(a.hash.slice(1)); look = b ? { x: b.door.x, y: b.door.y - 100 } : null; wake(); });
@@ -189,13 +203,14 @@ addEventListener('blur', () => { keys.clear(); });
 addEventListener('resize', () => { if (mode === 'town') { measure(); cam = eye(); wake(); } });
 
 /* ---------- The town, a room or the list ---------- */
-let mode = '', inside = null;
+/* finished: the step that was done just now. The task page sends it once, and the helper of that room says something about it. */
+let mode = '', inside = null, finished = search.get('done') || '';
 let TITLE = document.title;
 const view = () => mode === 'room' ? ROOMS.room(inside) : mode === 'list' ? ROOMS.list() : mode === 'reveal' ? reveal() : stage();
 const show = () => {
   const b = TOWN.get(hash() || ''), from = inside;
   way = []; keys.clear(); goal = arrived = door = told = look = null; clearTimeout(hint);
-  mode = U.listView() ? 'list' : b ? 'room' : 'town'; inside = mode === 'room' ? b : null; if (inside) ROOMS.enter(b);
+  mode = U.listView() ? 'list' : b ? 'room' : 'town'; inside = mode === 'room' ? b : null; if (inside) ROOMS.enter(b, finished); finished = ''; ROOMS.quiet();
   main.innerHTML = ''; document.body.dataset.town = mode; U.draw(); scrollTo(0, 0);
   document.title = inside ? TITLE.replace(/^[^|]+(?= \|)/, () => TOWN.label(b)) : TITLE;
   if (mode === 'room') ROOMS.entered();

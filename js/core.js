@@ -4,9 +4,9 @@ Imminent.run(() => {
 'use strict';
 const page = document.body.dataset.page, t = Imminent.t, rich = Imminent.rich, mark = Imminent.mark;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const URLS = { home: 'index.html', journey: 'journey.html', timeline: 'ask.html', lang: 'language.html', pron: 'language.html#speak', imm: 'immigration.html', ice: 'ice.html', com: 'find-help.html', acc: 'profile.html', search: 'search.html', privacy: 'privacy.html', terms: 'terms.html', disclaimer: 'disclaimer.html', accessibility: 'accessibility.html', about: 'about.html', credits: 'credits.html', lines: 'find-help.html#lines',
-  /* The new addresses, docs/CONTRACT.md part 8. learn and rights point to the present pages until the new ones are ready. */
-  ask: 'ask.html', plan: 'plan.html', town: 'town.html', book: 'book.html', mission: 'mission.html', learn: 'language.html', find: 'find-help.html', rights: 'immigration.html', settings: 'settings.html' };
+const URLS = { home: 'index.html', journey: 'journey.html', timeline: 'ask.html', lang: 'language.html', pron: 'language.html#speak', com: 'find-help.html', acc: 'profile.html', search: 'search.html', privacy: 'privacy.html', terms: 'terms.html', disclaimer: 'disclaimer.html', accessibility: 'accessibility.html', about: 'about.html', credits: 'credits.html', lines: 'find-help.html#lines',
+  /* The new addresses, docs/CONTRACT.md part 8. learn points to the present page until the new one is ready. rights opens the Rights Hall until rights.html exists: nothing may link to the old immigration.html and ice.html. */
+  ask: 'ask.html', plan: 'plan.html', town: 'town.html', book: 'book.html', mission: 'mission.html', learn: 'language.html', find: 'find-help.html', rights: 'town.html#rights', settings: 'settings.html' };
 /* Text size. It is remembered on this device, like the language, and set here before anything is drawn, so the text never jumps. */
 const TEXT = 'imminent-text', SIZES = ['normal', 'large', 'largest'];
 const textSize = next => {
@@ -76,7 +76,7 @@ const tell = name => window.dispatchEvent(new CustomEvent('imminent:' + name));
 const keep = () => { kept = true; save(); tell('kept'); };
 const forget = async () => {
   try {
-    [KEPT, KEPT_DATA, 'immily', LANG, TEXT, LIST, 'imminent.mission'].forEach(k => localStorage.removeItem(k));
+    [KEPT, KEPT_DATA, 'immily', LANG, TEXT, LIST, 'imminent.mission', 'imminent.town'].forEach(k => localStorage.removeItem(k));
     [TAB_DATA, 'imminent-profile', 'imminent.mission', 'imminent.town'].forEach(k => sessionStorage.removeItem(k));
     indexedDB.deleteDatabase('imminent-community');
   } catch { /* nothing was saved */ }
@@ -177,11 +177,12 @@ const lessonsDone = () => Object.values(S.ld).filter(Boolean).length;
 /* Voices stored on the device come first. Other voices send the phrase to the company that makes them. */
 const voices = () => { const all = window.speechSynthesis ? speechSynthesis.getVoices().filter(v => /^en[-_]US$/i.test(v.lang)) : [], own = all.filter(v => v.localService); return own.length ? own : all; };
 const voice = () => { const list = voices(); return list.find(v => v.voiceURI === S.voice) || list.find(v => v.default) || list[0]; };
-const say = (text, slow) => {
+/* lang: for words that are translated. English to practise is always American English. */
+const say = (text, slow, lang = 'en-US') => {
   if (!window.speechSynthesis) return toast(t('This browser can’t read out loud. You can still read the words.'));
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = slow ? .6 : .9;
-  const v = voice(); if (v) u.voice = v;
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = slow ? .6 : .9;
+  const v = lang === 'en-US' ? voice() : speechSynthesis.getVoices().filter(x => x.lang.slice(0, 2) === lang.slice(0, 2)).sort((a, b) => b.localService - a.localService)[0]; if (v) u.voice = v;
   speechSynthesis.speak(u);
 };
 
@@ -210,7 +211,7 @@ const header = (title, line, art, above = '', below = '') => `<section class="sc
 /* The Reader layout: one column to read, and a rail at the right that stays in view. On small screens the rail comes after the column. */
 const reader = (column, rail) => `<div class="in reader"><div class="column">${column}</div><div class="rail">${rail}</div></div>`;
 /* Three places to start, for Search and for the page people see when an address is wrong. */
-const starts = () => `<section class="card"><h2>${t('Start here')}</h2><ul class="links one"><li><a href="${URLS.plan}#all">${t('All steps')}</a><p>${t('All 27 tasks')}</p></li><li><a href="${URLS.find}#legal">${t('Find legal help')}</a><p>${t('Find help near me')}</p></li><li>${out('https://211.org/', '211')}<p>${t('Help anywhere in the country')}</p></li></ul></section>`;
+const starts = () => `<section class="card"><h2>${t('Start here')}</h2><ul class="links one"><li><a href="${URLS.plan}#all">${t('All steps')}</a><p>${t('All 26 tasks')}</p></li><li><a href="${URLS.find}#legal">${t('Find legal help')}</a><p>${t('Find help near me')}</p></li><li>${out('https://211.org/', '211')}<p>${t('Help anywhere in the country')}</p></li></ul></section>`;
 const keepBar = () => kept
   ? `<p class="keep">${rich('Your progress is saved on this device. [See or delete it](profile.html)')}</p>`
   : `<p class="keep">${t('Your progress will be lost when you close this tab.')} <button type="button" class="link" id="keep" data-do="keep">${t('Keep it on this device')}</button></p>`;
@@ -224,11 +225,11 @@ const MENU = [
   ['town', t('The Town'), t('Walk the town and visit its buildings'), '<path d="M2.5 21h19M4.5 21v-9l5-4 5 4v9M8 21v-4.5h3V21M14.5 21V3h5v18M17 7v.01M17 11v.01M17 15v.01"/>', ['town', 'journey', 'book']],
   ['learn', t('Learn English'), t('Lessons, daily mission, and pronunciation'), '<path d="M3 4.5h18v12.5h-9L7 21v-4H3zM8.5 13.5l3.5-6 3.5 6M9.7 11.5h4.6"/>', ['lang', 'english', 'learn', 'mission']],
   ['find', t('Find help near me'), t('Groups, a map, and help lines by county'), '<path d="M12 21.5s7.5-7 7.5-12.2a7.5 7.5 0 0 0-15 0c0 5.2 7.5 12.2 7.5 12.2z"/><circle cx="12" cy="9.3" r="2.7"/>', ['find']],
-  ['rights', t('Know your rights'), t('Legal help, scam warnings, and what to do if ICE comes'), '<path d="M12 3v18M7.5 21h9M4 6.5h16M4 6.5l-2.5 7h5zM20 6.5l-2.5 7h5zM1.5 13.5a2.5 2.5 0 0 0 5 0M17.5 13.5a2.5 2.5 0 0 0 5 0"/>', ['imm', 'rights', 'ice']],
+  ['rights', t('Know your rights'), t('Legal help and scam warnings'), '<path d="M12 3v18M7.5 21h9M4 6.5h16M4 6.5l-2.5 7h5zM20 6.5l-2.5 7h5zM1.5 13.5a2.5 2.5 0 0 0 5 0M17.5 13.5a2.5 2.5 0 0 0 5 0"/>', ['imm', 'rights', 'ice']],
   ['settings', t('Settings'), t('Language, text size, your data, and Profile'), '<path d="M3 7h9.5M18.5 7H21M3 17h3.5M12.5 17H21"/><circle cx="15.5" cy="7" r="3"/><circle cx="9.5" cy="17" r="3"/>', ['settings']]
 ];
 const NAMES = Object.fromEntries(MENU);
-const FOOT = [[t('Your journey'), ['home', 'plan', 'town', 'acc', 'settings']], [t('Get help'), ['find', 'lines', 'rights', 'ice', 'search']], [t('Learn English'), ['learn', 'pron']]];
+const FOOT = [[t('Your journey'), ['home', 'plan', 'town', 'acc', 'settings']], [t('Get help'), ['find', 'lines', 'rights', 'search']], [t('Learn English'), ['learn', 'pron']]];
 const RULES = ['about', 'privacy', 'terms', 'disclaimer', 'accessibility', 'credits'];
 const isHere = k => k === page || MENU.find(([id]) => id === k)?.[4][0] === page;
 const link = k => `<a href="${URLS[k]}" ${isHere(k) ? 'aria-current="page"' : ''}>${esc(NAMES[k] || pageName(k))}</a>`;

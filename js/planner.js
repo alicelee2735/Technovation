@@ -62,7 +62,7 @@ const reason = r => {
     priority: t('Because you chose “{need}”.', { need: NEED[r.values?.priority] })
   }[r.key] || '';
 };
-/* All 27 tasks for the rest of the site: the plan first, then the tasks outside it. */
+/* All 26 tasks for the rest of the site: the plan first, then the tasks outside it. */
 const rows = () => {
   const p = plan(root.ANSWERS.get()), row = (id, tier, score) => ({ task: root.U.taskById(id), tier, score, reason: reason(p.reasons[id]), group: '' });
   return [...p.all.map((id, i) => row(id, 1, i)), ...root.QUESTS.list.filter(q => !p.all.includes(q.id)).map((q, i) => row(q.id, 30, i))];

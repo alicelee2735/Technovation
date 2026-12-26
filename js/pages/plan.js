@@ -1,4 +1,4 @@
-/* My Plan. plan.html is the plan, plan.html#all is all 27 tasks. The order comes from js/planner.js. */
+/* My Plan. plan.html is the plan, plan.html#all is all 26 tasks. The order comes from js/planner.js. */
 Imminent.run(() => {
 'use strict';
 const { esc, t, rich, S, URLS } = U;

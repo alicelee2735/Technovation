@@ -11,7 +11,8 @@
 .group p+p,.group-pop p+p{margin-top:10px}.group-top{display:flex;justify-content:space-between;align-items:baseline;gap:24px}.group h3{font-size:1.4rem;line-height:1.25;letter-spacing:-.01em}
 .group-far{flex:none;font-weight:700;color:var(--blue);white-space:nowrap}.group-kinds{margin-block:6px 10px;color:var(--soft);font-size:var(--t-small);font-weight:600}
 .group-where{display:flex;flex-wrap:wrap;gap:2px 24px;color:var(--soft)}
-.group-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.group-buttons .btn{min-height:48px;padding:8px 22px;font-size:1.0625rem;border-width:2px}
+.group-site{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px;font-size:1rem;font-weight:600}
+.group-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}.group-buttons .btn{min-height:48px;padding:8px 22px;font-size:1.0625rem;border-width:2px}
 .group-last{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:44px;font-size:var(--t-small);color:var(--soft)}.group .group-last{margin-top:10px}.group-last a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 /* The chosen group: a blue line at the left and a light background, inside the lines of the list */
 .is-open .group{padding-inline:20px;margin-inline:-20px}.is-open .group[aria-current],.is-open .group[aria-current]:focus{background:var(--pale);box-shadow:inset 4px 0 0 var(--blue)}
@@ -27,7 +28,7 @@
 #find-map .leaflet-popup-content{margin:20px;font-size:1rem;line-height:1.5}#find-map .leaflet-popup-content p{margin:0!important}#find-map .leaflet-popup-content p+p{margin-top:8px!important}
 #find-map .leaflet-popup-scrolled{border:0}
 .group-name{padding-right:36px;font-size:1.2rem;font-weight:800;line-height:1.3}.group-pop+.group-pop{margin-top:20px;padding-top:20px;border-top:var(--line)}
-.group-pop .group-buttons{gap:8px;margin-top:16px}.group-pop .btn{color:var(--blue);padding:8px 12px;font-size:1rem}
+.group-pop .group-buttons{gap:8px;margin-top:16px}.group-pop .btn{color:var(--white);padding:8px 12px;font-size:1rem}
 #find-map a.leaflet-popup-close-button{top:4px;right:4px;width:44px;height:44px;font:400 28px/42px var(--font);color:var(--soft)}
 .leaflet-control-attribution a{color:var(--blue)}
 /* The county of the visitor comes first */
@@ -53,6 +54,6 @@
 .finder-form{grid-template-columns:1fr}.finder-form>.btn{display:none}
 /* Short, so that the first groups come soon. */
 .map-ask{padding:18px 20px}.map-ask p{margin:0;font-size:1rem;line-height:1.45}.finder:not(.is-open) .map-ask h2,.map-few{display:none}.map-ask .btn{margin-top:12px;min-height:48px}.group{padding-top:28px}.group-top{gap:16px}.group h3{font-size:1.3rem}
-.group-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.group-buttons .btn{justify-self:stretch;padding:8px;font-size:1rem}
+.group-buttons{gap:8px}.group-buttons .btn{flex:1 1 0;padding:8px;font-size:1rem}
 }
 @media (prefers-reduced-motion:no-preference){.finder-list{transition:height .16s ease-out}.is-pulled .finder-list{transition:none}.pin svg{transition:scale .16s ease-out}}

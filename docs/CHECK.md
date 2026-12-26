@@ -14,13 +14,12 @@
 
 ## 2. Facts that were confirmed, but not by the source line on the page
 
-A quest page has one official source. For the School quest it is the California Department of Education toolkit. We opened it: it confirms that nobody must share a child's immigration or citizenship status, and that an energy bill, a lease or a pay stub can be used. These sentences rest on another page, the California Attorney General's “Know Your Educational Rights” guide, which the site already links from the present School task:
+A quest page has one or two official sources, one for each group of claims. The School quest has both of these:
 
-- “You also do not need a Social Security number.” The guide says a Social Security number is “never needed for school enrollment”.
-- “Every child in California can go to public school”, and “Free.” The guide says all children in California have the right to a free public education, whatever their immigration status.
-- “A birth certificate” as proof of age rests on the Attorney General's guidance for schools (it says “Certified copy of birth record”).
+- The California Department of Education toolkit: nobody must share a child's immigration or citizenship status, and an energy bill, a lease or a pay stub can be used for the address.
+- The California Attorney General's “Know Your Educational Rights” guide: a Social Security number is “never needed for school enrollment”, and all children in California have the right to a free public education.
 
-Decision for Alessandra: keep the toolkit as the one source, or use the Attorney General's guide, which covers more of the page but not the papers for an address. These pages were read with a tool that gives a stored copy (October to December 2026). A person should open both links once before the page goes live.
+“A birth certificate” as proof of age rests on the Attorney General's guidance for schools (it says “Certified copy of birth record”). These pages were read with a tool that gives a stored copy (October to December 2026). A person should open both links once before the quest page goes live.
 
 “About 20 minutes” is an estimate from the brief, not a fact from a source.
 
@@ -42,9 +41,9 @@ Decision for Alessandra: keep the toolkit as the one source, or use the Attorney
 
 We don't write these. Alessandra has to deliver them.
 
-**26 quest pages.** The brief says “the other 19”, but 27 tasks minus the School page is 26. Nineteen is the number of tasks that did not get new text on December 25. The other seven did get new text that day (marked * here), but not in the form of the new template. Please say if those seven need new words too, or if their present words may be put into the template. Until then these 26 open the present task page.
+**25 quest pages.** The brief says “the other 19”, but 26 tasks minus the School page is 25. Nineteen is the number of tasks that did not get new text on December 25. The other seven did get new text that day (marked * here), but not in the form of the new template. Please say if those seven need new words too, or if their present words may be put into the template. Until then these 25 open the present task page.
 
-- Welcome Hall: `understand-area`, `find-services` *, `first-steps` (Imi's questions replace this one, so maybe it needs no page)
+- Welcome Hall: `understand-area`, `find-services` *
 - Clinic: `discover-support` *
 - Rights Hall: `understand-documents`, `find-reliable-legal` *, `find-legal-help`, `avoid-scams` *
 - Home: `understand-renting` *, `find-housing-help`, `utilities-services`
@@ -54,24 +53,21 @@ We don't write these. Alessandra has to deliver them.
 - Workshop: `prepare-resume`, `job-applications`, `interview-preparation`, `workplace-expectations` *, `employment-resources`
 - Community Center: `cultural-communities`, `local-events`, `community-organizations`, `same-language-community`, `participate`
 
-Each page needs: minutes, cost (only if a source says it), one sentence from Imi, Know this (if a right or a warning applies), Bring and its note, 3 to 6 steps, 3 to 6 lines to say, If something goes wrong, one official source, and the date someone read it.
+Each page needs: minutes, cost (only if a source says it), one sentence from Imi, Know this (if a right or a warning applies), Bring and its note, 3 to 6 steps, 3 to 6 lines to say, If something goes wrong, one or two official sources, and the date someone read it.
 
 **Other words**
 
 | Missing | Needed for |
 | --- | --- |
 | The text of Know your rights: the legal helper list, scam warnings, what to do if ICE comes, with lines to say. At most 3 outside sources | `rights.html` |
-| What the helper says in each of the nine rooms: one or two short sentences | The rooms in the town |
-| First names of the helpers in the eight buildings other than the Welcome Hall. Market Square has two: a bank teller and a bus driver. And whether “Imi” stays | The rooms in the town |
-| Home: the one-line captions of the three samples under “What you get” | Home |
-| Home: the four short steps of “How it works” | Home |
-| The one-line description under each of the six menu rows | The menu |
 | “If something goes wrong”: the title and the words for each quest | Quest pages |
 | The handout for partners and the 10-minute classroom activity | Teachers and libraries, not the site |
 | Spanish, Korean and Chinese for every new sentence, by a person. `translations/*.csv` lists them as NEEDS TRANSLATION | Every page |
 
 ## 6. Added in Wave 2
 
-**Words still missing:** the nine room dialogues (the helpers now say only what is in their building) and a line for Imi when every step is done.
+The room dialogue and Imi's line for a finished plan are in, as delivered. The calendar and mission sentences are approved.
 
-**Short sentences Claude wrote, to be checked by Alessandra:** the texts of the daily mission, the Journey Book, the calendar file, the friend link, “Add Imminent to your home screen”, the message when a browser blocks saving, the new lines in Privacy, and the six task sentences for El Dorado and Sutter.
+**Short sentences Claude wrote, to be checked by Alessandra:** “Add Imminent to your home screen”, the message when a browser blocks saving, the new lines in Privacy, and the six task sentences for El Dorado and Sutter.
+
+**Added after the Wave 2 review, to be checked too:** the Findhelp sentence that Home shows in El Dorado and Sutter instead of “call 211”, “Here are groups.” and “This is where to find people.” (the Community Center lines without a place), “1 stamp” for the first stamp, and two Privacy lines: about the rooms opened today, and about the voice of the helpers.

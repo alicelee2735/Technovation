@@ -425,6 +425,7 @@ const PEOPLE = {
   school: { skin: 'tan', hair: ['side', 'black'], top: ['#6a9fd6', '#a1cdfb', '#e9f4ff'], legs: ['#0b2f5f', '#1b4e8d'] },
   clinic: { skin: 'olive', hair: ['scarf', null], top: ['#a9bdd4', '#ffffff', '#ffffff'], legs: ['#3a6ca9', '#4f86c6'] },
   market: { skin: 'light', hair: ['side', 'brown'], top: ['#a9bdd4', '#ffffff', '#ffffff'], legs: ['#0b2f5f', '#103f7a'] },
+  bea: { skin: 'tan', hair: ['bob', 'black'], top: ROOF2.slice(0, 3), legs: ['#34465f', '#4d6179'] },
   cafe: { skin: 'deep', hair: ['puff', 'black'], top: ['#6a9fd6', '#c3e0fd', '#e9f4ff'], legs: ['#0b2f5f', '#103f7a'] },
   center: { skin: 'tan', hair: ['thin', 'white'], top: ROOF1, legs: ['#4d6179', '#6b8099'] }
 };
@@ -432,6 +433,8 @@ const inks = p => {                                                 // letters t
   const k = SKIN[p.skin], h = p.hair[1] ? HAIR[p.hair[1]] : [ROOF3[0], ROOF3[1], ROOF3[3]];
   return { S: k[1], s: k[0], h: k[2], H: h[1], d: h[0], l: h[2], T: p.top[1], t: p.top[0], u: p.top[2], q: p.top[0], P: p.legs[1], p: p.legs[0], B: SLATE[0], E: INK, C: SKY[1], c: SKY[0], M: p.skin === 'deep' ? HAIR.brown[0] : SKIN.brown[0], W: WHITE };
 };
+/* A driver's cap: a crown, a light band and a brim. */
+const cap = (c, x, y, w) => { const h = w > 10 ? 4 : 2; c.rect(x, y, w, h, ROOF1[1]).rect(x + 1, y - 1, w - 2, 1, ROOF1[1]).rect(x + 1, y, w - 3, 1, ROOF1[3]).rect(x, y + h, w, 1, SKY[1]).rect(x - 1, y + h + 1, w + 2, 1, ROOF1[0]); };
 /* What each person wears or holds, on top of the body. */
 const WEAR = {
   welcome(c) { imiScarf(c, 0); },
@@ -440,6 +443,7 @@ const WEAR = {
   workshop(c) { c.rect(5, 14, 6, 6, ROOF1[1]).rect(5, 14, 6, 1, ROOF1[3]).set(5, 13, ROOF1[1]).set(10, 13, ROOF1[1]).set(5, 12, ROOF1[1]).set(10, 12, ROOF1[1]).rect(6, 17, 4, 2, ROOF1[0]).set(8, 16, STONE[3]); },
   school(c) { c.map(0, 6, beard, inks(PEOPLE.school)); c.rect(5, 13, 6, 6, ROOF2[1]).rect(5, 13, 1, 6, ROOF2[2]).rect(7, 12, 2, 3, WHITE).set(7, 13, SKY[0]).set(6, 12, WHITE).set(9, 12, WHITE); },
   clinic(c) { c.rect(7, 14, 2, 5, ROOF1[1]).rect(6, 14, 1, 5, WALL[0]).rect(9, 14, 1, 5, WALL[0]).rect(10, 15, 1, 2, SKY[0]).set(5, 17, WALL[1]); },
+  bea(c) { cap(c, 4, 1, 8); c.rect(7, 12, 2, 3, WHITE).rect(7, 13, 1, 4, SKY[1]).set(8, 13, SKY[0]).rect(4, 14, 2, 1, SKY[2]).set(10, 15, STONE[3]); },
   market(c) { c.rect(5, 13, 6, 6, ROOF1[1]).rect(7, 12, 2, 4, WHITE).rect(5, 13, 1, 6, ROOF1[2]).rect(7, 13, 1, 3, ROOF3[0]).rect(8, 13, 1, 2, ROOF3[1]).set(9, 16, SKY[2]); },
   cafe(c) { c.rect(5, 14, 6, 6, ROOF2[1]).rect(5, 14, 6, 1, ROOF2[3]).set(5, 13, ROOF2[1]).set(10, 13, ROOF2[1]).set(5, 12, ROOF2[1]).set(10, 12, ROOF2[1]); c.rect(3, 9, 1, 1, SKY[1]).rect(12, 9, 1, 1, SKY[1]); c.rect(6, 15, 3, 3, WHITE).set(9, 15, WHITE).set(10, 16, WHITE).set(9, 17, WHITE); },
   center(c) { c.rect(6, 12, 4, 1, SKY[1]).rect(4, 15, 8, 1, SKY[1]).rect(4, 16, 8, 1, SKY[2]).set(5, 5, WHITE).set(10, 5, WHITE); c.rect(6, 9, 4, 1, HAIR.white[1]); }
@@ -543,6 +547,7 @@ const CLOSE = {
   workshop(c, k) { c.rect(4, 9, 2, 5, k.H).rect(18, 9, 2, 5, k.d).rect(7, 20, 2, 4, ROOF1[1]).rect(15, 20, 2, 4, ROOF1[1]).rect(7, 20, 1, 4, ROOF1[3]).rect(8, 22, 8, 2, ROOF1[1]).rect(9, 22, 6, 1, ROOF1[3]); },
   school(c, k) { c.rect(6, 12, 1, 3, k.H).rect(17, 12, 1, 3, k.d).rect(7, 14, 1, 3, k.H).rect(16, 14, 1, 3, k.d).rect(8, 16, 8, 2, k.H).rect(9, 18, 6, 1, k.d).rect(8, 13, 7, 1, k.H).rect(8, 14, 1, 2, k.H).rect(15, 13, 1, 3, k.d).rect(11, 13, 2, 1, k.s).rect(11, 16, 2, 1, k.l); c.rect(8, 20, 8, 4, ROOF2[1]).poly([[8, 20], [16, 20], [12, 23]], WHITE); c.rect(6, 21, 2, 3, ROOF2[1]).rect(16, 21, 2, 3, ROOF2[1]); },
   clinic(c, k) { c.rect(4, 9, 3, 5, k.H).rect(17, 9, 3, 5, k.d).rect(10, 22, 4, 2, ROOF1[1]).rect(9, 22, 1, 2, WALL[0]).rect(14, 22, 1, 2, WALL[0]).rect(17, 22, 3, 2, SKY[1]); },
+  bea(c, k) { cap(c, 5, 2, 14); c.poly([[8, 19], [16, 19], [12, 23]], WHITE); c.rect(10, 18, 4, 1, k.s).rect(11, 20, 2, 4, SKY[1]).rect(11, 20, 2, 1, SKY[0]).rect(4, 22, 3, 1, SKY[2]); },
   market(c, k) { c.rect(6, 20, 12, 4, ROOF1[1]).rect(6, 20, 1, 4, ROOF1[3]).poly([[8, 19], [16, 19], [12, 24]], WHITE); c.rect(10, 18, 4, 1, k.s).rect(11, 20, 2, 4, ROOF3[1]).rect(11, 20, 2, 1, ROOF3[0]).rect(15, 22, 2, 1, SKY[2]); },
   cafe(c) { c.rect(7, 20, 2, 4, ROOF2[1]).rect(15, 20, 2, 4, ROOF2[1]).rect(8, 22, 8, 2, ROOF2[1]).rect(9, 22, 6, 1, ROOF2[3]).dots([[4, 13], [19, 13]], SKY[1]); },
   center(c, k) { c.rect(8, 14, 8, 1, HAIR.white[1]).rect(9, 13, 6, 1, HAIR.white[2]).rect(11, 13, 2, 1, k.s).rect(8, 19, 8, 1, ROOF1[3]).rect(8, 20, 8, 1, ROOF1[0]).rect(4, 22, 16, 1, SKY[1]).rect(1, 23, 22, 1, SKY[2]); }
@@ -864,7 +869,7 @@ const png = c => {
 const FILES = {};
 const add = (name, w, h, draw) => { FILES[`${name}.png`] = { w, h, draw }; };
 Object.keys(BUILDINGS).forEach(id => { add(`building-${id}`, 112, 80, () => building(id)); add(`room-${id}`, 160, 112, () => room(id)); add(`portrait-${id}`, 24, 24, () => portrait(id)); if (id !== 'welcome') add(`helper-${id}`, 16, 24, () => person(id)); });
-add('imi', 64, 24, imi); add('avatar', 64, 64, avatar); add('ground', TOWN.ground.width / TOWN.PIXEL, TOWN.ground.height / TOWN.PIXEL, groundAll); add('grass', 16, 16, grass); add('lamp', 22, 36, () => streetLamp(false)); add('lamp-banner', 22, 36, () => streetLamp(true)); add('stamp', 32, 32, stamp); add('home-scene', 187, 154, homeScene);
+add('portrait-bea', 24, 24, () => portrait('bea')); add('helper-bea', 16, 24, () => person('bea')); add('imi', 64, 24, imi); add('avatar', 64, 64, avatar); add('ground', TOWN.ground.width / TOWN.PIXEL, TOWN.ground.height / TOWN.PIXEL, groundAll); add('grass', 16, 16, grass); add('lamp', 22, 36, () => streetLamp(false)); add('lamp-banner', 22, 36, () => streetLamp(true)); add('stamp', 32, 32, stamp); add('home-scene', 187, 154, homeScene);
 
 /* The check reads the saved files. It looks at the size, at the total weight, and at every colour:
    orange, brown and yellow only as skin and hair, and only in pictures with people; red only in the heart; green only in plants and grass. */

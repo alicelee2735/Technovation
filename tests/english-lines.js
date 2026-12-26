@@ -53,7 +53,7 @@ const isEnglish = (line, english, lang, same, waiting) => {
   const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && /js\/core\.js/.test(read(f))).sort();
   /* Parts of a page with their own address. A row with many addresses counts each different line once. */
   const rows = [['Menu (every page)', pages.slice(0, 1), true], ...pages.map(p => [p, [p]])];
-  const extra = [['journey.html', 'journey.html, first question', ['journey.html#plan']], ['journey.html', 'journey.html, 27 tasks', taskIds.map(id => `journey.html#task-${id}`)], ['language.html', 'language.html, a lesson', ['language.html#lesson']], ['language.html', 'language.html, speaking', ['language.html#speak']], ['quest.html', 'quest.html, new quests', data.QUESTS.list.filter(q => q.page).map(q => `quest.html?id=${q.id}`)]];
+  const extra = [['journey.html', 'journey.html, first question', ['journey.html#plan']], ['journey.html', 'journey.html, 26 tasks', taskIds.map(id => `journey.html#task-${id}`)], ['language.html', 'language.html, a lesson', ['language.html#lesson']], ['language.html', 'language.html, speaking', ['language.html#speak']], ['quest.html', 'quest.html, new quests', data.QUESTS.list.filter(q => q.page).map(q => `quest.html?id=${q.id}`)]];
   extra.filter(x => pages.includes(x[0])).forEach(x => rows.push(x.slice(1)));
   const seen = {}, missing = {}, problems = [], jobs = ['en', ...LANGS].flatMap(lang => rows.map(row => [lang, row]));
   const work = async () => {
