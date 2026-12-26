@@ -1,10 +1,11 @@
 /* The link rule: a page has at most 5 links to other websites, and each of them says that it opens another website.
    It opens every page and every task in a real browser, so it needs Playwright. Without Playwright it fails and says so. */
 const test = require('node:test'), assert = require('node:assert'), http = require('http'), fs = require('fs'), path = require('path');
+const vm = require('node:vm'); global.window = global; ['js/tasks.js', 'data/quests.js', 'data/town.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')));
 const ROOT = path.resolve(__dirname, '..'), MOST = 5, TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 /* Links that are not counted, and why. They must still say that they open another website. */
 const NOT_COUNTED = { 'find-help.html': ['.group a, .group-pop a', 'each group is its own record, with its own Directions, Website and Calendar'] };
-/* find-help.html is the only exception to the rule. The two old pages are not checked: no page links to them, which the last test makes sure of, and rights.html will replace them. */
+/* find-help.html is the only exception to the rule. The two old pages are not checked, because rights.html will replace them. Only the Rights Hall links to ice.html, and nothing links to immigration.html: the last test makes sure of it. */
 const OLD = ['immigration.html', 'ice.html'];
 let playwright; try { playwright = require('playwright'); } catch { /* the first test says so */ }
 
@@ -38,8 +39,9 @@ test('no page has too many links to other websites', { timeout: 170000 }, async 
   } finally { await browser.close(); server.close(); }
   assert.deepEqual(bad, []);
 });
-test('find-help.html is the only exception, and nothing links to the two old immigration pages', () => {
+test('find-help.html is the only exception, and only the Rights Hall links to an old immigration page', () => {
   assert.deepEqual(Object.keys(NOT_COUNTED), ['find-help.html']);
-  const all = dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => /\.(html|js|xml)$/.test(f)).map(f => path.join(dir, f)), files = [...all('.'), ...all('js'), ...all('js/pages'), ...all('data')].filter(f => ![...OLD, 'sw.js', 'js/pages/help.js'].includes(f));
-  assert.deepEqual(files.filter(f => /["'`(/](immigration|ice)\.html/.test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''))), []); OLD.forEach(f => assert.ok(fs.existsSync(path.join(ROOT, f)), 'not deleted: ' + f));
+  const all = dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => /\.(html|js|xml)$/.test(f)).map(f => path.join(dir, f)), files = [...all('.'), ...all('js'), ...all('js/pages'), ...all('data')].filter(f => ![...OLD, 'sw.js'].includes(f));
+  const linking = name => files.filter(f => new RegExp(`["'\`(/]${name}\.html`).test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')));
+  assert.deepEqual(linking('immigration'), []); assert.deepEqual(linking('ice'), ['js/core.js']); assert.deepEqual(TOWN.buildings.filter(b => b.links.includes('ice')).map(b => b.id), ['rights']); OLD.forEach(f => assert.ok(fs.existsSync(path.join(ROOT, f)), 'not deleted: ' + f));
 });

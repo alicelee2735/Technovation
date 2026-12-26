@@ -50,7 +50,7 @@ test('reminders: at most one a day, from tomorrow, over a new year', () => {
   assert.deepEqual(days, ['20261227', '20261229', '20261231', '20270102', '20270107', '20270112', '20270117', '20270122']); assert.equal(new Set(days).size, days.length);
   assert.deepEqual(REMINDERS.list({ today: null, week: [], month: [] }), []); assert.equal(REMINDERS.list({ today: 'banking', week: [], month: [] }, new Date(2026, 2, 7)).at(0).day, '20260308');
 });
-test('reminders: legal help, health and housing help are quiet', () => { assert.deepEqual(REMINDERS.list(PLAN).filter(s => s.quiet).map(s => s.id), ['find-housing-help', 'find-reliable-legal', 'discover-support']); QUESTS.list.forEach(q => assert.equal(REMINDERS.isQuiet(q.id), ['rights', 'clinic'].includes(q.building) || q.id === 'find-housing-help')); });
+test('reminders: legal help, health and every step of Home are quiet, as Privacy says', () => { assert.deepEqual(REMINDERS.list(PLAN).filter(s => s.quiet).map(s => s.id), ['find-housing-help', 'find-reliable-legal', 'discover-support']); QUESTS.list.forEach(q => assert.equal(REMINDERS.isQuiet(q.id), ['rights', 'clinic', 'home'].includes(q.building))); });
 
 /* ---------- The plan link ---------- */
 const ANA = { name: 'Ana', lang: 'es', arrived: 'week', place: { kind: 'city', name: 'Elk Grove', label: 'Elk Grove, Sacramento County', county: 'Sacramento', lat: 38.4, lon: -121.4 }, household: ['partner', 'child'], sleeping: 'shelter', work: 'looking', english: 'few', bank: 'no', transport: 'transit', doctor: 'unsure', priorities: ['school', 'home', 'money'], urgent: 'letter', done: true, homeFirst: true, madeAt: '2026-12-25T10:00:00.000Z' };

@@ -86,16 +86,21 @@ const keys = new Map(), ROW = { down: 0, left: 1, right: 2, up: 3 };
 const measure = () => {
   const el = $('town'); if (!el) return;
   el.style.setProperty('--town-top', Math.round(el.getBoundingClientRect().top + scrollY) + 'px');
-  const hud = $('hud'), box = el.getBoundingClientRect(), side = hud?.lastElementChild.getBoundingClientRect(), low = side && side.top > box.top + box.height / 2, small = $('town-map')?.getBoundingClientRect() || { top: Infinity, width: 0 };
+  const hud = $('hud'), bottomOf = e => e.getBoundingClientRect().bottom - el.getBoundingClientRect().top, end = () => bottomOf(hud.matches('.is-tight') ? $('hud-today') || hud.firstElementChild : hud.firstElementChild);
+  /* A small phone with large letters: only “Today” stays at the top. The other buttons go to the bottom, in the place of the small map, so none of them covers a name. */
+  if (hud) { hud.classList.remove('is-tight'); hud.classList.toggle('is-tight', matchMedia('(max-width:760px)').matches && end() > el.clientHeight * .25); }
+  const box = el.getBoundingClientRect(), map = $('town-map')?.getBoundingClientRect(), small = map?.width ? map : { top: Infinity, width: 0 }, low = hud?.matches('.is-tight') ? $('view').getBoundingClientRect().top : Infinity;
   /* On a wide screen the pictures are drawn at 2 times their size, not 3, so more of the town fits. The numbers of the town stay the same. */
   zoom = matchMedia('(min-width:1200px)').matches ? 2 / 3 : 1; const beside = (size.w = el.clientWidth) / 2 - TOWN.width * zoom / 2 > small.width + 24;
-  size = { w: size.w, h: el.clientHeight, top: hud ? hud.firstElementChild.getBoundingClientRect().bottom - box.top + 36 : 40, bottom: beside ? 64 : box.bottom - Math.min(small.top, low ? side.top : Infinity) + 12 };
+  size = { w: size.w, h: el.clientHeight, top: hud ? end() + 36 : 40, bottom: beside ? 64 : box.bottom - Math.min(small.top, low, box.bottom - 48) + 12 };
   names = TOWN.buildings.map(b => { const name = document.querySelector(`.spot[data-id=${b.id}] .place-name`); return { el: name, b, wide: name.offsetWidth, high: name.offsetHeight }; });
 };
 /* The camera is in the numbers of the town. It keeps the person in the middle and stops at the edges of the town. Above and below there is room for the buttons. */
 const eye = () => {
   const at = look || you, one = (v, from, to, of) => to - from <= of ? (from + to - of) / 2 : Math.min(to - of, Math.max(from, v - of / 2));
-  return { x: one(at.x, -40, 1624, size.w / zoom), y: one(at.y, -size.top / zoom, TOWN.height + 8 + size.bottom / zoom, size.h / zoom) };
+  /* The name over a door is 280 above the person. On a low screen the person stands lower, so that the name stays under the buttons at the top, but never under the ones at the bottom. */
+  const low = (Math.min(Math.max(size.top + 280 * zoom, size.h / 2), size.h - size.bottom - 30) - size.h / 2) / zoom;
+  return { x: one(at.x, -40, 1624, size.w / zoom), y: one(at.y - low, -size.top / zoom, TOWN.height + 8 + size.bottom / zoom, size.h / zoom) };
 };
 const paint = now => {
   const moving = way.length || keys.size && !calm(), el = $('you'); if (!el) return;
@@ -108,7 +113,9 @@ const paint = now => {
   /* A name stays in view while a part of its building is in view: under the buttons, and inside the left and right edge. */
   names.forEach(({ el, b, wide, high }) => {
     const half = 168 * zoom, middle = (b.tile.x * TOWN.TILE - cam.x) * zoom + half, slack = Math.max(0, half - wide / 2), up = (b.tile.y * TOWN.TILE - cam.y + 22) * zoom - high;
-    const x = Math.min(slack, Math.max(-slack, middle < size.w / 2 ? Math.max(0, wide / 2 + 10 - middle) : Math.min(0, size.w - 10 - wide / 2 - middle))), y = Math.min(170 * zoom, Math.max(0, size.top - 28 - up));
+    const x = Math.min(slack, Math.max(-slack, middle < size.w / 2 ? Math.max(0, wide / 2 + 10 - middle) : Math.min(0, size.w - 10 - wide / 2 - middle))), need = Math.max(0, size.top - 28 - up), y = Math.min(170 * zoom, need);
+    /* The building is almost out of view: no name is better than half a name under a button. */
+    el.style.visibility = need > 170 * zoom ? 'hidden' : '';
     el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
   });
 };

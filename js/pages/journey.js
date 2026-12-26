@@ -51,7 +51,7 @@ const NO211 = {
   [tr('Search HUD, 211 or Findhelp with your city or county.')]: tr('Search HUD or Findhelp with your city or county.'),
   [tr('Try the next county, call 211, or ask at a public library. Call before you go, to check that the group is open and serves your area.')]: tr('Try the next county, or ask at a public library. Call before you go, to check that the group is open and serves your area.'),
   [tr('Other counties have their own bus services. Call 2-1-1 and ask about buses in your city.')]: tr('Other counties have their own bus services.'),
-  [tr('Look at the list on our Communities page, or call 211.')]: tr('Look at the list on our Communities page.')
+  [tr('Look at the list on our Find help near me page, or call 211.')]: tr('Look at the list on our Find help near me page.')
 };
 const without211 = x => {
   const say = y => NO211[y] || y, links = x.links.filter(id => !['local', 'call211', 'tenant211'].includes(id));

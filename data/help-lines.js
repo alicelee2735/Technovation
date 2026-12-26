@@ -1,6 +1,7 @@
 /* Phone numbers for urgent and local help. Used by the plan, Imi's questions and Find help near me.
    Add a number only after reading it on the county's own page. All were checked on December 25, 2026.
-   El Dorado and Sutter have 2-1-1 only during disasters (California Public Utilities Commission). */
+   El Dorado and Sutter have 2-1-1 only during disasters. Source: the California Public Utilities Commission, https://www.cpuc.ca.gov/industries-and-topics/internet-and-phone/211-information-services
+   (its table marks both with *, and has none of the other four counties here; read December 26, 2026, in a copy from October 10, 2026). Keep this rule for these two only. */
 Imminent.run(() => {
 'use strict';
 const t = Imminent.t, rich = Imminent.rich, NO211 = ['El Dorado', 'Sutter'];

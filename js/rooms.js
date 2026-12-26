@@ -36,7 +36,7 @@ const state = id => { const s = U.status({ id }); return `<span class="quest-sta
 const quest = (id, p) => { const n = p?.number(id) || 0, why = n ? PLANNER.reason(p.reasons[id]) : ''; return `<li class="quest ${n ? 'in-plan' : ''}">${n ? `<b class="number">${n}</b>` : ''}<div class="quest-what"><a href="${url(id)}">${title(id)}</a><p>${time(id)}</p>${why ? `<p class="quest-why">${why}</p>` : ''}</div>${state(id)}</li>`; };
 /* The steps of the plan come first, in the order of the plan. */
 const quests = (b, p) => `<ul class="quests">${[...b.quests].sort((x, y) => (p?.number(x) || 99) - (p?.number(y) || 99)).map(id => quest(id, p)).join('')}</ul>`;
-const label = k => ({ ask: ANSWERS.done() ? t('Change my answers') : t('Meet Imi'), book: t('Journey Book'), mission: t('Daily English mission') })[k];
+const label = k => ({ ask: ANSWERS.done() ? t('Change my answers') : t('Meet Imi'), book: t('Journey Book'), mission: t('Daily English mission'), ice: t('What to do if ICE comes') })[k];
 const links = b => b.links.length ? `<ul class="room-links">${b.links.filter(k => k !== 'plan' || ANSWERS.done()).map(k => `<li>${label(k) ? `<a href="${URLS[k]}">${label(k)}</a>` : U.link(k)}</li>`).join('')}</ul>` : '';
 
 /* ---------- A room ---------- */

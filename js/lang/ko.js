@@ -182,7 +182,7 @@ Imminent.add({
 '20 to 40 minutes': '20~40분',
 'Find a cultural center, a place of worship or a community center that welcomes visitors.': '방문자를 반기는 문화 센터, 종교 시설, 커뮤니티 센터를 찾으세요.',
 'The people there often know who can help with other things.': '그곳 사람들은 다른 일을 도와줄 사람도 알고 있을 때가 많습니다.',
-'Look at the list on our Communities page, or call 211.': '커뮤니티 페이지의 목록을 보거나 211에 전화하세요.',
+'Look at the list on our Find help near me page, or call 211.': '',
 'Call first. Ask what they do and when you can visit.': '먼저 전화하세요. 어떤 일을 하는지, 언제 가면 되는지 물어보세요.',
 'Share only what you want to share.': '말하고 싶은 것만 말하세요.',
 'Your city. You don’t need to give your address.': '도시 이름. 집 주소는 알려 주지 않아도 됩니다.',
@@ -334,7 +334,6 @@ Imminent.add({
 'Look up the name on the Department of Justice list, or check the person’s law license.': '법무부 명단에서 이름을 찾거나 그 사람의 변호사 면허를 확인하세요.',
 'In the United States, being a notary (“notario”) does not allow a person to give immigration legal advice.': '미국에서 공증인(notary, “notario”)은 이민 법률 조언을 할 수 있는 자격이 아닙니다.',
 'Know your rights': '내 권리 알기',
-'ICE information →': 'ICE 정보 →',
 'Work and English': '일과 영어',
 'Official pages': '공식 페이지',
 'Talk to a legal professional': '법률 전문가와 상담하기',
@@ -872,7 +871,6 @@ Imminent.add({
 'More in this topic': '이 주제의 다른 수업',
 
 /* Immigration and ICE */
-'Immigration Support →': '이민 지원 →',
 
 /* Needs translation: a person has not translated these yet, so people see the English. Write the translation between the empty quotes. */
 'Help lines by county': '',
@@ -1263,7 +1261,7 @@ Imminent.add({
 'Search HUD or Findhelp with your city or county.': '',
 'Try the next county, or ask at a public library. Call before you go, to check that the group is open and serves your area.': '',
 'Other counties have their own bus services.': '',
-'Look at the list on our Communities page.': '',
+'Look at the list on our Find help near me page.': '',
 'This browser does not let us save your plan.': '',
 'Allow this site to save data in your browser settings, then open this page again. You can also read all steps without a plan.': '',
 'Tap a building': '',
@@ -1331,4 +1329,5 @@ Imminent.add({
 'This is where to find people.': '',
 'Stamp earned. You’re not doing this alone.': '',
 'When a helper in the town talks, we leave out your name and your city, unless the voice is on your device.': '',
+'What to do if ICE comes': '',
 });

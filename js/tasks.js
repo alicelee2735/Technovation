@@ -218,7 +218,7 @@ DATA.stages = [
   { id: 'community-organizations', title: 'Visit a community center', time: '20 to 40 minutes',
     what: 'Find a cultural center, a place of worship or a community center that welcomes visitors.',
     why: 'The people there often know who can help with other things.',
-    how: ['Look at the list on our Communities page, or call 211.', 'Call first. Ask what they do and when you can visit.', 'Share only what you want to share.'],
+    how: ['Look at the list on our Find help near me page, or call 211.', 'Call first. Ask what they do and when you can visit.', 'Share only what you want to share.'],
     needs: 'Your city. You don’t need to give your address.',
     links: ['local', 'findhelp'], related: ['cultural-communities', 'local-events', 'same-language-community'] },
   { id: 'same-language-community', title: 'Meet people who speak your language', time: '15 to 45 minutes',

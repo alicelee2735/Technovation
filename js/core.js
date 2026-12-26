@@ -5,8 +5,8 @@ Imminent.run(() => {
 const page = document.body.dataset.page, t = Imminent.t, rich = Imminent.rich, mark = Imminent.mark;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const URLS = { home: 'index.html', journey: 'journey.html', timeline: 'ask.html', lang: 'language.html', pron: 'language.html#speak', com: 'find-help.html', acc: 'profile.html', search: 'search.html', privacy: 'privacy.html', terms: 'terms.html', disclaimer: 'disclaimer.html', accessibility: 'accessibility.html', about: 'about.html', credits: 'credits.html', lines: 'find-help.html#lines',
-  /* The new addresses, docs/CONTRACT.md part 8. learn points to the present page until the new one is ready. rights opens the Rights Hall until rights.html exists: nothing may link to the old immigration.html and ice.html. */
-  ask: 'ask.html', plan: 'plan.html', town: 'town.html', book: 'book.html', mission: 'mission.html', learn: 'language.html', find: 'find-help.html', rights: 'town.html#rights', settings: 'settings.html' };
+  /* The new addresses, docs/CONTRACT.md part 8. learn points to the present page until the new one is ready. rights opens the Rights Hall until rights.html exists: only the Rights Hall links to the old ice.html, and nothing links to immigration.html. */
+  ask: 'ask.html', plan: 'plan.html', town: 'town.html', book: 'book.html', mission: 'mission.html', learn: 'language.html', find: 'find-help.html', rights: 'town.html#rights', ice: 'ice.html', settings: 'settings.html' };
 /* Text size. It is remembered on this device, like the language, and set here before anything is drawn, so the text never jumps. */
 const TEXT = 'imminent-text', SIZES = ['normal', 'large', 'largest'];
 const textSize = next => {

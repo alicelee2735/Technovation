@@ -81,4 +81,4 @@ December 26, 2026. Branch `rebuild-town`, commit 6025833. Chromium only, on Linu
 ## After this report (written by the builder, not by QA)
 
 Fixed: bugs 1 to 7, 9 and 10. For bug 1 the link no longer carries when the person arrived. Old links still open. For bug 3 the picture of the ground is wider.
-Not changed: bug 8 (very small screens with the largest text) and bug 11 (the two old pages link only to each other).
+Fixed later on December 26: bug 8 (on small phones with large letters the buttons move to the bottom) and bug 11 (the two old pages have no links to each other). The Rights Hall now links to `ice.html` on purpose, at Alessandra's request.

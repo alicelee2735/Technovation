@@ -182,7 +182,7 @@ Imminent.add({
 '20 to 40 minutes': '20 到 40 分钟',
 'Find a cultural center, a place of worship or a community center that welcomes visitors.': '找一个欢迎访客的文化中心、宗教场所或社区中心。',
 'The people there often know who can help with other things.': '那里的人往往知道其他事情可以找谁帮忙。',
-'Look at the list on our Communities page, or call 211.': '看看我们“社区”页面上的名单，或者拨打 211。',
+'Look at the list on our Find help near me page, or call 211.': '',
 'Call first. Ask what they do and when you can visit.': '先打电话。问他们做什么，什么时候可以去。',
 'Share only what you want to share.': '只说你愿意说的事。',
 'Your city. You don’t need to give your address.': '你的城市。你不需要提供地址。',
@@ -334,7 +334,6 @@ Imminent.add({
 'Look up the name on the Department of Justice list, or check the person’s law license.': '在司法部的名单上查名字，或者核实对方的律师执照。',
 'In the United States, being a notary (“notario”) does not allow a person to give immigration legal advice.': '在美国，公证人（notary，“notario”）没有资格提供移民法律建议。',
 'Know your rights': '了解你的权利',
-'ICE information →': 'ICE 信息 →',
 'Work and English': '工作和英语',
 'Official pages': '官方网页',
 'Talk to a legal professional': '咨询法律专业人士',
@@ -872,7 +871,6 @@ Imminent.add({
 'More in this topic': '本主题的更多课程',
 
 /* Immigration and ICE */
-'Immigration Support →': '移民支持 →',
 
 /* Needs translation: a person has not translated these yet, so people see the English. Write the translation between the empty quotes. */
 'Help lines by county': '',
@@ -1263,7 +1261,7 @@ Imminent.add({
 'Search HUD or Findhelp with your city or county.': '',
 'Try the next county, or ask at a public library. Call before you go, to check that the group is open and serves your area.': '',
 'Other counties have their own bus services.': '',
-'Look at the list on our Communities page.': '',
+'Look at the list on our Find help near me page.': '',
 'This browser does not let us save your plan.': '',
 'Allow this site to save data in your browser settings, then open this page again. You can also read all steps without a plan.': '',
 'Tap a building': '',
@@ -1331,4 +1329,5 @@ Imminent.add({
 'This is where to find people.': '',
 'Stamp earned. You’re not doing this alone.': '',
 'When a helper in the town talks, we leave out your name and your city, unless the voice is on your device.': '',
+'What to do if ICE comes': '',
 });

@@ -182,7 +182,7 @@ Imminent.add({
 '20 to 40 minutes': 'De 20 a 40 minutos',
 'Find a cultural center, a place of worship or a community center that welcomes visitors.': 'Encuentre un centro cultural, un lugar de culto o un centro comunitario que reciba visitantes.',
 'The people there often know who can help with other things.': 'La gente de ahí suele saber quién puede ayudar con otras cosas.',
-'Look at the list on our Communities page, or call 211.': 'Mire la lista en nuestra página Comunidades o llame al 211.',
+'Look at the list on our Find help near me page, or call 211.': '',
 'Call first. Ask what they do and when you can visit.': 'Llame primero. Pregunte qué hacen y cuándo puede ir.',
 'Share only what you want to share.': 'Comparta solo lo que quiera compartir.',
 'Your city. You don’t need to give your address.': 'Su ciudad. No tiene que dar su dirección.',
@@ -334,7 +334,6 @@ Imminent.add({
 'Look up the name on the Department of Justice list, or check the person’s law license.': 'Busque el nombre en la lista del Departamento de Justicia o verifique la licencia de abogado de la persona.',
 'In the United States, being a notary (“notario”) does not allow a person to give immigration legal advice.': 'En Estados Unidos, ser “notario” (notary) no permite a una persona dar asesoría legal de inmigración.',
 'Know your rights': 'Conozca sus derechos',
-'ICE information →': 'Información sobre ICE →',
 'Work and English': 'Trabajo e inglés',
 'Official pages': 'Páginas oficiales',
 'Talk to a legal professional': 'Hable con un profesional legal',
@@ -872,7 +871,6 @@ Imminent.add({
 'More in this topic': 'Más de este tema',
 
 /* Immigration and ICE */
-'Immigration Support →': 'Apoyo migratorio →',
 
 /* Needs translation: a person has not translated these yet, so people see the English. Write the translation between the empty quotes. */
 'Help lines by county': '',
@@ -1263,7 +1261,7 @@ Imminent.add({
 'Search HUD or Findhelp with your city or county.': '',
 'Try the next county, or ask at a public library. Call before you go, to check that the group is open and serves your area.': '',
 'Other counties have their own bus services.': '',
-'Look at the list on our Communities page.': '',
+'Look at the list on our Find help near me page.': '',
 'This browser does not let us save your plan.': '',
 'Allow this site to save data in your browser settings, then open this page again. You can also read all steps without a plan.': '',
 'Tap a building': '',
@@ -1331,4 +1329,5 @@ Imminent.add({
 'This is where to find people.': '',
 'Stamp earned. You’re not doing this alone.': '',
 'When a helper in the town talks, we leave out your name and your city, unless the voice is on your device.': '',
+'What to do if ICE comes': '',
 });
