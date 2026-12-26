@@ -77,3 +77,8 @@ December 26, 2026. Branch `rebuild-town`, commit 6025833. Chromium only, on Linu
 - Real map pictures (blocked here), and if links to other websites open, also the two school sources.
 - The translations. Speed on a slow phone. Printing.
 - Smooth walking at 2x was not measured. Longest text and small map were not combined with every width.
+
+## After this report (written by the builder, not by QA)
+
+Fixed: bugs 1 to 7, 9 and 10. For bug 1 the link no longer carries when the person arrived. Old links still open. For bug 3 the picture of the ground is wider.
+Not changed: bug 8 (very small screens with the largest text) and bug 11 (the two old pages link only to each other).

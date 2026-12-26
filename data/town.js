@@ -42,7 +42,7 @@ const roads = [[0, 5, 100 / 3, 2], [0, 12, 100 / 3, 2], [0, 19, 100 / 3, 2], [9.
 const inSquare = { gardens: [[8, 14, 60, 52], [188, 14, 60, 52]], fountain: [98, 16, 60, 48] };
 const solid = [...inSquare.gardens, inSquare.fountain].map(([x, y, w, h]) => [square[0] * TILE + x * PIXEL, square[1] * TILE + y * PIXEL, w * PIXEL, h * PIXEL]);
 /* The picture of the ground is larger than the world, so that a wide screen has no empty border. In px. */
-const ground = { x: -960, y: -480, width: 3519, height: 1980 };
+const ground = { x: -1440, y: -480, width: 4479, height: 1980 };
 root.TOWN = { TILE, WIDE, HIGH, width: 1600, height: 1000, PIXEL, buildings, roads, square, inSquare, solid, ground, get: id => buildings.find(b => b.id === id),
   /* The name in the chosen language. “Home” is also the name of our first page, and in other languages that is a different word, so the building uses the word for housing there. */
   label: b => b.id === 'home' && root.Imminent.lang !== 'en' ? root.Imminent.t('Housing') : root.Imminent.t(b.name), of: quest => buildings.find(b => b.id === root.QUESTS.get(quest)?.building) };

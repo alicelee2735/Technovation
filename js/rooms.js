@@ -2,14 +2,14 @@
    js/town.js decides what is on the screen: the town, a room or the list. */
 Imminent.run(() => {
 'use strict';
-const { esc, t, URLS } = U, KEY = 'imminent.town';
+const { esc, t, rich, URLS } = U, KEY = 'imminent.town';
 /* What we remember: the door the person left last (this tab only), and which helpers said hello today.
    The hellos follow the rule of all progress: this tab only, or on the device after “Keep it on this device”. */
 const dayNow = () => MISSION.date();
 const parse = store => { try { const x = JSON.parse(store().getItem(KEY)) || {}; return { at: TOWN.get(x.at) ? x.at : '', day: x.day, met: x.day === dayNow() && Array.isArray(x.met) ? x.met.filter(id => TOWN.get(id)) : [] }; } catch { return { at: '', met: [] }; } };
 const read = () => { const a = parse(() => sessionStorage), b = U.isKept() ? parse(() => localStorage) : { met: [] }; return { at: a.at, day: dayNow(), met: [...new Set([...a.met, ...b.met])] }; };
 let tab = read();
-const remember = some => { tab = { ...tab, ...some }; try { sessionStorage.setItem(KEY, JSON.stringify(tab)); if (U.isKept()) localStorage.setItem(KEY, JSON.stringify({ day: tab.day, met: tab.met })); } catch { /* storage is blocked: the town starts at the Welcome Hall */ } };
+const remember = some => { tab = { ...tab, ...some }; try { sessionStorage.setItem(KEY, JSON.stringify(tab)); if (U.isKept() && localStorage.getItem('imminent')) localStorage.setItem(KEY, JSON.stringify({ day: tab.day, met: tab.met })); } catch { /* storage is blocked: the town starts at the Welcome Hall */ } };
 addEventListener('imminent:forgot', () => { tab = {}; try { sessionStorage.removeItem(KEY); } catch { /* nothing was saved */ } });
 
 /* ---------- The plan, seen from the town ----------
@@ -57,10 +57,10 @@ const intro = [t('Hi, I’m Imi. I help people settle in.'), t('Tell me a little
 const lines = (b, p) => {
   if (b.id === 'welcome' && !p) return intro.map(x => ({ show: x, say: x, lang: Imminent.lang }));
   const n = STAMPS.count(), k = variant(b, p), county = ANSWERS.get().place?.county || '', list = k === 'after' && b.id === 'welcome' && n === 1 ? b.talk.afterOne : b.talk[k];
-  const fill = (text, who, place) => t(text, { name: who, place, n });
+  const fill = (text, who, place) => { const x = t(text, { name: who, place, n }); return x[0].toUpperCase() + x.slice(1); };
   return list.map((text, i) => {
     /* 2-1-1 works only during disasters in El Dorado and Sutter. */
-    if (b.id === 'home' && k === 'urgent' && !i && !HELPLINES.has211(county)) { const x = HELPLINES.today(county)[0]; return { show: x, say: x.replace(/<span class="vh">.*?<\/span>|<[^>]+>/g, ''), lang: Imminent.lang }; }
+    if (b.id === 'home' && k === 'urgent' && !i && !HELPLINES.has211(county)) { const x = rich('2-1-1 works in your county only during disasters. Search [Findhelp](https://www.findhelp.org) for food and shelter near you.'); return { show: x, say: x.replace(/<span class="vh">.*?<\/span>|<[^>]+>/g, ''), lang: Imminent.lang }; }
     /* A voice that is not on the device sends the words to the company that makes it, so it never gets the name or the city. */
     return { show: fill(text, esc(ANSWERS.get().name || t('friend')), esc(spot())), full: fill(text, ANSWERS.get().name || t('friend'), spot()), say: /{place}/.test(text) ? fill(text.replace(' near {place}', ''), t('friend'), '') : fill(text, t('friend'), ''), lang: t(text) === text ? 'en' : Imminent.lang };
   });
@@ -93,9 +93,10 @@ const entered = () => {
 };
 const say = n => {
   quiet(); const was = document.getElementById('sheet'), all = lines(now, plan()); line = n < all.length ? n : -1;
-  if (line < 0) { was?.remove(); document.getElementById('board').focus({ preventScroll: true }); return; }
+  if (line < 0) { was?.remove(); const board = document.getElementById('board'), at = board.getBoundingClientRect(); board.focus({ preventScroll: true }); if (at.bottom < 80 || at.top > innerHeight - 80) board.scrollIntoView({ block: 'start' }); return; }
   if (was) was.outerHTML = sheet(now); else document.querySelector('.room-page').insertAdjacentHTML('beforeend', sheet(now));
   document.getElementById('sheet-next').focus({ preventScroll: true });
+  document.documentElement.style.setProperty('--sheet', document.getElementById('sheet').offsetHeight + 40 + 'px');
 };
 /* Escape first closes the talk. True when there was one. */
 const hush = () => { const on = line >= 0; if (on) say(99); return on; };

@@ -58,10 +58,13 @@
 .room-links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:16px}.room-links a{display:inline-flex;align-items:center;min-height:48px;font-size:1.125rem;font-weight:700}
 .sheet{position:fixed;z-index:6;left:50%;bottom:20px;translate:-50% 0;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px 20px;align-items:center;width:min(840px,calc(100% - 32px));padding:20px 24px;background:var(--white);border:2px solid var(--blue);border-radius:var(--radius)}
 .sheet img{width:72px;height:72px;border-radius:var(--radius);background:var(--sky)}.sheet-who{font-size:var(--t-small);font-weight:700;color:var(--blue)}.sheet-text p:last-child{font-size:1.1875rem;line-height:1.45}
-.sheet-buttons{display:flex;flex-direction:row-reverse;align-items:center;gap:20px}.sheet .btn{min-height:52px;min-width:104px}.sheet .btn.quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0}.sheet .link{min-width:44px;text-align:center;font-weight:600}
+.sheet-buttons{display:flex;flex-direction:row-reverse;align-items:center;gap:20px}.sheet .btn{min-height:52px;min-width:104px}.sheet .btn{white-space:nowrap}.sheet .btn.quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0}.sheet .link{min-width:44px;text-align:center;font-weight:600}
 @media (min-width:1024px){
 .room-page{padding-bottom:64px}.room-grid{grid-template-columns:480px minmax(0,1fr);gap:48px;align-items:start}.board{margin-top:calc(clamp(1.9rem,3vw,2.6rem)*1.15 + 16px)}.room-page:has(.sheet){padding-bottom:180px}
 }
+
+/* While a helper talks, the page ends above the words, so the keyboard never goes under them. */
+html:has(.sheet){scroll-padding-bottom:var(--sheet,200px)}html:has(.sheet) body{padding-bottom:var(--sheet,200px)}
 
 /* ---------- 5 List view ---------- */
 .list-top{background:var(--pale)}.list-top .in{padding-block:28px}.list-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.list-head h1{font-size:clamp(1.9rem,3vw,2.6rem)}.list-top .hud-today{display:inline-flex;max-width:680px}
