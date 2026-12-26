@@ -196,5 +196,6 @@ Already done by the orchestrator: `journey.html` shows one task only (its old fi
 - **Different words in El Dorado and Sutter:** `today`, `stuck` and each step can be `{ text, no211 }`. An empty `no211` leaves the line out.
 - **“Not now”** opens My Plan and changes nothing. **“Back to Home”** opens the Home building. The first tick under Bring makes the quest Started. Ticks are in `S.steps['bring-<id>']`.
 - **“Quest 2 of 8 in your plan”** counts the numbered steps: today, this week and this month. Without a plan, or for a later step, only the name of the building is there.
-- **School** has its words but still opens the old task page: `WAITS` in `data/quests.js`.
-- In `js/tasks.js` these three have only a title, a time and related tasks.
+- **School** has the same page as the Home quests since December 26, 2026. `wrong.before`, `wrong.say` (with its own Listen button) and `wrong.after211` are shown, and `cost` stands after the time. `___` is a pause for Listen.
+- **“Who sends you your electric bill?”** is `page.company` in the utilities quest. `instead` has the parts that SMUD replaces: `today`, `know`, `steps`, `say`, `sources`. Without an answer, and after “I’m not sure”, the usual text stays. The answer is in `S.steps['company-<id>']`, a list of yes and no like the ticks.
+- In `js/tasks.js` these four have only a title, a time and related tasks.

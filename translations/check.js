@@ -32,7 +32,8 @@ const found = [...files('js'), ...files('js/pages'), ...files('data')].filter(f 
 
 /* The new quest pages. What is said aloud in English (say) stays in English, so it is not in the list. */
 const both = x => x?.text ? [x.text, x.no211] : [x];
-const questText = q => { const p = q.page; return [q.cost, ...(p ? [p.time, p.imi.named, p.imi.plain, ...p.know, ...p.bring.items, p.bring.note, ...both(p.today), ...p.steps.flatMap(both), ...both(p.stuck), p.wrong?.title, p.wrong?.before, p.wrong?.after, p.wrong?.after211, ...p.sources.map(s => s.name)] : [])].filter(Boolean); };
+const insteadText = x => x ? [...both(x.today), ...x.know, ...x.steps.flatMap(both), ...x.sources.map(s => s.name)] : [];
+const questText = q => { const p = q.page; return [q.cost, ...(p ? [p.time, p.imi.named, p.imi.plain, ...p.know, ...p.bring.items, p.bring.note, ...both(p.today), ...p.steps.flatMap(both), ...both(p.stuck), p.wrong?.title, p.wrong?.before, p.wrong?.after, p.wrong?.after211, ...p.sources.map(s => s.name), ...(p.company ? [p.company.question, ...p.company.answers.flatMap(a => [a.name, a.note, ...insteadText(a.instead)])] : [])] : [])].filter(Boolean); };
 const quests = global.QUESTS?.list || [], titles = Object.fromEntries(DATA.stages.flatMap(s => s.tasks).map(t => [t.id, t.title]));
 quests.forEach(q => questText(q).forEach(x => add(`Quest: ${titles[q.id]}`, x)));
 (global.TOWN?.buildings || []).forEach(b => [b.name, b.helper?.role, b.about, ...(b.voices || []).map(v => v.role), ...Object.values(b.talk).flat().filter(Boolean)].forEach(x => add('The town', x)));

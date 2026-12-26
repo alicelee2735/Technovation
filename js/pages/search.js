@@ -34,7 +34,7 @@ const all = o => o ? Object.values(o).filter(v => typeof v === 'string').join(' 
 /* The words of a text, without its web addresses. */
 const plain = x => x.replace(/\]\([^)]*\)/g, ']');
 /* A quest with its own page: its words are in data/quests.js. In English too, for people who type English. */
-const quest = x => { const p = QUESTS.get(x.id).page, line = s => s.text || s, words = [...p.know, ...p.bring.items, ...p.steps.map(line), p.wrong.after]; return { type: 'task', url: U.taskUrl(x), name: x.title, note: t(p.imi.plain), more: [x.stage.title, ...words, ...words.map(y => t(y))].map(plain).concat(all(x.en)).join(' ') }; };
+const quest = x => { const p = QUESTS.get(x.id).page, line = s => s.text || s, parts = [p, ...(p.company?.answers || []).map(y => y.instead).filter(Boolean)], words = [...new Set([...parts.flatMap(y => [...y.know, ...y.steps.map(line)]), ...p.bring.items, p.wrong.after])]; return { type: 'task', url: U.taskUrl(x), name: x.title, note: t(p.imi.plain), more: [x.stage.title, ...words, ...words.map(y => t(y))].map(plain).concat(all(x.en)).join(' ') }; };
 const items = [
   ...U.TASKS.map(x => QUESTS.isOpen(x.id) ? quest(x) : ({ type: 'task', url: U.taskUrl(x), name: x.title, note: x.what, more: [x.stage.title, ...x.how.map(plain), ...(x.know || []).flat().map(plain), ...(x.hard?.words.flat() || []), all(x.en), x.en?.how.join(' ')].join(' ') })),
   ...U.TOPICS.flatMap(c => DATA.lessons[c].map((l, i) => ({ type: 'lesson', lesson: [c, U.LEVELS[DATA.lessons[c].length === 6 ? i : i * 2]], url: A.learn + '#lesson', name: l.title, note: `“${l.phrase}”`, more: [c, t(c), l.words, all(l.en)].join(' ') }))),

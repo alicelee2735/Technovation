@@ -30,6 +30,7 @@ test('no page has too many links to other websites', { timeout: 170000 }, async 
     const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !/location\.replace\(/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
     for (const f of files) { await page.goto(base + f + (f === 'quest.html' ? '?id=find-housing-help' : '')); await page.waitForSelector('h1'); check(f, f, await page.evaluate(read, NOT_COUNTED[f]?.[0])); }
     for (const part of ['door', 'letter', 'helper', 'scams', 'daily']) { await page.goto('about:blank'); await page.goto(`${base}rights.html#${part}`); await page.waitForSelector('#' + part); check(`rights.html#${part}`, 'rights.html', await page.evaluate(read, '')); }
+    await page.goto(base + 'quest.html?id=utilities-services'); await page.click('#company-smud'); check('electric and gas bills, SMUD', '', await page.evaluate(read, ''));
     for (const q of ['legal', 'english', 'job']) { await page.goto(`${base}search.html?${q}#${q}`); await page.waitForSelector('h1'); check(`search for “${q}”`, 'search.html', await page.evaluate(read, '')); }
     /* The place with the most help lines, and the map with an open window. */
     await page.goto(base + 'find-help.html?county=South Lake Tahoe'); await page.click('#map-open'); await page.waitForSelector('.pin'); await page.locator('.pin').last().focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.group-pop');

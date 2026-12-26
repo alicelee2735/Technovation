@@ -1,6 +1,6 @@
 /* My Journey: the 6 stages, the 26 tasks, and the outside links they use.
    short = the few words under each drawing on the street.
-   Seven tasks have checked: the day someone last read the official pages behind them. Check them again every three months.
+   Six tasks have checked: the day someone last read the official pages behind them. Check them again every three months.
    know: extra parts of the page, each with its title. Text in how and know can have [links](https://...).
    To change a task, edit its text here. Do not change an id: saved progress uses it. */
 window.DATA = {};
@@ -110,12 +110,7 @@ DATA.stages = [
     links: ['consumer', 'fdic'], related: ['understand-renting', 'utilities-services'] }
 ] },
 { id: 'education', title: 'Education', short: 'School', tasks: [
-  { id: 'school-enrollment', title: 'Enroll your child in school', time: '20 minutes to prepare', checked: '2026-12-25',
-    what: 'Enroll a child in a public school in your district.',
-    why: 'In California, children from 6 to 18 years old must be enrolled in school, unless an exemption applies. Every child has the right to a free public education, whatever the child’s or the parents’ immigration status.',
-    how: ['Find your school district with your home address.', 'Call or visit the district office. Ask which papers they accept as proof of age and proof of address, and whether they need vaccine records.', 'Bring what you have. If you are missing a paper, say so and ask what else is accepted.'],
-    know: [['Know this', 'According to the California Attorney General, a school does not need a Social Security number or information about immigration status for enrollment. For free or reduced-price meals, you give the last four digits of an adult’s Social Security number, or check the box “No SSN”. The child can still qualify.'], ['If something goes wrong', 'You can file a complaint with the California Attorney General at [oag.ca.gov/bcj/complaint](https://oag.ca.gov/bcj/complaint).']],
-    links: ['schools', 'cde', 'eduRights'], related: ['education-options', 'english-learning', 'community-education'] },
+  { id: 'school-enrollment', title: 'Enroll your child in school', time: '20 minutes to prepare', related: ['education-options', 'english-learning', 'community-education'] },
   { id: 'education-options', title: 'Find classes for adults', time: '30 to 60 minutes',
     what: 'Look at adult schools, community colleges and job training near you.',
     why: 'A class can lead to a certificate, a better job, or new friends.',

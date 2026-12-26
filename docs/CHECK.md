@@ -82,7 +82,20 @@ From the Check list of Alessandra's document of December 26, 2026. None of this 
 
 **Found while building, for Alessandra to decide:**
 
-- **CARE is not for everyone here.** The utilities commission page says smaller electric companies under it give 20 percent, not 30 to 35. Sacramento's own utility is not on that page. So “How do I apply for CARE?” and the percentages may not fit every reader in the six counties. The text is as delivered.
+- **CARE and SMUD.** Alessandra delivered a SMUD version on December 26, 2026. Smaller electric companies under the utilities commission give 20 percent, not 30 to 35: that is still not on the page.
 - The document's introduction says the Department of Justice (EOIR) page was opened, and its source list says it was not. It was read on December 26, 2026, with a tool: it supports what the page says about accredited representatives, and it has the list of free legal helpers that the page links to.
-- The document says the utilities quest is not “quiet” in the calendar. Alessandra asked the same day for every Home quest to be quiet, and Privacy says so. It stays quiet.
+- The utilities quest is “quiet” in the calendar, like the other Home quests. The document says so too since December 26, 2026.
 - In El Dorado and Sutter, step 2 of Find housing help had no text of its own. It uses the document's words: “A bed tonight: search Findhelp for food and shelter near you.”
+
+**The SMUD version.** The SMUD page was read on December 26, 2026, with a tool. It supports the amounts, the phone numbers, the 2 to 4 weeks, the nine languages, HEAP and the payment plans.
+
+- The document says “the Find Services In Your Area tool in step 4 above”. On the page that step comes after the seven SMUD steps and is number 8, so the page says “in step 8 below”, and “If today is hard” also says step 8.
+- “LIHEAP has different rules from CARE” (If something goes wrong) stays for SMUD, because the document says that everything else stays.
+- Income limits are left out. SMUD's own Spanish phone line is on its page but not in the document, so it is not on the site.
+
+**School, no longer on the site.** The old task page had these, and the text of the new page does not. The sentences are in git history (commit 3fd7454, `js/tasks.js`):
+
+- Children from 6 to 18 must be enrolled in school, unless an exemption applies.
+- Free or reduced-price meals: the last four digits of an adult's Social Security number, or the box “No SSN”.
+- A complaint to the California Attorney General at oag.ca.gov/bcj/complaint.
+- The link to search for a school district (nces.ed.gov). It is still in Search.
