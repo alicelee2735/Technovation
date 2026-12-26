@@ -3,7 +3,7 @@
 
 /* ---------- 1 Shared ---------- */
 img[data-art]{display:block;image-rendering:pixelated}img.is-missing{visibility:hidden}
-/* What Imi says. The small corner points at her. */
+/* What Imi says. The small corner points at Imi. */
 .says{position:relative;padding:18px 22px;background:var(--white);border-radius:var(--radius);font-size:1.25rem;font-weight:600;line-height:1.4}
 .says::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);width:26px;height:16px;margin-left:-13px;background:var(--white);clip-path:polygon(0 0,100% 0,50% 100%)}
 
@@ -48,7 +48,7 @@ html:has(.ask-buttons){scroll-padding-bottom:112px}.reply input{scroll-margin-bl
 .ask-imi .says,.is-last .says{grid-area:auto;z-index:1;max-width:480px;margin-bottom:22px;padding:20px 24px;font-size:1.25rem;text-align:center;text-wrap:balance}
 .ask-imi .says::after{left:50%;top:calc(100% - 1px);width:26px;height:16px;margin-left:-13px;clip-path:polygon(0 0,100% 0,50% 100%)}
 .room{position:relative;display:block;width:480px;height:336px;background:var(--town-path);border-radius:var(--radius);overflow:hidden}
-.imi{position:absolute;left:216px;top:97px;width:48px;height:72px;background:url(../assets/town/imi.png) 0 0/192px 72px no-repeat;image-rendering:pixelated}
+.imi{position:absolute;left:216px;top:114px;width:48px;height:72px;background:url(../assets/town/imi.png) 0 0/192px 72px no-repeat;image-rendering:pixelated}
 .ask-side{padding:40px clamp(32px,4vw,72px) 0}.ask-card{margin-block:auto;padding-bottom:24px}
 .ask.is-last{grid-template:auto auto/1fr;min-height:calc(100svh - var(--bar-top,64px))}.is-last .ask-scene{height:auto;min-height:0;position:static;padding:0}
 }

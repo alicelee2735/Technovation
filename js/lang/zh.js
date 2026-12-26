@@ -1400,4 +1400,8 @@ Imminent.add({
 'PG&E, Edison or another company': '',
 'I’m not sure': '',
 'Look at the top of your bill. The name there is your company. Then come back.': '',
+'Children from 6 to 18 years old must go to school, unless the law exempts them.': '',
+'**Find** your school and your school district in the California School Directory: [sd.cde.ca.gov/schooldirectory](https://sd.cde.ca.gov/schooldirectory)': '',
+'California Department of Education, Education Code 48200': '',
+'California Department of Education, “Find your local school”': '',
 });

@@ -8,7 +8,7 @@
      1. Palette     every colour, from dark to light
      2. Canvas      a small grid of pixels with shapes: rect, poly, ellipse, map
      3. Parts       windows, doors, steps, trees and other things used more than once
-     4. Buildings   5. People   6. Rooms   7. Ground, stamp and the Home picture
+     4. Buildings   5. Imi and the people   6. Rooms   7. Ground, stamp and the Home picture
      8. PNG files and the check
    The light comes from the top left. So left and top edges are lighter, right and bottom edges are darker. */
 'use strict';
@@ -27,12 +27,15 @@ const SLATE = ['#34465f', '#4d6179', '#6b8099', '#90a3b9'];
 const SKY = ['#6a9fd6', '#a1cdfb', '#c3e0fd', '#e9f4ff'];          // doors, awnings, pale things
 const GLASS = ['#1d4f8c', '#3b78b8', '#6ba6df', '#d6ebff'];
 const LEAF = ['#1f5c4b', '#32795d', '#539c77', '#8cc6a0'];         // green is for plants only
-const HEART = ['#b64646', '#e0635d', '#f2958f'];                   // red is for the heart only
+const HEART = ['#b64646', '#e0635d', '#f2958f'];                   // red is for the heart only (and see IMI)
 const GRASS = ['#b4d2bf', '#cbe0d1', '#dcebe0', '#e8f3ea'];
 const PATH = ['#c3cfdd', '#dfe7f0', '#f3f6fa', '#ffffff'];
 /* Skin and hair are the only warm colours. The check at the end allows them by name. */
 const SKIN = { deep: ['#4e2f22', '#6d4431', '#87583f'], brown: ['#7d4e35', '#a06a49', '#b98260'], tan: ['#a8734f', '#cf9a72', '#e2b48d'], olive: ['#b98864', '#dcae88', '#ecc7a5'], light: ['#cf9b83', '#f0c8b0', '#fadccb'] };
 const HAIR = { black: ['#17171f', '#2b2a35', '#474655'], brown: ['#3a261c', '#56392a', '#745040'], grey: ['#77828f', '#a3adb8', '#cbd3db'], white: ['#a9b4c0', '#d5dce3', '#f1f4f7'] };
+
+/* Imi, the blue bird: outline and wing, body, belly, heart, eye white, pupil, cheeks, beak, feet. Heart and cheeks are only for Imi. */
+const IMI = { D: '#1857a4', B: '#2f78c9', L: '#e9f4ff', H: '#d6455d', W: '#ffffff', P: '#103f7a', C: '#f6b8c4', K: '#a1cdfb', F: '#103f7a' };
 
 /* ---------- 2. Canvas ---------- */
 /* A colour is '#rrggbb', null (see-through) or a function (x, y) => colour, which gives a texture. */
@@ -381,7 +384,7 @@ const BUILDINGS = {
 };
 const building = id => { const c = new Canvas(112, 80); BUILDINGS[id](c); return c.outline(); };
 
-/* ---------- 5. People ---------- */
+/* ---------- 5. Imi and the people ---------- */
 /* Each helper is 16 by 24. The body is one drawing of letters; hair and clothes are laid on top.
    S skin, s its shadow, h its light; H hair (d dark, l light); T top (t dark, u light); P trousers (p dark); B shoes; E eyes; M mouth. */
 const BODY = [
@@ -407,7 +410,6 @@ const BODY = [
   '....PPP..PPp....',
   '....BBB..BBB....', '................'];
 const hairstyles = {
-  curly: ['................', '....HlH.HlH.....', '...HllHHHHHHH...', '..HlHHHHHHHHHd..', '..HHHHHHHHHHHd..', '..HHd.HH..dHHd..', '...H........d...', '...H........d...'],
   bun: ['.....HllHH......', '.....HHHHd......', '....HllHHHHH....', '...HlHHHHHHHd...', '...HHHHHHHHHd...', '...Hd......dd...', '...H........d...'],
   crop: ['................', '................', '....HHHHHHHH....', '...HlHHHHHHHd...', '...Hd......dd...', '...H........d...'],
   bob: ['................', '....HllHHHHH....', '...HlHHHHHHHd...', '..HlHHHHHHHHHd..', '..HHHHHHHHHHHd..', '..HHHHH...HHHd..', '..HH........Hd..', '..HH........Hd..', '..HH........Hd..', '..HHd......dHd..', '...dd......dd...'],
@@ -418,7 +420,6 @@ const hairstyles = {
 };
 const beard = ['...H........d...', '....H......d....', '....HHH..HHd....', '....HHHHHHHd....', '.....HHHHHd.....'];
 const PEOPLE = {
-  welcome: { skin: 'brown', hair: ['curly', 'black'], top: ['#a9bdd4', '#e8f0f8', '#ffffff'], legs: ['#0b2f5f', '#1b4e8d'] },
   home: { skin: 'olive', hair: ['bun', 'grey'], top: ROOF3, legs: ['#34465f', '#4d6179'] },
   rights: { skin: 'deep', hair: ['crop', 'black'], top: ['#0b2f5f', '#103f7a', '#3a6fae'], legs: ['#34465f', '#4d6179'] },
   workshop: { skin: 'light', hair: ['bob', 'black'], top: ['#92a3b8', '#dde6ef', '#ffffff'], legs: ['#34465f', '#4d6179'] },
@@ -437,7 +438,6 @@ const inks = p => {                                                 // letters t
 const cap = (c, x, y, w) => { const h = w > 10 ? 4 : 2; c.rect(x, y, w, h, ROOF1[1]).rect(x + 1, y - 1, w - 2, 1, ROOF1[1]).rect(x + 1, y, w - 3, 1, ROOF1[3]).rect(x, y + h, w, 1, SKY[1]).rect(x - 1, y + h + 1, w + 2, 1, ROOF1[0]); };
 /* What each person wears or holds, on top of the body. */
 const WEAR = {
-  welcome(c) { imiScarf(c, 0); },
   home(c) { c.rect(7, 13, 2, 6, WHITE).rect(6, 12, 1, 2, WHITE).rect(9, 12, 1, 2, WHITE).set(9, 15, ROOF3[0]).set(9, 17, ROOF3[0]); },
   rights(c) { c.rect(6, 12, 4, 2, WHITE).rect(7, 14, 2, 3, WHITE).rect(7, 13, 2, 1, SKY[0]).rect(7, 14, 1, 3, SKY[0]).rect(8, 14, 1, 2, SKY[1]).set(4, 14, SKY[2]).set(5, 14, SKY[2]).rect(7, 17, 2, 2, ROOF2[0]); glasses(c); },
   workshop(c) { c.rect(5, 14, 6, 6, ROOF1[1]).rect(5, 14, 6, 1, ROOF1[3]).set(5, 13, ROOF1[1]).set(10, 13, ROOF1[1]).set(5, 12, ROOF1[1]).set(10, 12, ROOF1[1]).rect(6, 17, 4, 2, ROOF1[0]).set(8, 16, STONE[3]); },
@@ -449,27 +449,38 @@ const WEAR = {
   center(c) { c.rect(6, 12, 4, 1, SKY[1]).rect(4, 15, 8, 1, SKY[1]).rect(4, 16, 8, 1, SKY[2]).set(5, 5, WHITE).set(10, 5, WHITE); c.rect(6, 9, 4, 1, HAIR.white[1]); }
 };
 const glasses = c => c.rect(4, 5, 3, 1, STONE[3]).rect(9, 5, 3, 1, STONE[3]).rect(6, 6, 1, 2, SKY[2]).rect(9, 6, 1, 2, SKY[2]).rect(7, 6, 2, 1, STONE[3]).set(4, 6, STONE[3]).set(11, 6, STONE[3]);
-const imiScarf = (c, blow) => {                                     // the blue scarf: how you know Imi
-  c.rect(4, 11, 8, 2, ROOF1[1]).rect(4, 11, 4, 1, ROOF1[3]).rect(5, 13, 6, 1, ROOF1[0]).rect(8 + blow, 13, 3, 5, ROOF1[1]).rect(8 + blow, 13, 1, 5, ROOF1[3]).rect(8 + blow, 15, 3, 1, SKY[1]).set(8 + blow, 18, ROOF1[1]).set(10 + blow, 18, ROOF1[1]);
-};
-const person = (id, pose = 0) => {
-  const c = new Canvas(16, 24), p = PEOPLE[id], k = inks(p), body = BODY.slice();
-  c.map(0, 0, body, k);
-  if (pose) {                                                       // take the arm down, then draw it up
-    for (let y = 13; y < 19; y++) for (let x = 12; x < 16; x++) c.set(x, y, null);
-    for (let y = 14; y < 19; y++) c.set(11, y, k.t);
-  }
-  c.map(0, 0, hairstyles[p.hair[0]], k);
+const person = id => {
+  const c = new Canvas(16, 24), p = PEOPLE[id], k = inks(p);
+  c.map(0, 0, BODY, k).map(0, 0, hairstyles[p.hair[0]], k);
   WEAR[id](c);
-  if (id === 'welcome') { const o = new Canvas(16, 24); o.paste(c, -1, 0); c.p = o.p; }   // one step to the left, so there is room for the wave
-  if (pose) {
-    const arm = [null, ['SS.', 'SSS', '.Ss', '.uT', '.uT', '.uT', '.uT', 'uTT', 'TTt', 'Tt.', 't..'], ['.SS', 'SSS', 'SS.', '.uT', '.uT', '.uT', '.uT', 'uTT', 'TTt', 'Tt.', 't..'], ['...', 'SS.', 'SSS', '.Ss', '.uT', '.uT', '.uT', 'uTT', 'TTt', 'Tt.', 't..']][pose];
-    own(c, o => o.map(12, 2, arm, k));
-  }
   return c.outline();
 };
-/* Imi stands (frame 1), then waves (frames 2, 3 and 4). */
-const imi = () => { const c = new Canvas(64, 24); [0, 1, 2, 3].forEach(i => c.paste(person('welcome', i), i * 16, 0)); return c; };
+
+/* Imi is a small round blue bird with a heart on the belly. The bird has its own outline, so it does not get another one. */
+const BIRD = [
+  '.......DD.......',
+  '.....DDBBDD.....',
+  '...DDBBBBBBDD...',
+  '..DBBBBBBBBBBD..',
+  '..DBBBBBBBBBBD..',
+  '..DBWWBBBBWWBD..',
+  '..DBWPBBBBPWBD..',
+  '..DBWPBBBBPWBD..',
+  '..DCCBBKKBBCCD..',
+  '..DBBBBBBBBBBD..',
+  '..DBBBLLLLBBBD..',
+  '..DBDLHLLHLDBD..',
+  '...DDLHHHHLDD...',
+  '....DBLHHLBD....',
+  '.....DDDDDD.....',
+  '......F..F......'];
+/* A wing that waves: two pixels wide, next to the body. */
+const WING = [null, [0, 15], [0, 13], [14, 15]];
+/* One picture of 16 by 24. The bird stands at the bottom, so the top 8 rows are empty. */
+const bird = (pose = 0) => { const c = new Canvas(16, 24).map(0, 8, BIRD, IMI); if (WING[pose]) c.rect(...WING[pose], 2, 3, IMI.D); return c; };
+/* Imi stands (frame 1), then waves: the left wing (2), the left wing higher (3), the right wing (4). */
+const imi = () => { const c = new Canvas(64, 24); [0, 1, 2, 3].forEach(i => c.paste(bird(i), i * 16, 0)); return c; };
+const imiFace = () => new Canvas(24, 24).map(4, 4, BIRD, IMI);
 
 /* The avatar: 16 by 16. A sky-blue hat hides the hair, so the visitor can be anyone. */
 const AV = { C: SKY[1], c: SKY[0], w: SKY[3], S: SKIN.tan[1], s: SKIN.tan[0], h: SKIN.tan[2], E: INK, J: ROOF1[1], j: ROOF1[0], i: ROOF1[3], P: SLATE[1], p: SLATE[0], B: WHITE, R: STONE[3], r: STONE[1], b: SLATE[3], k: ROOF2[0] };
@@ -510,8 +521,6 @@ const avatar = () => { const c = new Canvas(64, 64); ['down', 'left', 'right', '
 /* The faces for the dialogue: 24 by 24. The same people, seen closer. */
 const FACE = { x: 6, y: 5, w: 12, h: 13 };
 const HAIRCUT = {                                                   // back(c, k) goes behind the head, front(c, k) on top of it
-  curly: { back(c, k) { [[6, 6, 4], [11.5, 4, 4.5], [17, 6, 4], [4, 10, 2.5], [19, 10, 2.5]].forEach(([x, y, r]) => c.ellipse(x, y, r, r * .85, k.H)); },
-    front(c, k) { [[7, 5, 3], [11, 4, 3.4], [15.5, 5, 3.2]].forEach(([x, y, r]) => c.ellipse(x, y, r, r * .8, k.H)); c.rect(5, 6, 2, 4, k.H).rect(17, 6, 2, 4, k.d).rect(7, 7, 2, 1, k.H).rect(11, 7, 2, 1, k.H).rect(15, 7, 2, 1, k.d); c.dots([[5, 4], [6, 3], [7, 3], [10, 2], [11, 1], [12, 1], [14, 3], [15, 3], [4, 8], [9, 5], [13, 5]], k.l).dots([[8, 6], [12, 6], [17, 5], [18, 7], [20, 10], [19, 12], [16, 6]], k.d); } },
   bun: { back(c, k) { c.ellipse(11.5, 3, 4, 2.6, k.H).rect(9, 1, 4, 1, k.l).rect(13, 4, 2, 1, k.d).ellipse(11.5, 9, 7.5, 5.5, k.H); },
     front(c, k) { c.rect(7, 5, 10, 2, k.H).rect(6, 6, 3, 2, k.H).rect(15, 6, 3, 2, k.H).rect(5, 7, 2, 4, k.H).rect(17, 7, 2, 4, k.d).rect(8, 5, 4, 1, k.l).rect(6, 6, 2, 1, k.l).rect(11, 6, 2, 1, k.d).set(8, 7, k.d).set(15, 7, k.d); } },
   crop: { back() {}, front(c, k) { c.rect(7, 3, 10, 3, k.H).rect(6, 4, 12, 3, k.H).rect(5, 6, 2, 4, k.H).rect(17, 6, 2, 4, k.d).rect(8, 3, 5, 1, k.l).rect(7, 6, 10, 1, k.d); } },
@@ -540,7 +549,6 @@ const portrait = id => {
   return c.outline();
 };
 const CLOSE = {
-  welcome(c) { c.rect(5, 18, 14, 3, ROOF1[1]).rect(6, 17, 2, 1, ROOF1[1]).rect(16, 17, 2, 1, ROOF1[1]).rect(5, 18, 8, 1, ROOF1[3]).rect(6, 20, 12, 1, ROOF1[0]).rect(13, 20, 4, 4, ROOF1[1]).rect(13, 20, 1, 4, ROOF1[3]).rect(13, 22, 4, 1, SKY[1]); },
   home(c, k) { c.poly([[8, 20], [16, 20], [12, 24]], WHITE); c.rect(10, 19, 4, 2, k.s).set(7, 20, ROOF3[0]).set(8, 21, ROOF3[0]).set(9, 22, ROOF3[0]).set(16, 20, ROOF3[0]).set(15, 21, ROOF3[0]).set(14, 22, ROOF3[0]); c.dots([[4, 13], [19, 13]], WHITE); },
   rights(c, k) { c.rect(8, 19, 8, 1, WHITE).rect(9, 20, 6, 2, WHITE).rect(10, 22, 4, 2, WHITE).rect(10, 18, 4, 1, k.s).rect(11, 20, 2, 4, SKY[0]).set(11, 20, SKY[1]).set(12, 21, ROOF3[0]).set(6, 22, SKY[1]).set(5, 22, SKY[1]);
     [[7, 9], [13, 9]].forEach(([x, y]) => { c.rect(x, y, 4, 1, STONE[3]).rect(x, y + 4, 4, 1, STONE[3]).rect(x, y, 1, 5, STONE[3]).rect(x + 3, y, 1, 5, STONE[3]); }); c.rect(11, 10, 2, 1, STONE[3]); },
@@ -840,7 +848,7 @@ const homeScene = () => {
   c.rect(43, 119, 100, 4, GRASS[0]);
   c.paste(hall, 37, 43);
   c.rect(83, 89, 20, 21, INK).rect(84, 90, 18, 20, SKY[3]).rect(84, 90, 18, 2, SKY[2]).rect(84, 90, 4, 20, SKY[1]).rect(87, 90, 1, 20, SKY[0]).rect(98, 90, 4, 20, SKY[1]).rect(98, 90, 1, 20, SKY[0]).rect(85, 92, 2, 8, GLASS[2]).rect(99, 92, 2, 8, GLASS[2]).rect(88, 105, 10, 5, SKY[2]);
-  c.paste(person('welcome', 2), 85, 90);
+  c.paste(bird(2), 85, 90);
   // the garden
   c.paste(tree(30, 42), 2, 82); c.paste(tree(26, 36), 158, 86);
   bush2(c, 33, 131, 26); bush2(c, 126, 131, 26);
@@ -868,12 +876,12 @@ const png = c => {
 /* Every file, its size, and how to draw it. */
 const FILES = {};
 const add = (name, w, h, draw) => { FILES[`${name}.png`] = { w, h, draw }; };
-Object.keys(BUILDINGS).forEach(id => { add(`building-${id}`, 112, 80, () => building(id)); add(`room-${id}`, 160, 112, () => room(id)); add(`portrait-${id}`, 24, 24, () => portrait(id)); if (id !== 'welcome') add(`helper-${id}`, 16, 24, () => person(id)); });
+Object.keys(BUILDINGS).forEach(id => { add(`building-${id}`, 112, 80, () => building(id)); add(`room-${id}`, 160, 112, () => room(id)); add(`portrait-${id}`, 24, 24, () => id === 'welcome' ? imiFace() : portrait(id)); add(`helper-${id}`, 16, 24, () => id === 'welcome' ? bird() : person(id)); });
 add('portrait-bea', 24, 24, () => portrait('bea')); add('helper-bea', 16, 24, () => person('bea')); add('imi', 64, 24, imi); add('avatar', 64, 64, avatar); add('ground', TOWN.ground.width / TOWN.PIXEL, TOWN.ground.height / TOWN.PIXEL, groundAll); add('grass', 16, 16, grass); add('lamp', 22, 36, () => streetLamp(false)); add('lamp-banner', 22, 36, () => streetLamp(true)); add('stamp', 32, 32, stamp); add('home-scene', 187, 154, homeScene);
 
 /* The check reads the saved files. It looks at the size, at the total weight, and at every colour:
-   orange, brown and yellow only as skin and hair, and only in pictures with people; red only in the heart; green only in plants and grass. */
-const WITH_PEOPLE = /^(helper-|portrait-|imi|avatar|home-scene|room-center)/, LIMIT = 200 * 1024;
+   orange, brown and yellow only as skin and hair, and only in pictures with people; red only in the heart, and pink only on Imi; green only in plants and grass. */
+const WITH_PEOPLE = /^((helper|portrait)-(?!welcome)|avatar|home-scene|room-center)/, WITH_IMI = /^(imi|helper-welcome|portrait-welcome|home-scene)\.png$/, LIMIT = 200 * 1024;
 const hue = v => { const [r, g, b] = [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b); return { strength: hi ? d / hi : 0, angle: !d ? 0 : ((hi === r ? (g - b) / d : hi === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60 + 360) % 360 }; };
 const check = () => {
   const wrong = [], people = new Set([...Object.values(SKIN), ...Object.values(HAIR)].flat()); let total = 0, colours = new Set();
@@ -887,7 +895,7 @@ const check = () => {
       if (people.has(v)) { if (!WITH_PEOPLE.test(name) && strength > .25 && angle < 75) wrong.push(`${name}: ${v} is a skin or hair colour, but there are no people here`); continue; }
       if (strength < .06) continue;
       if (angle > 8 && angle < 75) wrong.push(`${name}: ${v} is orange, brown or yellow`);
-      if ((angle <= 8 || angle > 290) && !HEART.includes(v)) wrong.push(`${name}: ${v} is red, but it is not the heart`);
+      if ((angle <= 8 || angle > 290) && !HEART.includes(v) && !(WITH_IMI.test(name) && [IMI.H, IMI.C].includes(v))) wrong.push(`${name}: ${v} is red, but it is not the heart`);
       if (angle >= 75 && angle < 175 && !LEAF.includes(v) && !GRASS.includes(v)) wrong.push(`${name}: ${v} is green, but it is not a plant`);
     }
   });
@@ -901,4 +909,4 @@ if (require.main === module) {
   if (!process.argv.includes('--check')) Object.entries(FILES).forEach(([name, f]) => fs.writeFileSync(path.join(__dirname, name), png(f.draw())));
   process.exitCode = check() ? 0 : 1;
 }
-module.exports = { FILES, Canvas, BUILDINGS, ROOMS, PEOPLE, building, room, person, portrait, avatarFrame, imi, avatar, groundAll, stamp, homeScene, tree, png };
+module.exports = { FILES, Canvas, BUILDINGS, ROOMS, PEOPLE, building, room, person, portrait, avatarFrame, bird, imi, avatar, groundAll, stamp, homeScene, tree, png };
