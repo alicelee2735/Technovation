@@ -1,11 +1,12 @@
 /* The link rule: a page has at most 5 links to other websites, and each of them says that it opens another website.
    It opens every page and every task in a real browser, so it needs Playwright. Without Playwright it fails and says so. */
 const test = require('node:test'), assert = require('node:assert'), http = require('http'), fs = require('fs'), path = require('path');
+const vm = require('node:vm'); global.window = global; ['js/tasks.js', 'data/quests.js', 'data/town.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')));
 const ROOT = path.resolve(__dirname, '..'), MOST = 5, TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 /* Links that are not counted, and why. They must still say that they open another website. */
 const NOT_COUNTED = { 'find-help.html': ['.group a, .group-pop a', 'each group is its own record, with its own Directions, Website and Calendar'] };
-/* Pages that may have more, and why. */
-const MAY_HAVE_MORE = { 'immigration.html': 'the new rights.html will replace it', 'ice.html': 'the new rights.html will replace it' };
+/* find-help.html is the only exception to the rule. The two old pages are not checked, because rights.html will replace them. Only the Rights Hall links to ice.html, and nothing links to immigration.html: the last test makes sure of it. */
+const OLD = ['immigration.html', 'ice.html'];
 let playwright; try { playwright = require('playwright'); } catch { /* the first test says so */ }
 
 const read = skip => {
@@ -20,7 +21,7 @@ test('no page has too many links to other websites', { timeout: 170000 }, async 
   const base = `http://localhost:${server.address().port}/`, browser = await playwright.chromium.launch({ executablePath: process.env.CHROME || undefined }), bad = [];
   const check = (name, file, r) => {
     if (!r.title) bad.push(`${name}: the page did not open`);
-    if (r.count > MOST && !MAY_HAVE_MORE[file]) bad.push(`${name}: ${r.count} links to other websites, at most ${MOST}`);
+    if (r.count > MOST && !OLD.includes(file)) bad.push(`${name}: ${r.count} links to other websites, at most ${MOST}`);
     if (r.silent.length) bad.push(`${name}: does not say that it opens another website: ${r.silent.join(', ')}`);
   };
   try {
@@ -33,8 +34,14 @@ test('no page has too many links to other websites', { timeout: 170000 }, async 
     await page.goto(base + 'find-help.html?county=South Lake Tahoe'); await page.click('#map-open'); await page.waitForSelector('.pin'); await page.locator('.pin').last().focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.group-pop');
     check('find-help.html with the map', 'find-help.html', await page.evaluate(read, NOT_COUNTED['find-help.html'][0]));
     await page.goto(base + 'journey.html#task-banking'); await page.waitForSelector('h1');
-    const tasks = await page.evaluate(() => U.TASKS.map(x => [x.id, QUESTS.url(x.id)])); assert.equal(tasks.length, 27);
+    const tasks = await page.evaluate(() => U.TASKS.map(x => [x.id, QUESTS.url(x.id)])); assert.equal(tasks.length, 26);
     for (const [id, url] of tasks) { await page.goto('about:blank'); await page.goto(base + url); await page.waitForSelector('h1'); check(`task ${id}`, '', await page.evaluate(read, '')); }
   } finally { await browser.close(); server.close(); }
   assert.deepEqual(bad, []);
+});
+test('find-help.html is the only exception, and only the Rights Hall links to an old immigration page', () => {
+  assert.deepEqual(Object.keys(NOT_COUNTED), ['find-help.html']);
+  const all = dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => /\.(html|js|xml)$/.test(f)).map(f => path.join(dir, f)), files = [...all('.'), ...all('js'), ...all('js/pages'), ...all('data')].filter(f => ![...OLD, 'sw.js'].includes(f));
+  const linking = name => files.filter(f => new RegExp(`["'\`(/]${name}\.html`).test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')));
+  assert.deepEqual(linking('immigration'), []); assert.deepEqual(linking('ice'), ['js/core.js']); assert.deepEqual(TOWN.buildings.filter(b => b.links.includes('ice')).map(b => b.id), ['rights']); OLD.forEach(f => assert.ok(fs.existsSync(path.join(ROOT, f)), 'not deleted: ' + f));
 });

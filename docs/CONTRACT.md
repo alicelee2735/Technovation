@@ -48,7 +48,7 @@ Task progress, notes, lessons and own tasks stay in the old store (`U.S`, `U.sta
 
 ## 4. Quests (`data/quests.js`)
 
-`QUESTS.list` is all 27 tasks, ids unchanged:
+`QUESTS.list` is all 26 tasks, ids unchanged:
 `{ id, building, minutes: [from, to], cost, needs, tags, page, checked }`
 
 - Title: `QUESTS.title(id)`, from `js/tasks.js`, already in the chosen language. One source for titles.
@@ -64,7 +64,7 @@ Task progress, notes, lessons and own tasks stay in the old store (`U.S`, `U.sta
 `TOWN.buildings`, nine: `{ id, name, tile: {x,y}, door: {x,y}, helper: { name, role, portrait }, quests: [ids] }`. Ids: `welcome` `home` `rights` `workshop` `school` `clinic` `market` `cafe` `center`.
 World 1600 by 1000 px; a tile is 16 px of art drawn at 3x, so 48 px. A building is 7 by 5 tiles. `tile` is the top left tile. `door` is in px, at the middle of the bottom edge. `TOWN.roads` lists road rectangles in tiles.
 `TOWN.of(questId)` gives the building.
-The brief's table leaves out three tasks: `understand-area`, `find-services`, `first-steps`. They are in the Welcome Hall, so that nothing is dropped. `first-steps` (“Choose your first priorities”) is what Imi's questions do, so a plan never contains it; the All steps tab does.
+The brief's table leaves out two tasks: `understand-area` and `find-services`. They are in the Welcome Hall, so that nothing is dropped. `first-steps` is gone since the Wave 2 review: Imi's questions do it. Its old link opens `ask.html`. A page has one or two official sources, in `page.sources`.
 Helper names other than Imi are not decided: `name: ''`, show the role.
 
 ## 6. The planner (`js/planner.js`, Planner agent)
@@ -81,7 +81,7 @@ Order: 1 urgent; 2 the priorities from q11, taking the first quest of each in th
 ## 7. Help lines (`data/help-lines.js`, orchestrator)
 
 `HELPLINES.today(county)` gives the sentences for the Help today card. `HELPLINES.counties` gives the rows by county. The words were checked on December 25, 2026.
-**2-1-1 works only during disasters in El Dorado and Sutter** (California Public Utilities Commission). When the county is known to be one of those, show Findhelp there and never “call 211”. Everywhere else use the brief's exact sentence.
+**2-1-1 works only during disasters in El Dorado and Sutter**, and in no other of the six counties ([California Public Utilities Commission](https://www.cpuc.ca.gov/industries-and-topics/internet-and-phone/211-information-services)). Keep the rule for these two only. When the county is known to be one of those, show Findhelp there and never “call 211”. Everywhere else use the brief's exact sentence.
 
 ## 8. Addresses and events
 
@@ -94,7 +94,7 @@ Order: 1 urgent; 2 the priorities from q11, taking the first quest of each in th
 | `book`, `mission` | `book.html`, `mission.html` | Wave 2 builds them |
 | `learn` | `english.html` | `language.html` |
 | `find` | `find-help.html` (`#lines` is help lines; `#legal`, `#jobs` and so on are filters) | Navigation builds it |
-| `rights` | `rights.html` | `immigration.html`; the words are not delivered yet |
+| `rights` | `rights.html` | `town.html#rights`, the Rights Hall. `immigration.html` and `ice.html` stay in the repository, but only the Rights Hall links to `ice.html`, as “What to do if ICE comes”. When `rights.html` exists they redirect to it |
 | `settings` | `settings.html` | Navigation builds it |
 | quests | `quest.html?id=` | `QUESTS.url(id)` |
 
@@ -160,11 +160,11 @@ Already done by the orchestrator: `journey.html` shows one task only (its old fi
 - **Six seconds.** With keys the speed is always 240 px a second. After a tap or “Go to” a longer walk goes faster, so no walk takes more than 5.5 seconds.
 - **“Go to”** is a visible button in the town that lists the nine buildings.
 - **List view toggle** is in the town and its rooms (top right) and in Settings. Our header keeps its three parts: Menu, logo, Profile.
-- **Words in rooms.** The nine dialogues are not written. The helper says only words we have: `about`, “Today: {quest title}”, the banner sentence, and Imi's lines from the brief. Show the role of the helper, never an invented name. List what is missing in your report.
+- **Words in rooms.** See part 12.
 - **No plan yet:** all buildings are lit and there are no numbers.
 - **Mission level** comes from question 7: `none` and `few` A1, `daily` A2, `strong` B2, as in `js/pages/ask.js`; with no answer, `U.S.lv`.
 - **Forgiving streak.** “Day 4 in town” counts days with a mission. Two missed days in any seven are free. After more, the count starts at 1 at the next mission. Never say that a streak was lost.
-- **Calendar.** At most one reminder a day. Tasks from the Rights Hall, the Clinic, and `find-housing-help` get a neutral title, because other people may see the calendar.
+- **Calendar.** At most one reminder a day. Tasks from the Rights Hall, the Clinic and Home get a neutral title, because other people may see the calendar.
 - **Plan link.** The answers are after `#`, so no server gets them. It never has the name, the place, `sleeping`, `urgent` or `madeAt`. A person who already has a plan is asked before it is replaced.
 - **Offline.** `sw.js` asks the network first and uses the saved copy only without a connection, so nobody sees an old fact while online. “Delete my data” also removes it.
 
@@ -175,3 +175,16 @@ Already done by the orchestrator: `journey.html` shows one task only (its old fi
 | Return loop | `rebuild-return-loop` | `js/stamps.js`, `js/mission.js`, `js/reminders.js`, `js/planlink.js`, `book.html`, `js/pages/book.js`, `mission.html`, `js/pages/mission.js`, `css/return.css`, `manifest.json`, `sw.js`, `assets/icons/*`, `js/pages/plan.js` and `plan.html`, `js/pages/journey.js` and `journey.html`, `js/pages/language.js` and `language.html`, `js/pages/info.js` (privacy text about what is saved), `js/pages/search.js`, the lines in `js/core.js` that start and remove `sw.js`, the manifest line in every page, `tests/return.test.js` |
 | QA | after the merge | `tests/checks.js`, `tests/smoke.js`, `qa/*` |
 | Orchestrator | `rebuild-town` | everything else, also `js/lang/*` and `translations/*` |
+
+## 12. After the Wave 2 review
+
+- **What a helper says** is in `data/town.js`: `talk.plan`, `talk.other`, `talk.after`, and `talk.urgent` for Home and the Rights Hall. `{name}` is “friend” when the name was skipped. `{place}` is only a place in the six counties; without one, `planNoPlace` or `otherNoPlace` is used. No line may state a law, a deadline or a number that can become wrong.
+- **Which one:** right after a finished step, `after` (`town.html?done=<task>#<building>` says which step, and the address is cleaned at once). Then `urgent`: at Home when the person needs help today, and at the Rights Hall also for a letter or a deadline. Then `plan` if a step of the building has a number, else `other`. With every step done, Imi says `all`. Without a plan Imi says her first three sentences.
+- **Once a day.** `imminent.town` has `{ at, day, met }`. A helper starts to talk once per local day. It is in `sessionStorage`, and in `localStorage` only after “Keep it on this device”.
+- **Market Square** has Ravi (banking) and Bea (transportation). Bea speaks when only transportation is in the plan, or was just finished.
+- **Listen** reads the words shown. A voice that is not on the device never gets the name or the city: it says “friend”.
+- **In El Dorado and Sutter** the urgent sentence at Home is the Findhelp line of `HELPLINES.today()`, not “call 211”.
+- **Today** in the town walks to the door. **My Plan** is the smaller button beside it. In List view Today opens the step.
+- **2x.** From 1200 px the town is drawn at 2 times the pictures instead of 3 (`zoom` in `js/town.js`). All numbers in `TOWN` and `WALK` stay the same.
+- **The small map** is 160 px wide. It repeats the buildings and “Go to”, so the keyboard and screen readers skip it.
+- **Small phones with large letters.** When the buttons at the top take more than a quarter of the town, only Today stays there (`is-tight`). List view, My Plan and Go to move to the bottom, in the place of the small map (Go to does the same). A name that would still be under a button, because its building is almost out of view, is hidden.

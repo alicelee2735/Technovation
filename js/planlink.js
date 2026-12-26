@@ -1,10 +1,10 @@
-/* A link that makes the same plan on another phone, or for a friend: plan.html#p=1.a0.h13.w1. See docs/CONTRACT.md, part 11.
-   The part after # never goes to a server. It never has the name, the place, where someone sleeps, what is urgent, or a date.
+/* A link that makes the same plan on another phone, or for a friend: plan.html#p=1.h13.w1. See docs/CONTRACT.md, part 11.
+   The part after # never goes to a server. It never has the name, the place, where someone sleeps, what is urgent, or when the person arrived. (Older links have that last one as “a”. They still open.)
    Anyone can write such a link, so read() takes only the short codes below, and ANSWERS cleans them again. */
 (root => {
 /* One letter for each question, one digit for each answer. Never change the order: old links use it. */
 const CODES = { a: ['arrived', ['week', 'month', 'half', 'more']], h: ['household', ['me', 'partner', 'under5', 'child', 'older'], true], w: ['work', ['job', 'looking', 'no']], e: ['english', ['none', 'few', 'daily', 'strong']], b: ['bank', ['yes', 'no', 'unsure']], t: ['transport', ['drive', 'transit', 'rides', 'walk']], d: ['doctor', ['yes', 'no', 'unsure']], p: ['priorities', ['home', 'work', 'english', 'school', 'health', 'people', 'rights', 'money'], true] };
-const write = a => ['1', ...Object.entries(CODES).flatMap(([c, [key, values]]) => { const digits = [a[key] ?? []].flat().map(v => values.indexOf(v)).filter(i => i >= 0).join(''); return digits ? c + digits : []; })].join('.');
+const write = a => ['1', ...Object.entries(CODES).filter(([c]) => c !== 'a').flatMap(([c, [key, values]]) => { const digits = [a[key] ?? []].flat().map(v => values.indexOf(v)).filter(i => i >= 0).join(''); return digits ? c + digits : []; })].join('.');
 /* The answers in a link, or null when it is not one of our links. A question that is not in the link is a skipped one. */
 const read = code => {
   if (typeof code !== 'string' || !/^1(\.[a-z]\d{1,8}){0,8}$/.test(code)) return null;
@@ -39,7 +39,7 @@ Object.assign(PLANLINK, {
   /* The question before a plan is replaced. '' when there is nothing to ask. */
   ask: () => asked ? `<section class="in link-ask"><h1 id="page-title" tabindex="-1">${t('Open the plan from this link?')}</h1><p class="lead">${t('It replaces the plan you have now. Your name, your place and your finished tasks stay.')}</p><div class="actions"><button type="button" class="btn" id="link-open" data-do="link-open">${t('Open this plan')}</button><button type="button" class="btn quiet" id="link-no" data-do="link-no">${t('Keep my plan')}</button></div></section>` : '',
   note: () => state === 'came' ? `<p class="link-note">${rich('This plan came from a link. [Change the answers](ask.html) to make it yours.')}</p>` : state === 'bad' ? `<p class="link-note" role="alert">${t('This plan link is not complete. Ask for it again.')}</p>` : '',
-  part: () => `<button type="button" class="btn quiet" id="friend" data-do="friend" aria-expanded="${open}">${t('Send to a friend')}</button>${open ? `<div class="keep-panel"><label for="friend-link">${t('Copy this link:')}</label><input class="field" id="friend-link" readonly value="${esc(link())}"><p>${t('Your friend will see a plan made from your answers. The link does not have your name, your place, where you sleep, or what is urgent.')}</p></div>` : ''}`
+  part: () => `<button type="button" class="btn quiet" id="friend" data-do="friend" aria-expanded="${open}">${t('Send to a friend')}</button>${open ? `<div class="keep-panel"><label for="friend-link">${t('Copy this link:')}</label><input class="field" id="friend-link" readonly value="${esc(link())}"><p>${t('Your friend will see a plan made from your answers about family, work, English, money, transport, health care and what matters most. The link does not have your name, your place, where you sleep, or what is urgent.')}</p></div>` : ''}`
 });
 U.act.friend = async () => {
   if (open) { open = false; return U.draw('friend'); }

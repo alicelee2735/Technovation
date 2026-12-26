@@ -36,7 +36,7 @@ test('the town in a browser', { timeout: 170000 }, async t => {
     const page = await context.newPage(); page.on('pageerror', e => errors.push(`${url}: ${e.message}`)); await page.goto(base + url); await page.waitForSelector('h1', { state: 'attached' }); return page;
   };
   /* Where the person is, from what is on the screen. */
-  const where = page => page.evaluate(() => { const [x, y] = document.getElementById('you').style.transform.match(/-?\d+/g).map(Number); return { x: x + 24, y: y + 24 }; });
+  const where = page => page.evaluate(() => { const [x, y] = document.getElementById('you').style.transform.match(/-?[\d.]+/g).map(Number); return { x: x + 24, y: y + 24 }; });
   try {
     await t.test('walks to each of the nine doors with only the keyboard, and goes in', async () => {
       const page = await visit('town.html');
@@ -47,11 +47,11 @@ test('the town in a browser', { timeout: 170000 }, async t => {
           const [key, far] = Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? i % 2 ? 'd' : 'ArrowRight' : i % 2 ? 'a' : 'ArrowLeft', Math.abs(dx)] : [dy > 0 ? i % 2 ? 's' : 'ArrowDown' : i % 2 ? 'w' : 'ArrowUp', Math.abs(dy)];
           await page.keyboard.down(key); await page.waitForTimeout(Math.max(20, far / 240 * 1000 - 25)); await page.keyboard.up(key); await page.waitForTimeout(40);
         }
-        assert.equal(await page.locator('#enter').getAttribute('href'), '#' + b.id, JSON.stringify([way, await where(page)])); assert.match(await page.locator('#town-says').textContent(), /Press Enter to go in/);
+        assert.equal(await page.locator('#enter').getAttribute('href'), '#' + b.id, JSON.stringify([way, await where(page)])); await page.waitForFunction(() => /Press Enter to go in/.test(document.querySelector('#town-says').textContent), null, { timeout: 2000 });
         await page.keyboard.press('Enter'); await page.waitForSelector('#leave'); assert.equal(await page.locator('h1').textContent(), b.name); assert.equal(await page.locator('.quest').count(), b.quests.length);
         /* The first Escape ends the talk, the second leaves the room. */
         await page.keyboard.press('Escape'); assert.equal(await page.locator('#sheet').count(), 0); assert.ok(await page.locator('#leave').count());
-        await page.keyboard.press('Escape'); await page.waitForSelector('#you'); assert.deepEqual(await where(page), { x: b.door.x, y: b.door.y + 18 }, 'comes back to the same door');
+        await page.keyboard.press('Escape'); await page.waitForSelector('#you'); const at = await where(page); assert.deepEqual({ x: Math.round(at.x), y: Math.round(at.y) }, { x: b.door.x, y: b.door.y + 18 }, 'comes back to the same door');
       }
       await page.context().close();
     });
@@ -68,13 +68,13 @@ test('the town in a browser', { timeout: 170000 }, async t => {
     });
     await t.test('a tap on a phone walks to a building, and Enter goes in', async () => {
       const page = await visit('town.html', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await page.tap('#go-to'); await page.tap('[data-do=town-walk][data-value=clinic]'); await page.waitForTimeout(600); assert.equal(await page.locator('#enter').isVisible() && await page.locator('#enter').getAttribute('href') === '#clinic', false, 'it walks, it does not jump');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await page.tap('#go-to'); await page.tap('#goto [data-do=town-walk][data-value=clinic]'); await page.waitForTimeout(600); assert.equal(await page.locator('#enter').isVisible() && await page.locator('#enter').getAttribute('href') === '#clinic', false, 'it walks, it does not jump');
       await page.waitForFunction(() => document.getElementById('enter').getAttribute('href') === '#clinic' && !document.getElementById('enter').hidden, null, { timeout: 6000 }); await page.waitForTimeout(500);
       const you = await page.locator('#you').boundingBox(); await page.touchscreen.tap(you.x - 60, you.y + 70); await page.waitForTimeout(700); assert.equal(await page.locator('#enter').isVisible(), false, 'a tap on the road walks there'); const market = await page.locator('#go-market .place-pic').boundingBox(); await page.touchscreen.tap(Math.min(360, market.x + 168), market.y + 60);
       await page.waitForFunction(() => document.getElementById('enter').getAttribute('href') === '#market' && !document.getElementById('enter').hidden, null, { timeout: 6000 }); await page.waitForTimeout(500); await page.tap('#enter'); await page.waitForSelector('#leave'); await page.context().close();
     });
     await t.test('List view has the same buildings and steps, and is remembered', async () => {
-      const page = await visit('town.html'); await page.click('#view'); assert.equal(await page.locator('.list-place').count(), 9); assert.equal(await page.locator('.quest').count(), 27);
+      const page = await visit('town.html'); await page.click('#view'); assert.equal(await page.locator('.list-place').count(), 9); assert.equal(await page.locator('.quest').count(), 26);
       await page.goto(base + 'town.html#school'); await page.waitForSelector('.list-place'); assert.equal(await page.evaluate(() => document.activeElement.id), 'name-school');
       await page.goto(base + 'settings.html'); assert.equal(await page.locator('#town-list').getAttribute('aria-pressed'), 'true'); await page.click('#town-map'); await page.goto(base + 'town.html'); await page.waitForSelector('#you'); await page.context().close();
     });
@@ -85,7 +85,7 @@ test('the town in a browser', { timeout: 170000 }, async t => {
       const nobody = await visit('plan.html', { plan: false }); await nobody.goto(base + 'town.html?reveal=1'); await nobody.waitForURL(/plan\.html/); await nobody.context().close();
     });
     await t.test('with reduced motion the person is there at once and nothing moves', async () => {
-      const page = await visit('town.html', { reducedMotion: 'reduce' }); await page.click('#go-to'); await page.click('[data-do=town-walk][data-value=home]'); await page.waitForTimeout(60); assert.deepEqual(await where(page), { x: 192, y: 258 });
+      const page = await visit('town.html', { reducedMotion: 'reduce' }); await page.click('#go-to'); await page.click('#goto [data-do=town-walk][data-value=home]'); await page.waitForTimeout(60); assert.deepEqual(await where(page), { x: 192, y: 258 });
       await page.keyboard.press('ArrowDown'); await page.waitForTimeout(60); assert.equal(await page.locator('#enter').getAttribute('href'), '#workshop'); assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
       await page.goto(base + 'town.html?reveal=1'); await page.waitForURL(/plan\.html/); await page.context().close();
     });

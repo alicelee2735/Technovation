@@ -4,7 +4,7 @@
 /* How many days from now each reminder comes: this week's steps every 2 days, this month's every 5. So never two in one day. */
 const AFTER = [1, 3, 5, 7, 12, 17, 22, 27], HOUR = '100000';
 /* Other people may see the calendar. These steps only say “Your next step”. */
-const QUIET = ['rights', 'clinic'], isQuiet = id => id === 'find-housing-help' || QUIET.includes(root.QUESTS.get(id).building);
+const QUIET = ['rights', 'clinic', 'home'], isQuiet = id => QUIET.includes(root.QUESTS.get(id).building);
 const two = n => String(n).padStart(2, '0');
 const list = (plan, now = new Date()) => [plan.today, ...plan.week, ...plan.month].filter(Boolean).slice(0, AFTER.length).map((id, i) => { const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + AFTER[i], 12); return { id, quiet: isQuiet(id), date, day: `${date.getFullYear()}${two(date.getMonth() + 1)}${two(date.getDate())}` }; });
 

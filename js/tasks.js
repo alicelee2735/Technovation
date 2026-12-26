@@ -1,4 +1,4 @@
-/* My Journey: the 6 stages, the 27 tasks, and the outside links they use.
+/* My Journey: the 6 stages, the 26 tasks, and the outside links they use.
    short = the few words under each drawing on the street.
    Eight tasks have checked: the day someone last read the official pages behind them. Check them again every three months.
    know: extra parts of the page, each with its title. Text in how and know can have [links](https://...).
@@ -61,13 +61,7 @@ DATA.stages = [
     why: 'Health centers care for people with or without insurance and charge by what you can pay.',
     how: ['Search with your ZIP code at “[Find a Health Center](https://findahealthcenter.hrsa.gov/)”.', 'Call and say you want a visit on the sliding fee scale. Ask what to bring.', 'Ask the center to explain your coverage options.'],
     know: [['Know this', 'Medi-Cal rules changed on January 1, 2026. Depending on immigration status, some adults age 19 and older can no longer newly sign up for full Medi-Cal. Children 18 and younger and pregnant people are not affected by this change. Read the state’s page, and ask a legal helper about your own case.']],
-    links: ['hrsa', 'medical'], related: ['find-services', 'community-organizations'] },
-  { id: 'first-steps', title: 'Choose your first priorities', time: '10 to 15 minutes',
-    what: 'Pick one or two tasks to do first. The rest can wait.',
-    why: 'Nobody does all of this at once. The order is up to you.',
-    how: ['Look at the six places on the street. Skip what you don’t need.', 'Pick one task that would help you this week.'],
-    needs: 'Nothing. We never ask about immigration status.',
-    links: ['local'], related: ['find-services', 'understand-area'] }
+    links: ['hrsa', 'medical'], related: ['find-services', 'community-organizations'] }
 ] },
 { id: 'documents-legal', title: 'Documents and Legal Support', short: 'Legal help', tasks: [
   { id: 'understand-documents', title: 'Understand your documents', time: '20 to 45 minutes',
@@ -224,7 +218,7 @@ DATA.stages = [
   { id: 'community-organizations', title: 'Visit a community center', time: '20 to 40 minutes',
     what: 'Find a cultural center, a place of worship or a community center that welcomes visitors.',
     why: 'The people there often know who can help with other things.',
-    how: ['Look at the list on our Communities page, or call 211.', 'Call first. Ask what they do and when you can visit.', 'Share only what you want to share.'],
+    how: ['Look at the list on our Find help near me page, or call 211.', 'Call first. Ask what they do and when you can visit.', 'Share only what you want to share.'],
     needs: 'Your city. You don’t need to give your address.',
     links: ['local', 'findhelp'], related: ['cultural-communities', 'local-events', 'same-language-community'] },
   { id: 'same-language-community', title: 'Meet people who speak your language', time: '15 to 45 minutes',

@@ -50,13 +50,14 @@ test('reminders: at most one a day, from tomorrow, over a new year', () => {
   assert.deepEqual(days, ['20261227', '20261229', '20261231', '20270102', '20270107', '20270112', '20270117', '20270122']); assert.equal(new Set(days).size, days.length);
   assert.deepEqual(REMINDERS.list({ today: null, week: [], month: [] }), []); assert.equal(REMINDERS.list({ today: 'banking', week: [], month: [] }, new Date(2026, 2, 7)).at(0).day, '20260308');
 });
-test('reminders: legal help, health and housing help are quiet', () => { assert.deepEqual(REMINDERS.list(PLAN).filter(s => s.quiet).map(s => s.id), ['find-housing-help', 'find-reliable-legal', 'discover-support']); QUESTS.list.forEach(q => assert.equal(REMINDERS.isQuiet(q.id), ['rights', 'clinic'].includes(q.building) || q.id === 'find-housing-help')); });
+test('reminders: legal help, health and every step of Home are quiet, as Privacy says', () => { assert.deepEqual(REMINDERS.list(PLAN).filter(s => s.quiet).map(s => s.id), ['find-housing-help', 'find-reliable-legal', 'discover-support']); QUESTS.list.forEach(q => assert.equal(REMINDERS.isQuiet(q.id), ['rights', 'clinic', 'home'].includes(q.building))); });
 
 /* ---------- The plan link ---------- */
 const ANA = { name: 'Ana', lang: 'es', arrived: 'week', place: { kind: 'city', name: 'Elk Grove', label: 'Elk Grove, Sacramento County', county: 'Sacramento', lat: 38.4, lon: -121.4 }, household: ['partner', 'child'], sleeping: 'shelter', work: 'looking', english: 'few', bank: 'no', transport: 'transit', doctor: 'unsure', priorities: ['school', 'home', 'money'], urgent: 'letter', done: true, homeFirst: true, madeAt: '2026-12-25T10:00:00.000Z' };
-const SHARED = ['arrived', 'household', 'work', 'english', 'bank', 'transport', 'doctor', 'priorities'], some = a => Object.fromEntries(SHARED.map(k => [k, a[k] ?? null]));
+/* arrived is not in a new link: the sentence next to the link does not name it. */
+const SHARED = ['household', 'work', 'english', 'bank', 'transport', 'doctor', 'priorities'], some = a => ({ arrived: null, ...Object.fromEntries(SHARED.map(k => [k, a[k] ?? null])) });
 test('plan link: there and back, and nothing private in it', () => {
-  const code = PLANLINK.write(ANA); assert.equal(code, '1.a0.h13.w1.e1.b1.t1.d2.p307'); assert.deepEqual(PLANLINK.read(code), some(ANA));
+  const code = PLANLINK.write(ANA); assert.equal(code, '1.h13.w1.e1.b1.t1.d2.p307'); assert.deepEqual(PLANLINK.read(code), some(ANA));
   assert.equal(PLANLINK.write({ ...ANA, name: 'Zoe', place: null, sleeping: 'none', urgent: 'today', homeFirst: false, madeAt: null, lang: 'ko' }), code, 'the private answers change nothing');
   assert.equal(PLANLINK.write({}), '1'); assert.deepEqual(PLANLINK.read('1'), some({}));
 });
@@ -129,7 +130,7 @@ test('in a browser', { timeout: 170000 }, async t => {
       const c = await visit({ reducedMotion: 'no-preference' }), p = await open(c, 'journey.html#task-banking'); await p.evaluate(() => { window.played = []; ['animationstart', 'animationend'].forEach(k => addEventListener(k, ev => played.push([k, ev.target.dataset.stamp, ev.elapsedTime]))); }); await finish(p); await p.waitForTimeout(1600);
       assert.deepEqual(await p.evaluate(() => played.slice(0, 1)), [['animationstart', 'banking', 0]]); assert.equal(await p.evaluate(() => { const i = document.querySelector('[data-stamp]'); i.classList.add('is-new'); const x = getComputedStyle(i).animationDuration; i.classList.remove('is-new'); return x; }), '0.6s');
       await p.emulateMedia({ reducedMotion: 'reduce' }); assert.equal(await p.evaluate(() => { const i = document.querySelector('[data-stamp]'); i.classList.add('is-new'); const x = getComputedStyle(i).animationName; i.classList.remove('is-new'); return x; }), 'none', 'reduced motion: nothing moves'); assert.match(p.url(), /journey\.html#task-banking$/); assert.equal(await p.$('.is-new'), null); assert.ok(await p.$('#next-task'));
-      await open(c, 'book.html#market', p); assert.equal(await p.locator('.stamp-place').count(), 27); assert.equal(await p.locator('.has-stamp').count(), 1); assert.match(await p.textContent('#market'), /1 of 2 done/);
+      await open(c, 'book.html#market', p); assert.equal(await p.locator('.stamp-place').count(), 26); assert.equal(await p.locator('.has-stamp').count(), 1); assert.match(await p.textContent('#market'), /1 of 2 done/);
       await open(c, 'journey.html#task-banking', p); await p.click('#undo'); await open(c, 'book.html', p); assert.equal(await p.locator('.has-stamp').count(), 0); assert.deepEqual(c.errors, []); await c.close();
     });
     await run('stamp: from the town it goes back to the building, but not when it is opened again', async () => {
@@ -143,7 +144,7 @@ test('in a browser', { timeout: 170000 }, async t => {
     });
     await run('plan link: a friend gets the same steps, without private answers', async () => {
       const c = await visit({ permissions: ['clipboard-read', 'clipboard-write'] }), p = await open(c, 'plan.html'); await answer(p, { ...ANA, sleeping: null, urgent: null }); await p.reload(); await p.evaluate(() => ANSWERS.set({ sleeping: 'own' })); await p.evaluate(() => U.draw()); await p.click('#friend');
-      const link = await p.evaluate(() => navigator.clipboard.readText()); assert.equal(link, base + 'plan.html#p=1.a0.h13.w1.e1.b1.t1.d2.p307'); assert.equal(await p.inputValue('#friend-link'), link); assert.match(await p.textContent('#toast'), /Link copied/);
+      const link = await p.evaluate(() => navigator.clipboard.readText()); assert.equal(link, base + 'plan.html#p=1.h13.w1.e1.b1.t1.d2.p307'); assert.equal(await p.inputValue('#friend-link'), link); assert.match(await p.textContent('#toast'), /Link copied/);
       const f = await visit(), q = await open(f, link.slice(base.length)); assert.equal(q.url(), base + 'plan.html', 'the answers leave the address'); assert.match(await q.textContent('.link-note'), /came from a link/);
       const got = await q.evaluate(() => ANSWERS.get()); assert.deepEqual(some(got), some(ANA)); assert.deepEqual([got.name, got.place, got.sleeping, got.urgent, got.homeFirst, got.lang], [null, null, null, null, false, null]); assert.equal(await q.textContent('#today h2'), 'Today: Enroll your child in school'); assert.deepEqual([...c.errors, ...f.errors], []); await c.close(); await f.close();
     });

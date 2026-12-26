@@ -47,7 +47,7 @@ test('today is always a quest that is not finished', () => {
   assert.equal(p.today, all[1]); assert.deepEqual(p.week, all.slice(3, 6)); assert.deepEqual(p.done, [all[0], all[2]]);
   const end = plan(a, () => true); assert.equal(end.today, null); assert.deepEqual([end.week, end.month, end.later], [[], [], []]);
 });
-test('every quest can be reached: rows() has all 27, the plan first', () => {
+test('every quest can be reached: rows() has all 26, the plan first', () => {
   for (const [a] of Object.values(PEOPLE)) {
     global.ANSWERS = { get: () => a }; global.U = { t: (s, v) => v ? s.replace(/\{(\w+)\}/g, (_, k) => v[k]) : s, taskById: id => ({ id }) };
     const rows = PLANNER.rows(), ids = rows.map(r => r.task.id);

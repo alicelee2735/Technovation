@@ -19,12 +19,13 @@ A new session can continue from this file. Read it first, then Alessandra's brie
 
 ## Town rebuild (December 26, 2026)
 
-Branch `rebuild-town`, made from the public version `81672e2` (after pull request 30). The brief is a document Alessandra keeps; it is not in this repository. **Waves 1 and 2 are done. Waiting for her answer before Wave 3. Wave 1 was merged on December 26, 2026 (pull request 31). Wave 2 is not merged and not on the public website. Do not merge or deploy until she says so.**
+Branch `rebuild-town`, made from the public version `81672e2` (after pull request 30). The brief is a document Alessandra keeps; it is not in this repository. **Waves 1 and 2 are done and public (pull requests 31 and 32, December 26, 2026 UTC). The eight changes of the Wave 2 review are done on this branch and are not merged. Waiting for her answer before Wave 3.**
 
 Read `docs/CONTRACT.md` first: it has the shared data, the addresses, and who owns which file. `docs/CHECK.md` lists facts to check and words that are still missing. `qa/wave-1.md` is the test report.
 
 Done in Wave 1: Imi's 12 questions (`ask.html`), the planner, My Plan (`plan.html`), the new Home, the menu with six rows, search in the header, Settings, the place box with a city on every ZIP code, Find help near me (`find-help.html`), the town drawings (`assets/town/`), and the text of the School quest.
 Done in Wave 2: the town you walk (`town.html`, `js/town.js`), its nine rooms and List view (`js/rooms.js`), the plan reveal in the town, the Journey Book (`book.html`), the daily English mission (`mission.html`), calendar reminders, the friend link, and the offline copy (`sw.js`). `journey.html` now shows one task only. The test report is `qa/wave-2.md`.
+Done after the Wave 2 review: the room dialogue, Bea in Market Square, Today walks to the door, the town at 2x from 1200 px, the small map, the full-height questions page, the longer friend sentence, Call and Directions as main buttons, no `first-steps`, two sources for School, and no links to `immigration.html`. The Rights Hall links to `ice.html` until `rights.html` exists. Details: `docs/CONTRACT.md`, part 12. Report: `qa/wave-2-review.md`.
 Next: Wave 3 is the quest pages, Know your rights, and languages.
 
 Where this is different from the older notes below: the street is no longer on Home, Build your journey is now `ask.html`, Communities is now `find-help.html`, and the language choice is in Settings, not in the menu.
