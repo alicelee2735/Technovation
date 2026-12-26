@@ -27,7 +27,7 @@ const B = (id, name, x, y, helper, role, about, links = []) => ({ id, name, abou
 const buildings = [
   B('welcome', 'Welcome Hall', 13, 14, 'Imi', '', '', ['ask', 'plan', 'book']),
   B('home', 'Home', .5, 0, 'Dani', 'A neighbor who has rented before', 'Finding a place, renting rights, utilities', []),
-  B('rights', 'Rights Hall', 8.5, 0, 'Sam', 'A volunteer helper', 'Reliable legal help, scams, documents', ['ice']),
+  B('rights', 'Rights Hall', 8.5, 0, 'Sam', 'A volunteer helper', 'Reliable legal help, scams, documents', ['rights']),
   B('school', 'School', 17.5, 0, 'Noor', 'A school office clerk', 'Enrolling a child, adult education', []),
   B('clinic', 'Clinic', 25.5, 0, 'Theo', 'A clinic receptionist', 'Finding care and coverage', []),
   B('workshop', 'Workshop', .5, 7, 'Jo', 'A shop owner', 'CV, applying, interview, workplace rules', []),

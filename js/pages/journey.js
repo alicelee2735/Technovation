@@ -16,7 +16,7 @@ const toPlan = () => { if (place && !isOwn(place)) return false; location.replac
 if (new URLSearchParams(location.search).has('look') && !place) { location.replace(U.URLS.town + location.search); return; }
 if (toPlan()) return;
 /* A task opened in a room of the town (?from=town) goes back to that room. */
-const fromTown = new URLSearchParams(location.search).get('from') === 'town', taskUrl = x => fromTown ? U.taskUrl(x).replace('#', '?from=town#') : U.taskUrl(x), townDoor = id => `${U.URLS.town}#${TOWN.of(id).id}`;
+const fromTown = new URLSearchParams(location.search).get('from') === 'town', taskUrl = x => fromTown ? QUESTS.fromTown(x.id) : U.taskUrl(x), townDoor = id => `${U.URLS.town}#${TOWN.of(id).id}`;
 /* The open task stays open until the address changes, also after it is finished. */
 let shown = {}, going = '';
 const openTask = () => { if (shown.h !== place) shown = { h: place, task: pickTask() }; return shown.task; };
@@ -26,6 +26,9 @@ const pickTask = () => {
   if (h.startsWith('stage-')) { const id = h.slice(6), i = /^\d+$/.test(id) ? id - 1 : DATA.stages.findIndex(s => s.id === id), l = U.stageTasks(i); if (l.length) return l.find(t => !U.finished(t)) || l[0]; }
   return U.nextTask() || U.TASKS[0];
 };
+/* A task with a new quest page opens there. Old links and bookmarks still work. */
+const toQuest = () => { const { id } = pickTask(); if (!QUESTS.isOpen(id)) return false; const to = new URL(fromTown ? QUESTS.fromTown(id) : QUESTS.url(id), location.href), lang = new URLSearchParams(location.search).get('lang'); if (lang) to.searchParams.set('lang', lang); location.replace(to.href); return true; };
+if (toQuest()) return;
 /* One step at a time. */
 let at = { task: '', step: 0 };
 const stepper = t => {
@@ -40,7 +43,7 @@ const stepper = t => {
   return `<p class="step-count">${tr('Step {k} of {n}', { k: k + 1, n })}</p>${bar}<h2 class="step-now ${t.how[k].length > 90 ? 'is-long' : ''}">${U.mark(esc(t.how[k]))}</h2><div class="actions"><button type="button" class="btn" id="step-next" data-do="step-done" data-task="${t.id}" data-value="${k}">${done[k] ? tr('Next step') : tr('I did this')}</button>${k ? `<button type="button" class="link" id="step-back" data-do="step-go" data-value="${k - 1}">${tr('Back')}</button>` : ''}${done[k] ? '' : `<button type="button" class="link" id="step-skip" data-do="step-go" data-value="${k + 1}">${tr('Not now, show the next one')}</button>`}</div>`;
 };
 const notes = t => `<label class="vh" for="notes-${esc(t.id)}">${tr('Your notes for {task}', { task: esc(t.title) })}</label><textarea id="notes-${esc(t.id)}" data-notes="${esc(t.id)}" rows="4" maxlength="1200">${esc(S.journey[t.id]?.notes || '')}</textarea><p class="help">${tr('Don’t write case or document numbers.')}</p>`;
-const inside = { 'english-learning': ['language.html', tr('Language Learning: try a lesson')], 'interview-preparation': ['language.html#job-interviews', tr('Language Learning: job interviews')], 'job-applications': ['language.html#job-interviews', tr('Language Learning: job interviews')], 'find-legal-help': [U.URLS.find + '#legal', tr('Legal help around Sacramento')], 'employment-resources': [U.URLS.find + '#jobs', tr('Job help around Sacramento')], 'community-education': [U.URLS.find + '#english', tr('English classes around Sacramento')], 'find-housing-help': [U.URLS.find + '#housing', tr('Housing help around Sacramento')], 'cultural-communities': [U.URLS.find + '#culture', tr('Culture groups around Sacramento')], 'community-organizations': [U.URLS.find + '', tr('Groups around Sacramento')], 'same-language-community': [U.URLS.find + '#roots', tr('Groups around Sacramento')], 'local-events': [U.URLS.find + '#neighbors', tr('Groups with event calendars around Sacramento')], 'participate': [U.URLS.find + '#culture', tr('Groups around Sacramento')] };
+const inside = { 'english-learning': ['language.html', tr('Language Learning: try a lesson')], 'interview-preparation': ['language.html#job-interviews', tr('Language Learning: job interviews')], 'job-applications': ['language.html#job-interviews', tr('Language Learning: job interviews')], 'find-legal-help': [U.URLS.find + '#legal', tr('Legal help around Sacramento')], 'employment-resources': [U.URLS.find + '#jobs', tr('Job help around Sacramento')], 'community-education': [U.URLS.find + '#english', tr('English classes around Sacramento')], 'cultural-communities': [U.URLS.find + '#culture', tr('Culture groups around Sacramento')], 'community-organizations': [U.URLS.find + '', tr('Groups around Sacramento')], 'same-language-community': [U.URLS.find + '#roots', tr('Groups around Sacramento')], 'local-events': [U.URLS.find + '#neighbors', tr('Groups with event calendars around Sacramento')], 'participate': [U.URLS.find + '#culture', tr('Groups around Sacramento')] };
 /* A task in a list: the circle that changes its status, its name, and its status in words. */
 const row = (x, now, next) => `<li class="${x === next ? 'is-next' : ''}">${U.statusMenu(x)}<a href="${taskUrl(x)}" ${x === now ? 'aria-current="page"' : ''}>${esc(x.title)}<small>${x === next ? `<b>${tr('Next')}</b> · ` : ''}<span class="${{ 'not-started': 'to-do', 'in-progress': 'doing' }[U.status(x)] || ''}">${U.STATUS[U.status(x)]}</span></small></a></li>`;
 
@@ -48,22 +51,20 @@ const row = (x, now, next) => `<li class="${x === next ? 'is-next' : ''}">${U.st
 const NO211 = {
   [tr('Call 2-1-1 or search online to find food, housing help, health care and other free services near you.')]: tr('Search online to find food, housing help, health care and other free services near you.'),
   [tr('Dial 2-1-1 from any phone. It is free and available in other languages. If you are hard of hearing, dial 7-1-1 and ask to be connected to 2-1-1.')]: tr('Search Findhelp for food and shelter near you. 2-1-1 works in your county only during disasters.'),
-  [tr('Search HUD, 211 or Findhelp with your city or county.')]: tr('Search HUD or Findhelp with your city or county.'),
-  [tr('Try the next county, call 211, or ask at a public library. Call before you go, to check that the group is open and serves your area.')]: tr('Try the next county, or ask at a public library. Call before you go, to check that the group is open and serves your area.'),
   [tr('Other counties have their own bus services. Call 2-1-1 and ask about buses in your city.')]: tr('Other counties have their own bus services.'),
   [tr('Look at the list on our Find help near me page, or call 211.')]: tr('Look at the list on our Find help near me page.')
 };
 const without211 = x => {
-  const say = y => NO211[y] || y, links = x.links.filter(id => !['local', 'call211', 'tenant211'].includes(id));
+  const say = y => NO211[y] || y, links = x.links.filter(id => !['local', 'call211'].includes(id));
   return { ...x, what: say(x.what), how: x.how.map(say), know: x.know?.map(k => k.map(say)), hard: x.hard && { ...x.hard, text: say(x.hard.text) }, links: links.length < x.links.length && !links.includes('findhelp') ? [...links, 'findhelp'] : links };
 };
 const taskPage = () => {
-  const county = PLACE.county(S.place || PLACE.find(S.county)) || ANSWERS.get().place?.county || '', open = openTask(), t = HELPLINES.has211(county) ? open : without211(open), sources = QUESTS.get(open.id).page?.sources || [], l = U.stageTasks(t.s), here = inside[t.id], next = U.after(open), near = t.related.map(U.taskById).filter(x => x.s !== t.s);
+  const county = PLACE.county(S.place || PLACE.find(S.county)) || ANSWERS.get().place?.county || '', open = openTask(), t = HELPLINES.has211(county) ? open : without211(open), l = U.stageTasks(t.s), here = inside[t.id], next = U.after(open), near = t.related.map(U.taskById).filter(x => x.s !== t.s);
   return `<section class="scene slim" id="task-${t.id}"><div class="in"><div class="slim-text"><p class="stage">${fromTown ? `<a id="to-town" href="${townDoor(t.id)}">${tr('Back to town')}</a>` : `<a id="to-plan" href="${U.URLS.plan}${ANSWERS.done() ? '' : '#all'}">${ANSWERS.done() ? tr('My Plan') : tr('All steps')}</a>`} / <span id="stage-name">${esc(t.stage.title)}</span></p><h1 id="task-title" tabindex="-1">${esc(t.title)}</h1></div><div class="slim-art">${ART.small(t.s)}${ART.person}</div></div></section>` + U.reader(`
 <section class="do" aria-label="${tr('Steps')}"><p class="what">${esc(t.what)}</p><div aria-live="polite">${stepper(t)}</div>
 <p class="facts"><b>${tr('Time: {time}', { time: esc(t.time) })}</b>${t.needs ? ` · <b>${t.checked ? tr('What to bring:') : tr('What you need:')}</b> ${esc(t.needs)}` : ''}</p><p class="why"><b>${tr('Why it matters:')}</b> ${esc(t.why)}</p>${U.keepBar()}</section>
 ${(t.know || []).map(([title, text]) => `<section class="know"><h2>${esc(title)}</h2><p>${U.mark(esc(text))}</p></section>`).join('')}${t.hard ? `<section class="card say-card" id="say-${t.id}"><h2>${tr('What you can say')}</h2>${U.bubble(t.hard.say[0])}<div class="say-row"><span class="speaker">${ART.person}</span><div class="actions">${U.listen(t.hard.say.join(' '))}</div></div></section>` : ''}
-<section id="resource-finder"><h2>${tr('Get real help')}</h2>${t.s === 1 ? U.LIMIT : ''}${here ? `<p class="inside"><a href="${here[0]}">${here[1]} →</a></p>` : ''}${U.linkList(t.links.filter(id => !sources.length || !['cde', 'eduRights'].includes(id)).map(id => DATA.links[id]).filter(l => !l.where || l.where.includes(county)))}${sources.length ? `<p class="help" id="sources">${tr('Official sources:')} ${sources.map(x => U.out(x.url, tr(x.name))).join(' · ')}</p>` : ''}${t.checked ? `<p class="help" id="checked">${tr('Last checked {date}', { date: new Date(t.checked + 'T12:00').toLocaleDateString(Imminent.locale, { month: 'long', day: 'numeric', year: 'numeric' }) })}</p>` : ''}</section>
+<section id="resource-finder"><h2>${tr('Get real help')}</h2>${t.s === 1 ? U.LIMIT : ''}${here ? `<p class="inside"><a href="${here[0]}">${here[1]} →</a></p>` : ''}${U.linkList(t.links.map(id => DATA.links[id]).filter(l => !l.where || l.where.includes(county)))}${t.checked ? `<p class="help" id="checked">${tr('Last checked {date}', { date: new Date(t.checked + 'T12:00').toLocaleDateString(Imminent.locale, { month: 'long', day: 'numeric', year: 'numeric' }) })}</p>` : ''}</section>
 <section>${t.hard ? U.more('hard', esc(t.hard.title), `<p>${esc(t.hard.text)}</p>${t.hard.say[1] ? `<p>${tr('You can also say:')} <b lang="en">“${esc(t.hard.say[1])}”</b></p>` : ''}${U.words(t.hard.words)}`) : ''}${U.more('mine', tr('Your notes'), notes(t))}</section>`,
 `<section><h2>${tr('More in {stage name}', { 'stage name': esc(t.stage.title) })}</h2><ul class="floors">${l.map(x => row(x, open, next)).join('')}</ul>${next && next.s !== t.s ? `<p class="near"><b>${tr('Next')}</b> <a href="${taskUrl(next)}">${esc(next.title)}</a></p>` : ''}${near.length ? `<p class="near">${tr('Close to this task:')} ${near.map(x => `<a href="${taskUrl(x)}">${esc(x.title)}</a>`).join(', ')}</p>` : ''}</section>`);
 };
@@ -87,7 +88,7 @@ const reveal = () => {
   (part && !/^(task|stage)-/.test(place) ? part : document.querySelector('.slim')).scrollIntoView();
 };
 /* Opening another task draws the page again from the top, with everything closed. */
-addEventListener('hashchange', () => { if (hash() === 'main') return; place = hash(); if (toQuestions() || toPlan()) return; document.getElementById('main').innerHTML = ''; U.draw(); reveal(); });
+addEventListener('hashchange', () => { if (hash() === 'main') return; place = hash(); if (toQuestions() || toPlan() || toQuest()) return; document.getElementById('main').innerHTML = ''; U.draw(); reveal(); });
 requestAnimationFrame(reveal);
 
 U.act['step-go'] = b => { at.step = +b.dataset.value; U.draw(document.getElementById('step-next') ? 'step-next' : 'finish'); if (document.activeElement === document.body) document.getElementById('finish')?.focus({ preventScroll: true }); };

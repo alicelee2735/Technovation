@@ -5,8 +5,8 @@ Imminent.run(() => {
 const page = document.body.dataset.page, t = Imminent.t, rich = Imminent.rich, mark = Imminent.mark;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const URLS = { home: 'index.html', journey: 'journey.html', timeline: 'ask.html', lang: 'language.html', pron: 'language.html#speak', com: 'find-help.html', acc: 'profile.html', search: 'search.html', privacy: 'privacy.html', terms: 'terms.html', disclaimer: 'disclaimer.html', accessibility: 'accessibility.html', about: 'about.html', credits: 'credits.html', lines: 'find-help.html#lines',
-  /* The new addresses, docs/CONTRACT.md part 8. learn points to the present page until the new one is ready. rights opens the Rights Hall until rights.html exists: only the Rights Hall links to the old ice.html, and nothing links to immigration.html. */
-  ask: 'ask.html', plan: 'plan.html', town: 'town.html', book: 'book.html', mission: 'mission.html', learn: 'language.html', find: 'find-help.html', rights: 'town.html#rights', ice: 'ice.html', settings: 'settings.html' };
+  /* The new addresses, docs/CONTRACT.md part 8. learn points to the present page until the new one is ready. */
+  ask: 'ask.html', plan: 'plan.html', town: 'town.html', book: 'book.html', mission: 'mission.html', learn: 'language.html', find: 'find-help.html', rights: 'rights.html', settings: 'settings.html' };
 /* Text size. It is remembered on this device, like the language, and set here before anything is drawn, so the text never jumps. */
 const TEXT = 'imminent-text', SIZES = ['normal', 'large', 'largest'];
 const textSize = next => {
@@ -167,7 +167,7 @@ const order = () => {
 };
 const nextTask = () => order().map(r => r.task).find(t => !finished(t));
 const after = t => { const list = order().map(r => r.task), i = list.indexOf(t); return [...list.slice(i + 1), ...list.slice(0, i)].find(x => !finished(x)); };
-const taskUrl = t => `journey.html#task-${t.id}`;
+const taskUrl = t => QUESTS.url(t.id);
 
 /* ---------- Lessons ---------- */
 const lessonAt = (topic, level) => { const l = DATA.lessons[topic], i = LEVELS.indexOf(level); return l[l.length === 6 ? i : i >> 1]; };
@@ -202,7 +202,7 @@ const saveLink = r => `<button type="button" class="btn quiet save" id="save-${r
 const linkList = (list, canSave) => `<ul class="links ${canSave ? 'can-save' : ''}">${list.map(l => l.text ? `<li><p class="say-call">${mark(l.text)}</p></li>` : `<li><div>${out(l.url, l.name)}${l.detail ? `<p>${esc(l.detail)}</p>` : ''}${canSave ? `<span>${esc(l.kind)}</span>` : ''}</div>${canSave ? saveLink(l) : `<div class="links-side"><span>${esc(l.kind)}</span></div>`}</li>`).join('')}</ul>`;
 const more = (id, title, html) => `<details class="more" id="${id}"><summary>${title}</summary><div>${html}</div></details>`;
 const bubble = (text, cls = '', speech = 'lang="en"') => `<div class="bubble ${cls}"><p ${speech}>${esc(text)}</p><svg viewBox="0 0 50 40" aria-hidden="true"><path d="M4 3Q12 22 4 37 28 30 42 3" fill="#fff" stroke="#1d1d22" stroke-width="4.5" stroke-linejoin="round"/></svg></div>`;
-const listen = text => `<button type="button" class="btn listen" id="say" data-do="say" data-value="${esc(text)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>${t('Listen')}</button><button type="button" class="link" id="say-slow" data-do="say" data-slow="1" data-value="${esc(text)}">${t('Listen slowly')}</button>`;
+const listen = (text, id = 'say') => `<button type="button" class="btn listen" id="${id}" data-do="say" data-value="${esc(text)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>${t('Listen')}</button><button type="button" class="link" id="${id}-slow" data-do="say" data-slow="1" data-value="${esc(text)}">${t('Listen slowly')}</button>`;
 const words = list => `<dl class="words">${list.map(([a, b]) => `<div><dt lang="en">${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
 /* The short disclaimer. It goes on every page about immigration. */
 const LIMIT = `<p class="limit">${rich('This is general information, not legal advice. We can’t tell you which form to file, if you qualify, or what to do in your case. A licensed attorney or a DOJ-accredited representative can. [Read the disclaimer](disclaimer.html)')}</p>`;
@@ -225,7 +225,7 @@ const MENU = [
   ['town', t('The Town'), t('Walk the town and visit its buildings'), '<path d="M2.5 21h19M4.5 21v-9l5-4 5 4v9M8 21v-4.5h3V21M14.5 21V3h5v18M17 7v.01M17 11v.01M17 15v.01"/>', ['town', 'journey', 'book']],
   ['learn', t('Learn English'), t('Lessons, daily mission, and pronunciation'), '<path d="M3 4.5h18v12.5h-9L7 21v-4H3zM8.5 13.5l3.5-6 3.5 6M9.7 11.5h4.6"/>', ['lang', 'english', 'learn', 'mission']],
   ['find', t('Find help near me'), t('Groups, a map, and help lines by county'), '<path d="M12 21.5s7.5-7 7.5-12.2a7.5 7.5 0 0 0-15 0c0 5.2 7.5 12.2 7.5 12.2z"/><circle cx="12" cy="9.3" r="2.7"/>', ['find']],
-  ['rights', t('Know your rights'), t('Legal help and scam warnings'), '<path d="M12 3v18M7.5 21h9M4 6.5h16M4 6.5l-2.5 7h5zM20 6.5l-2.5 7h5zM1.5 13.5a2.5 2.5 0 0 0 5 0M17.5 13.5a2.5 2.5 0 0 0 5 0"/>', ['imm', 'rights', 'ice']],
+  ['rights', t('Know your rights'), t('Legal help and scam warnings'), '<path d="M12 3v18M7.5 21h9M4 6.5h16M4 6.5l-2.5 7h5zM20 6.5l-2.5 7h5zM1.5 13.5a2.5 2.5 0 0 0 5 0M17.5 13.5a2.5 2.5 0 0 0 5 0"/>', ['rights']],
   ['settings', t('Settings'), t('Language, text size, your data, and Profile'), '<path d="M3 7h9.5M18.5 7H21M3 17h3.5M12.5 17H21"/><circle cx="15.5" cy="7" r="3"/><circle cx="9.5" cy="17" r="3"/>', ['settings']]
 ];
 const NAMES = Object.fromEntries(MENU);
@@ -237,7 +237,7 @@ const LENS = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"
 const frame = () => {
   document.getElementById('top').innerHTML = `<button type="button" class="menu-button" id="menu-button" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(w('menu'))}</span></button>
 <a class="brand" href="${URLS.home}" aria-label="${t('Imminent, home')}"><img src="assets/imminent-heart-logo.png" alt="" width="44" height="42"><span>Imminent</span></a><div class="top-side"><button type="button" class="find-button" id="find-button" aria-haspopup="dialog" aria-controls="find-box" aria-label="${t('Search')}">${LENS}</button><a class="account" href="${URLS.acc}" ${page === 'acc' ? 'aria-current="page"' : ''}>${esc(pageName('acc'))}</a></div>`;
-  /* aria-current is "page" on the page itself, and "true" on another page of the same place (ICE information is part of Know your rights). */
+  /* aria-current is "page" on the page itself, and "true" on another page of the same place (Imi’s questions are part of My Plan). */
   document.getElementById('menu').innerHTML = `<div class="menu-head"><p>${esc(w('menu'))}</p><button type="button" class="menu-close" id="menu-close" aria-label="${esc(w('close'))}">${CROSS}</button></div>
 <nav aria-label="${t('Pages')}"><ul>${MENU.map(([k, name, about, drawing, pages]) => `<li><a href="${URLS[k]}" ${pages.includes(page) ? `aria-current="${isHere(k) ? 'page' : 'true'}"` : ''}><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg><span><b>${name}</b><small>${about}</small></span></a></li>`).join('')}</ul></nav>`;
   document.getElementById('find-box').innerHTML = `<form class="find" data-form="find" role="search"><label for="find-q">${t('What do you need? Try “rent”, “lawyer” or “bus”.')}</label><div><input id="find-q" name="q" type="search" autocomplete="off" maxlength="80"><button type="submit" class="btn">${t('Search')}</button></div></form><button type="button" class="menu-close" id="find-close" aria-label="${t('Close search')}">${CROSS}</button>`;

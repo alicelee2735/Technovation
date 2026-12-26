@@ -22,7 +22,7 @@ const plan = () => {
 const stamps = b => window.STAMPS?.count(b.id) ?? b.quests.filter(id => U.status({ id }) === 'completed').length;
 const title = id => esc(QUESTS.title(id)), name = b => esc(TOWN.label(b));
 const time = id => { const [a, b] = QUESTS.get(id).minutes; return a === b ? t('About {n} minutes', { n: a }) : t('About {a} to {b} minutes', { a, b }); };
-const url = id => { const u = new URL(QUESTS.url(id), location.href); u.searchParams.set('from', 'town'); return esc(u.pathname.split('/').pop() + u.search + u.hash); };
+const url = id => esc(QUESTS.fromTown(id));
 /* One line at the top of the town and of the list. With a plan: the step for today. Without: how to get one. */
 const TODAY = p => t('Today: {quest title}', { 'quest title': title(p.today) });
 /* In the town “Today” walks to the building. In List view it opens the step. My Plan has its own small button. */
@@ -36,7 +36,7 @@ const state = id => { const s = U.status({ id }); return `<span class="quest-sta
 const quest = (id, p) => { const n = p?.number(id) || 0, why = n ? PLANNER.reason(p.reasons[id]) : ''; return `<li class="quest ${n ? 'in-plan' : ''}">${n ? `<b class="number">${n}</b>` : ''}<div class="quest-what"><a href="${url(id)}">${title(id)}</a><p>${time(id)}</p>${why ? `<p class="quest-why">${why}</p>` : ''}</div>${state(id)}</li>`; };
 /* The steps of the plan come first, in the order of the plan. */
 const quests = (b, p) => `<ul class="quests">${[...b.quests].sort((x, y) => (p?.number(x) || 99) - (p?.number(y) || 99)).map(id => quest(id, p)).join('')}</ul>`;
-const label = k => ({ ask: ANSWERS.done() ? t('Change my answers') : t('Meet Imi'), book: t('Journey Book'), mission: t('Daily English mission'), ice: t('What to do if ICE comes') })[k];
+const label = k => ({ ask: ANSWERS.done() ? t('Change my answers') : t('Meet Imi'), book: t('Journey Book'), mission: t('Daily English mission') })[k];
 const links = b => b.links.length ? `<ul class="room-links">${b.links.filter(k => k !== 'plan' || ANSWERS.done()).map(k => `<li>${label(k) ? `<a href="${URLS[k]}">${label(k)}</a>` : U.link(k)}</li>`).join('')}</ul>` : '';
 
 /* ---------- A room ---------- */

@@ -18,7 +18,7 @@ The law covers people who give nonlegal immigration help **for compensation**, w
 |---|---|---|
 | Lists of legal groups | A list could be seen as a referral | It is free, nobody pays to be listed, and we don't match a person to a lawyer |
 | Tasks in "Documents and Legal Support" | They talk about papers and legal help | They send people to official pages and legal professionals. They name no form to file |
-| "Know your rights" links | People may read them as advice | We link to the Immigrant Legal Resource Center and don't rewrite its advice |
+| "Know your rights" (`rights.html`), new on December 26, 2026 | It now says in our own words what a person can do when immigration agents come. People may read it as advice | It says "General information, not legal advice" at the top, rests on four official pages with links and a date, and sends people to a lawyer or accredited representative. **An attorney should read this page** |
 
 1. Is a free site with these lists outside this law? Would prize money, grants, donations or ads change that?
 2. Does anything here count as practicing law without a license?

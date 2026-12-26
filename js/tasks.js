@@ -1,6 +1,6 @@
 /* My Journey: the 6 stages, the 26 tasks, and the outside links they use.
    short = the few words under each drawing on the street.
-   Eight tasks have checked: the day someone last read the official pages behind them. Check them again every three months.
+   Six tasks have checked: the day someone last read the official pages behind them. Check them again every three months.
    know: extra parts of the page, each with its title. Text in how and know can have [links](https://...).
    To change a task, edit its text here. Do not change an id: saved progress uses it. */
 window.DATA = {};
@@ -22,11 +22,10 @@ DATA.links = {
   career: { name: 'CareerOneStop', kind: 'Government', url: 'https://www.careeronestop.org/', detail: 'Job search, training and local job centers.' },
   dol: { name: 'Department of Labor: worker topics', kind: 'Government', url: 'https://www.dol.gov/general/topics', detail: 'Official information about pay, safety and work.' },
   library: { name: 'Find a public library', kind: 'Government', url: 'https://www.imls.gov/search-compare', detail: 'Search for libraries by name, city or state.' },
-  /* For the eight tasks with checked: each page was opened on December 25, 2026. where: show the link only for these counties. */
+  /* For the tasks with checked: each page was opened on December 25, 2026. where: show the link only for these counties. */
   call211: { name: '2-1-1', kind: 'Phone and online directory', url: 'https://www.211.org' },
   sac211: { name: '211 Sacramento', kind: 'Phone and online directory', url: 'https://www.211sacramento.org', where: ['Sacramento', 'Yolo'] },
   sacPhone: { text: 'Or call [(916) 498-1000](tel:+19164981000).', where: ['Sacramento'] },
-  tenant211: { name: '2-1-1 for tenant and housing help', kind: 'Phone and online directory', url: 'https://www.211.org' },
   hrsa: { name: 'Find a Health Center', kind: 'Government', url: 'https://findahealthcenter.hrsa.gov/' },
   medical: { name: 'Medi-Cal changes, from the state', kind: 'Government', url: 'https://www.dhcs.ca.gov/medi-cal/help/medi-cal-changes' },
   ftc: { name: 'FTC: Avoid immigration scams', kind: 'Government', url: 'https://consumer.ftc.gov/articles/avoid-immigration-scams-and-get-real-help' },
@@ -93,32 +92,10 @@ DATA.stages = [
     links: ['ftc', 'uscisScams', 'agReport'], related: ['find-legal-help', 'find-reliable-legal'] }
 ] },
 { id: 'housing-daily-life', title: 'Housing and Daily Life', short: 'Housing', tasks: [
-  { id: 'understand-renting', title: 'Understand renting a home in California', time: '30 to 60 minutes', checked: '2026-12-25',
-    what: 'Learn what a landlord can ask you to pay, and what to check before you sign.',
-    why: 'A lease is a legal agreement. Knowing the basics helps you avoid paying more than the law allows.',
-    how: ['Read the whole lease before you sign. If you do not understand something, do not sign yet. Ask someone you trust, a legal aid group or a tenant group to explain it.', 'Know the deposit limit. Since July 1, 2024, a landlord in California may generally ask for a security deposit of no more than one month’s rent, furnished or not, on top of the first month’s rent. Some small landlords may ask for up to two months.', 'Get every fee and the deposit in writing, and keep a receipt. On move-in day, take dated photos of each room.'],
-    know: [['Know this', 'The California Attorney General’s guidance for immigrant families says you have the right to apply for housing without sharing your immigration status.']],
-    links: ['tenant211', 'hud'], related: ['find-housing-help', 'utilities-services', 'banking'],
-    hard: { title: 'If the lease is hard to read',
-      text: 'You can ask for simpler words and for time to read. A housing counselor or tenant group can help. Rules are different in each place, so ask someone local if you and the landlord disagree.',
-      words: [['rent', 'money you pay to live in a home'], ['lease', 'the written agreement'], ['deposit', 'money the landlord holds while you live there'], ['maintenance', 'repairs']],
-      say: ['Could you explain this part of the lease in simpler words?', 'May I take time to read it before I sign?'] } },
-  { id: 'find-housing-help', title: 'Find housing help', time: '20 to 60 minutes',
-    what: 'Find people who help with rent, shelter, or trouble with a landlord.',
-    why: 'Local groups know about help that is hard to find on your own.',
-    how: ['Decide what you need: a place tonight, help with rent, or advice.', 'Search HUD, 211 or Findhelp with your city or county.', 'Call and ask who can get help, how long it takes, and what it costs.'],
-    needs: 'Your city or county. Don’t put personal papers into an online directory.',
-    links: ['hud', 'local', 'findhelp'], related: ['understand-renting', 'utilities-services'],
-    hard: { title: 'If you can’t find local help',
-      text: 'Try the next county, call 211, or ask at a public library. Call before you go, to check that the group is open and serves your area.',
-      words: [['housing counselor', 'a person who explains your housing choices'], ['rental assistance', 'a program that may help pay rent']],
-      say: ['I am looking for housing help. What programs are open right now?', 'If you can’t help me, who can?'] } },
-  { id: 'utilities-services', title: 'Set up water, power and internet', time: '15 to 45 minutes for each one',
-    what: 'Find out which companies serve your home and how to start service.',
-    why: 'Some are included in rent and some are not. It helps to know before the first bill.',
-    how: ['Ask your landlord which companies serve your home, and what the rent includes.', 'Call each company. Ask about setup, bills and languages.', 'Ask if they have a lower price for people with low income.'],
-    needs: 'The company needs your address. Give it only to them, never here.',
-    links: ['usagov', 'local'], related: ['understand-renting', 'find-services', 'transportation'] },
+  /* These three have their words in data/quests.js and open quest.html. */
+  { id: 'understand-renting', title: 'Understand renting a home in California', time: '15 minutes', related: ['find-housing-help', 'utilities-services', 'banking'] },
+  { id: 'find-housing-help', title: 'Find housing help', time: '20 minutes', related: ['understand-renting', 'utilities-services'] },
+  { id: 'utilities-services', title: 'Get help with your electric and gas bills', time: '15 minutes', related: ['understand-renting', 'find-services', 'transportation'] },
   { id: 'transportation', title: 'Get around Sacramento', time: '15 to 30 minutes', checked: '2026-12-25',
     what: 'Plan bus and light rail trips with SacRT, and learn how to get a California driver’s license.',
     why: 'Getting to work, school and appointments is easier when you know the system.',
@@ -133,12 +110,7 @@ DATA.stages = [
     links: ['consumer', 'fdic'], related: ['understand-renting', 'utilities-services'] }
 ] },
 { id: 'education', title: 'Education', short: 'School', tasks: [
-  { id: 'school-enrollment', title: 'Enroll your child in school', time: '20 minutes to prepare', checked: '2026-12-25',
-    what: 'Enroll a child in a public school in your district.',
-    why: 'In California, children from 6 to 18 years old must be enrolled in school, unless an exemption applies. Every child has the right to a free public education, whatever the child’s or the parents’ immigration status.',
-    how: ['Find your school district with your home address.', 'Call or visit the district office. Ask which papers they accept as proof of age and proof of address, and whether they need vaccine records.', 'Bring what you have. If you are missing a paper, say so and ask what else is accepted.'],
-    know: [['Know this', 'According to the California Attorney General, a school does not need a Social Security number or information about immigration status for enrollment. For free or reduced-price meals, you give the last four digits of an adult’s Social Security number, or check the box “No SSN”. The child can still qualify.'], ['If something goes wrong', 'You can file a complaint with the California Attorney General at [oag.ca.gov/bcj/complaint](https://oag.ca.gov/bcj/complaint).']],
-    links: ['schools', 'cde', 'eduRights'], related: ['education-options', 'english-learning', 'community-education'] },
+  { id: 'school-enrollment', title: 'Enroll your child in school', time: '20 minutes to prepare', related: ['education-options', 'english-learning', 'community-education'] },
   { id: 'education-options', title: 'Find classes for adults', time: '30 to 60 minutes',
     what: 'Look at adult schools, community colleges and job training near you.',
     why: 'A class can lead to a certificate, a better job, or new friends.',
