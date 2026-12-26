@@ -201,3 +201,4 @@ Already done by the orchestrator: `journey.html` shows one task only (its old fi
 - **“Who sends you your electric bill?”** is `page.company` in the utilities quest. `instead` has the parts that SMUD replaces: `today`, `know`, `steps`, `say`, `sources`. Without an answer, and after “I’m not sure”, the usual text stays. The answer is in `S.steps['company-<id>']`, a list of yes and no like the ticks.
 - **School** has four sources, because Alessandra asked for them. With the School Directory that makes 5 outside links, the most a page may have.
 - In `js/tasks.js` these four have only a title, a time and related tasks.
+- **The buttons of the town** are in a white bar over the town from 761 px, so they never cover a building or a name. With empty grass beside the town, the hint stands at the bottom left and the small map at the bottom right (`beside` in `js/town.js`). On phones nothing moved.

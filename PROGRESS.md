@@ -19,7 +19,7 @@ A new session can continue from this file. Read it first, then Alessandra's brie
 
 ## Town rebuild (December 26, 2026)
 
-Branch `rebuild-town`, made from the public version `81672e2` (after pull request 30). The brief is a document Alessandra keeps; it is not in this repository. **Waves 1 and 2 are done and public (pull requests 31 and 32, December 26, 2026 UTC). The changes of the Wave 2 review are public too (pull request 33). Wave 3, batch 1 is on the branch `rights-page-and-home-quests`, made from `d01f689`. It is not merged: do not merge or deploy until Alessandra says so.**
+Branch `rebuild-town`, made from the public version `81672e2` (after pull request 30). The brief is a document Alessandra keeps; it is not in this repository. **Waves 1 and 2 are done and public (pull requests 31 and 32, December 26, 2026 UTC). The changes of the Wave 2 review are public too (pull request 33). Wave 3, batch 1 is on the branch `rights-page-and-home-quests`, made from `d01f689`. Its first two rounds are public (pull request 34). The later changes, School facts, Imi the bird and the bar of the town, are on the same branch and not merged: do not merge or deploy until Alessandra says so.**
 
 Read `docs/CONTRACT.md` first: it has the shared data, the addresses, and who owns which file. `docs/CHECK.md` lists facts to check and words that are still missing. `qa/wave-1.md` is the test report.
 

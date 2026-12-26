@@ -40,8 +40,8 @@ const SCHOOL = {
     note: 'Don’t have one of these? Don’t wait. Ask the school office what else they accept.'
   },
   steps: [
-    '**Find** your school and your school district in the California School Directory: [sd.cde.ca.gov/schooldirectory](https://sd.cde.ca.gov/schooldirectory)',
-    '**Find** your school district. Search your city name and “school district enrollment”. The district site lists the office phone and address.',
+    '**Find** your school and your school district in the California School Directory: [sd.cde.ca.gov/schooldirectory](https://sd.cde.ca.gov/schooldirectory). Type your city or ZIP code.',
+    '**Open** your district’s website. Look for “enrollment”. Write down the office phone number and address.',
     '**Call or visit** the enrollment office. Use the words below.',
     '**Fill in** the forms. Ask for the form in your language, or an interpreter.',
     '**Ask** what comes next: first day, school address, bus, meals.',

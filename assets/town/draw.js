@@ -34,8 +34,8 @@ const PATH = ['#c3cfdd', '#dfe7f0', '#f3f6fa', '#ffffff'];
 const SKIN = { deep: ['#4e2f22', '#6d4431', '#87583f'], brown: ['#7d4e35', '#a06a49', '#b98260'], tan: ['#a8734f', '#cf9a72', '#e2b48d'], olive: ['#b98864', '#dcae88', '#ecc7a5'], light: ['#cf9b83', '#f0c8b0', '#fadccb'] };
 const HAIR = { black: ['#17171f', '#2b2a35', '#474655'], brown: ['#3a261c', '#56392a', '#745040'], grey: ['#77828f', '#a3adb8', '#cbd3db'], white: ['#a9b4c0', '#d5dce3', '#f1f4f7'] };
 
-/* Imi, the blue bird: outline and wing, body, belly, heart, eye white, pupil, cheeks, beak, feet. Heart and cheeks are only for Imi. */
-const IMI = { D: '#1857a4', B: '#2f78c9', L: '#e9f4ff', H: '#d6455d', W: '#ffffff', P: '#103f7a', C: '#f6b8c4', K: '#a1cdfb', F: '#103f7a' };
+/* Imi, the blue bird: outline and wing, body, heart, eye white, pupil, cheeks, beak, feet. Heart and cheeks are only for Imi. */
+const IMI = { D: '#1857a4', B: '#2f78c9', H: '#d6455d', W: '#ffffff', P: '#103f7a', C: '#f6b8c4', K: '#103f7a', F: '#103f7a' };
 
 /* ---------- 2. Canvas ---------- */
 /* A colour is '#rrggbb', null (see-through) or a function (x, y) => colour, which gives a texture. */
@@ -456,22 +456,22 @@ const person = id => {
   return c.outline();
 };
 
-/* Imi is a small round blue bird with a heart on the belly. The bird has its own outline, so it does not get another one. */
+/* Imi is a small round blue bird with a heart on top of the head. The bird has its own outline, so it does not get another one. */
 const BIRD = [
-  '.......DD.......',
-  '.....DDBBDD.....',
-  '...DDBBBBBBDD...',
+  '.....HH..HH.....',
+  '.....HHHHHH.....',
+  '......HHHH......',
+  '.......HH.......',
+  '....DDBBBBDD....',
+  '...DBBBBBBBBD...',
   '..DBBBBBBBBBBD..',
   '..DBBBBBBBBBBD..',
-  '..DBWWBBBBWWBD..',
   '..DBWPBBBBPWBD..',
-  '..DBWPBBBBPWBD..',
+  '..DBPPBBBBPPBD..',
   '..DCCBBKKBBCCD..',
   '..DBBBBBBBBBBD..',
-  '..DBBBLLLLBBBD..',
-  '..DBDLHLLHLDBD..',
-  '...DDLHHHHLDD...',
-  '....DBLHHLBD....',
+  '...DBBBBBBBBD...',
+  '....DDBBBBDD....',
   '.....DDDDDD.....',
   '......F..F......'];
 /* A wing that waves: two pixels wide, next to the body. */

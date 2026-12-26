@@ -18,7 +18,7 @@ Sizes are in pixels at 1x. Show them at 3x with `image-rendering: pixelated`.
 | --- | --- | --- |
 | `building-<id>.png` | 112 × 80 | nine buildings. The door is at the bottom, in the middle |
 | `room-<id>.png` | 160 × 112 | nine rooms, without the helper |
-| `imi.png` | 64 × 24 | Imi, a small round blue bird. 4 frames of 16 × 24, left to right: 1 stands, 2 and 3 wave the left wing, 4 waves the right wing. To wave: 2, 3, 2, 4 |
+| `imi.png` | 64 × 24 | Imi, a small round blue bird with a heart on top of the head. 4 frames of 16 × 24, left to right: 1 stands, 2 and 3 wave the left wing, 4 waves the right wing. To wave: 2, 3, 2, 4 |
 | `helper-welcome.png` | 16 × 24 | Imi the bird, standing: the same as frame 1 |
 | `helper-<id>.png` | 16 × 24 | the other eight helpers, who are people, and `helper-bea.png` |
 | `portrait-<id>.png` | 24 × 24 | faces for the dialogue. `portrait-welcome.png` is Imi, the whole bird |
@@ -51,7 +51,7 @@ They are all at the top of `draw.js`, in lists from dark to light.
 | `GLASS` | `#1d4f8c` `#3b78b8` `#6ba6df` `#d6ebff` | windows |
 | `LEAF`, `GRASS` | greens | plants only |
 | `HEART` | `#b64646` `#e0635d` `#f2958f` | the heart only |
-| `IMI` | `#1857a4` `#2f78c9` `#e9f4ff` `#d6455d` `#ffffff` `#103f7a` `#f6b8c4` `#a1cdfb` | Imi only: the bird. The red heart and the pink cheeks are for nothing else |
+| `IMI` | `#1857a4` `#2f78c9` `#d6455d` `#ffffff` `#103f7a` `#f6b8c4` | Imi only: the bird. The red heart and the pink cheeks are for nothing else |
 | `SKIN`, `HAIR` | natural colours | people only: the one place where brown is allowed |
 
 The light comes from the top left. There are no words, flags of places, gradients or blur.

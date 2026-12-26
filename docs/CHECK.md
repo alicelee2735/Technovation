@@ -97,6 +97,5 @@ From the Check list of Alessandra's document of December 26, 2026. None of this 
 
 - Free or reduced-price meals: the last four digits of an adult's Social Security number, or the box “No SSN”.
 - A complaint to the California Attorney General at oag.ca.gov/bcj/complaint.
-- That the School Directory searches by ZIP code. She could not confirm it. Read with a tool on December 26, 2026, the directory page lists ZIP as a search field, and the department's questions page says to use a ZIP code. The site says nothing about it until she decides.
 
-Back on the page the same day: children from 6 to 18 must go to school, and the California School Directory.
+Back on the page the same day: children from 6 to 18 must go to school, and the California School Directory. Step 1 says to type a city or ZIP code: the directory page lists both as search fields (read with a tool on December 26, 2026).

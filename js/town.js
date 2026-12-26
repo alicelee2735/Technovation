@@ -63,9 +63,10 @@ const calm = U.calm;
 const lamp = (b, side, banner) => `<img class="lamp is-${side}" src="assets/town/${banner ? 'lamp-banner' : 'lamp'}.png" alt="" width="66" height="108">`;
 /* First a lamp at the left, then one at the right, then the banners when every step of the building is done. */
 const lights = b => { const n = Math.min(3, Math.ceil(ROOMS.stamps(b) / b.quests.length * 3)); return n ? lamp(b, 'left', n > 2) + (n > 1 ? lamp(b, 'right', n > 2) : '') : ''; };
+/* The link has its own label, because the name on the screen is hidden while its building is almost out of view. */
 const house = (b, p, inside) => {
   const n = p?.at(b) || 0, dim = p && !n && b.id !== 'welcome' && !(b.quests.length && ROOMS.stamps(b)), { w, h, top } = b.opening;
-  return `<li class="spot ${dim ? 'is-dim' : ''} ${p?.next === b ? 'is-today' : ''}" data-id="${b.id}" style="left:${b.tile.x * TOWN.TILE}px;top:${b.tile.y * TOWN.TILE}px;z-index:${b.door.y}">${inside ? '<div class="place-link">' : `<a class="place-link" id="go-${b.id}" href="#${b.id}">`}<img class="place-pic" src="assets/town/building-${b.id}.png" alt="" width="336" height="240"><i class="place-door" style="width:${w}px;height:${h}px;top:${top}px"></i><span class="place-name">${n ? `<b class="number">${n}</b>` : ''}<span>${ROOMS.name(b)}</span></span>${inside ? '</div>' : '</a>'}${lights(b)}</li>`;
+  return `<li class="spot ${dim ? 'is-dim' : ''} ${p?.next === b ? 'is-today' : ''}" data-id="${b.id}" style="left:${b.tile.x * TOWN.TILE}px;top:${b.tile.y * TOWN.TILE}px;z-index:${b.door.y}">${inside ? '<div class="place-link">' : `<a class="place-link" id="go-${b.id}" href="#${b.id}" aria-label="${n ? n + ' ' : ''}${esc(TOWN.label(b))}">`}<img class="place-pic" src="assets/town/building-${b.id}.png" alt="" width="336" height="240"><i class="place-door" style="width:${w}px;height:${h}px;top:${top}px"></i><span class="place-name">${n ? `<b class="number">${n}</b>` : ''}<span>${ROOMS.name(b)}</span></span>${inside ? '</div>' : '</a>'}${lights(b)}</li>`;
 };
 const G = TOWN.ground;
 const world = (p, inside = '') => `<div class="world" id="world"><img class="ground" src="assets/town/ground.png" alt="" width="${G.width}" height="${G.height}" style="left:${G.x}px;top:${G.y}px"><ul class="places">${TOWN.buildings.map(b => house(b, p, inside)).join('')}</ul>${inside || `<i class="goal" id="goal" hidden></i><i class="you" id="you"></i><a class="enter" id="enter" hidden>${t('Enter')}</a>`}</div>`;
@@ -92,7 +93,9 @@ const measure = () => {
   const box = el.getBoundingClientRect(), map = $('town-map')?.getBoundingClientRect(), small = map?.width ? map : { top: Infinity, width: 0 }, low = hud?.matches('.is-tight') ? $('view').getBoundingClientRect().top : Infinity;
   /* On a wide screen the pictures are drawn at 2 times their size, not 3, so more of the town fits. The numbers of the town stay the same. */
   zoom = matchMedia('(min-width:1200px)').matches ? 2 / 3 : 1; const beside = (size.w = el.clientWidth) / 2 - TOWN.width * zoom / 2 > small.width + 24;
-  size = { w: size.w, h: el.clientHeight, top: hud ? end() + 36 : 40, bottom: beside ? 64 : box.bottom - Math.min(small.top, low, box.bottom - 48) + 12 };
+  /* On a computer the buttons are in a bar. The names need 30 under it. With empty grass beside the town, the hint and the small map stand there, and nothing needs room at the bottom. */
+  const bar = hud && matchMedia('(min-width:761px)').matches; $('hint')?.classList.toggle('is-beside', beside);
+  size = { w: size.w, h: el.clientHeight, top: bar ? bottomOf(hud) + 30 : hud ? end() + 36 : 40, bottom: beside ? -24 : box.bottom - Math.min(small.top, low, box.bottom - 48) + 12 };
   names = TOWN.buildings.map(b => { const name = document.querySelector(`.spot[data-id=${b.id}] .place-name`); return { el: name, b, wide: name.offsetWidth, high: name.offsetHeight }; });
 };
 /* The camera is in the numbers of the town. It keeps the person in the middle and stops at the edges of the town. Above and below there is room for the buttons. */
